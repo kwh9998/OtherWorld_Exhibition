@@ -9,7 +9,13 @@ Updated 2026-12-08. Publication was explicitly approved by the owner after the f
 
 The Public Version is deployed through GitHub Actions and GitHub Pages. The Local Version and original MP3s remain private on the workstation. No Unreal project, MCP configuration, visual design, lighting, materials, geometry or interaction code was changed during deployment.
 
-## Live validation results
+## Entrance loading screen update
+
+Both local-demo and public mode now show an immediate, full-screen entrance photograph captured from the actual exhibition. The preview is 132,492 bytes, with critical styles and an image preload in the initial HTML so it appears before the Three.js bundle. A circular indicator reports weighted completed loading stages (not a byte percentage or timer). It reaches 100% only after models, collision, lighting, reflections, texture refinement and final graphics preparation complete. The Enter exhibition button then appears; navigation remains blocked until it is clicked. On loading failure the preview remains with a Try again button instead of falsely displaying 100%.
+
+The new public build is **239,150,619 bytes / 802 files**. Original scene assets, visuals and audio policy are unchanged. Playwright production-preview checks passed in both modes: immediate preview with delayed JavaScript, monotonic progress (73 observed steps), 100% readiness, keyboard blocking before entry, entry, local audio and the public Bandcamp button. Mobile touch entry and a simulated HTTP 503 failure/retry screen passed. The five plant video controls, projection video, camera switching and walking collision also passed in both modes, with zero browser/HTTP errors in successful loads. Evidence: artifacts/startup-screen-validation.json, startup-mobile-error-validation.json, startup-regression-validation.json and startup-*.png. The first test caught a readiness observer attribute mismatch, which was corrected before publication.
+
+## Initial release live validation results
 
 Playwright MCP tested the actual HTTPS website in fresh browser contexts.
 

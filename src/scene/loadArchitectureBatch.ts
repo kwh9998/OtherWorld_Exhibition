@@ -23,7 +23,7 @@ export interface CameraReference {
   atriumCamera: {translation: [number,number,number]; rotation: [number,number,number,number]; horizontalFov: number};
 }
 
-export async function loadArchitectureBatch(complete = true, anisotropy = 4) {
+export async function loadArchitectureBatch(complete = true, anisotropy = 4, onProgress?:(done:number,total:number)=>void) {
   const response = await fetchAsset(complete ? '/models/architecture/complete/manifest.json' : '/models/architecture/batch_001/manifest.json');
   if (!response.ok) throw new Error(`Architecture manifest returned ${response.status}.`);
   const manifest = await response.json() as { category: string; objects: ExportObject[]; cameraReference?: CameraReference };
@@ -36,7 +36,7 @@ export async function loadArchitectureBatch(complete = true, anisotropy = 4) {
   let triangles = 0;
   const cache = new Map<string, Awaited<ReturnType<GLTFLoader['loadAsync']>>>();
   const actors = new Map<string, Group>();
-  const prefetched=await preloadGLTFs(loader,manifest.objects.map(o=>o.url));
+  const prefetched=await preloadGLTFs(loader,manifest.objects.map(o=>o.url),onProgress);
   for (const object of manifest.objects) {
     let gltf = cache.get(object.url);
     if (!gltf) {

@@ -16,7 +16,7 @@ interface Wood {
 }
 
 /** Artworks remain independent named actors; geometry is shared only between true instances. */
-export async function loadTreeRingArtworks(anisotropy: number) {
+export async function loadTreeRingArtworks(anisotropy: number,onProgress?:(done:number,total:number)=>void) {
   const treeRecords=await loadTreeRecords();
   const response=await fetchAsset('/models/artworks/tree_rings/manifest.json');
   if(!response.ok)throw new Error(`Artwork manifest returned ${response.status}`);
@@ -26,7 +26,7 @@ export async function loadTreeRingArtworks(anisotropy: number) {
   const textures=new Set<Texture>(), materials=new Map<string,MeshPhysicalMaterial>();
   const assets=new Map<string,Awaited<ReturnType<GLTFLoader['loadAsync']>>>();
   const actors=new Map<string,Group>(),loader=createAssetGLTFLoader();
-  const prefetched=await preloadGLTFs(loader,manifest.objects.map(o=>o.url));
+  const prefetched=await preloadGLTFs(loader,manifest.objects.map(o=>o.url),onProgress);
   let triangles=0,meshes=0;
   const texture=async(url:string,color:boolean)=>{
     const t=await loadAssetTexture(url);textures.add(t);

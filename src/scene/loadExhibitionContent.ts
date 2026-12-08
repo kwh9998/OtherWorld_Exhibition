@@ -9,7 +9,7 @@ interface ContentObject {id:string;actor_id:string;name:string;component_name?:s
 export interface ContentManifest {version:number;category:string;objects:ContentObject[];materials:Record<string,ContentMaterialDefinition>;textures:{bytes:number}[];mediaSources:unknown[];projectionReceivers:string[]}
 export function sourceMatrix(t:SourceTransform){return new Matrix4().compose(new Vector3().fromArray(t.translation),new Quaternion().fromArray(t.rotation),new Vector3().fromArray(t.scale));}
 
-export async function loadExhibitionContent(anisotropy:number,onProgress?:(text:string)=>void){
+export async function loadExhibitionContent(anisotropy:number,onProgress?:(text:string)=>void,onAssets?:(done:number,total:number)=>void){
  const response=await fetchAsset('/models/content/manifest.json');if(!response.ok)throw new Error(`Content manifest returned ${response.status}`);
  const manifest=await response.json() as ContentManifest;
  if(manifest.version!==1||manifest.category!=='exhibition-content'||new Set(manifest.objects.map(o=>o.id)).size!==manifest.objects.length)throw new Error('Invalid exhibition content manifest');
@@ -19,7 +19,7 @@ export async function loadExhibitionContent(anisotropy:number,onProgress?:(text:
  const assets=new Map<string,Awaited<ReturnType<GLTFLoader['loadAsync']>>>(),actors=new Map<string,Group>();
  let meshes=0,triangles=0,instances=0;
  let reflection:ReturnType<PMREMGenerator['fromCubemap']>|undefined;
- const prefetched=await preloadGLTFs(loader,manifest.objects.map(o=>o.url));
+ const prefetched=await preloadGLTFs(loader,manifest.objects.map(o=>o.url),onAssets);
  const dispose=()=>{materials.dispose();reflection?.dispose();};
  try{
   for(let i=0;i<manifest.objects.length;i++){

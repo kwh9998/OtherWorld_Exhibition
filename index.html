@@ -3,13 +3,47 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preload" as="image" href="/assets/textures/entrance-preview.jpg" fetchpriority="high" />
+    <style>
+      /* Critical welcome styles must paint before the Three.js bundle arrives. */
+      #startup-screen{position:fixed;inset:0;z-index:1000;display:flex;align-items:flex-end;justify-content:center;box-sizing:border-box;padding:40px 24px;background:#101b14;color:#f4f1e8;font-family:'Segoe UI',Arial,sans-serif;text-align:center;overflow:auto;--loading-progress:0}
+      #startup-screen[hidden],#startup-screen [hidden]{display:none!important}
+      .startup-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none}
+      #startup-screen::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#06110a18 20%,#06110a40 48%,#06110ae8);pointer-events:none}
+      .startup-content{position:relative;z-index:1;width:min(520px,100%);padding-top:24px}
+      .startup-kicker{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.24em;margin:0 0 12px;color:#e4dfcf}
+      .startup-title{font-size:clamp(32px,5vw,48px);font-weight:400;letter-spacing:-.04em;line-height:1.1;margin:0 0 20px}
+      .startup-meter{position:relative;width:92px;height:92px;margin:0 auto 14px;display:grid;place-items:center;font-size:16px;font-variant-numeric:tabular-nums}
+      .startup-meter svg{position:absolute;inset:0;transform:rotate(-90deg);width:100%;height:100%;fill:none;stroke-width:2}
+      .startup-track{stroke:#f4f1e82b}.startup-fill{stroke:#e2c58f;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--loading-progress));stroke-linecap:round;transition:stroke-dashoffset .35s ease}
+      .startup-message{font-size:13px;line-height:1.6;color:#e0dfd4;margin:0 auto;min-height:42px;max-width:360px}
+      .startup-action{min-height:66px;display:grid;place-items:center}
+      .startup-enter{border:1px solid #f1e8d080;border-radius:6px;background:#f4f1e8;color:#203329;padding:14px 30px;font:500 15px 'Segoe UI',Arial,sans-serif;cursor:pointer;box-shadow:0 6px 30px #0003}
+      .startup-enter:hover{background:#fffaf0}.startup-enter:focus-visible{outline:3px solid #e2c58f;outline-offset:5px}
+      @media(max-width:600px){#startup-screen{padding:24px 20px}.startup-title{font-size:34px;margin-bottom:16px}.startup-meter{width:80px;height:80px}.startup-image{object-position:50% 40%}}
+      @media(prefers-reduced-motion:reduce){.startup-fill{transition:none}}
+    </style>
     <meta name="theme-color" content="#e8e9e5" />
     <meta name="description" content="Contemporary Calgary virtual exhibition — browser rendering foundation." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Web Exhibition · Contemporary Calgary</title>
   </head>
   <body>
-    <main id="app">
+    <section id="startup-screen" aria-labelledby="startup-title" data-state="loading">
+      <img class="startup-image" src="/assets/textures/entrance-preview.jpg" alt="The entrance to OtherWorld, with printed fabric artworks hanging in the gallery" fetchpriority="high" />
+      <div class="startup-content">
+        <p class="startup-kicker">An immersive exhibition</p>
+        <h1 class="startup-title" id="startup-title">OtherWorld</h1>
+        <div class="startup-meter" role="progressbar" aria-label="Preparing exhibition" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-busy="true">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="startup-track" cx="50" cy="50" r="46" /><circle class="startup-fill" cx="50" cy="50" r="46" pathLength="100" /></svg>
+          <span class="startup-percent" aria-hidden="true">0%</span>
+        </div>
+        <p class="startup-message" role="status" aria-live="polite">Preparing your visit...</p>
+        <div class="startup-action"><button class="startup-enter" type="button" hidden>Enter exhibition</button></div>
+        <noscript><p>Please enable JavaScript to enter the exhibition.</p></noscript>
+      </div>
+    </section>
+    <main id="app" inert>
       <div id="viewport" aria-label="Interactive 3D scene"></div>
       <header class="masthead">
         <p class="eyebrow">Contemporary Calgary</p>

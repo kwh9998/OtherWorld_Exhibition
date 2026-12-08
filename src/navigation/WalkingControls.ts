@@ -83,6 +83,7 @@ export class WalkingControls {
     for(const [code,button] of this.movementButtons){const active=this.keys.has(code)||this.keys.has(arrows[code])||[...this.pointerKeys.values()].includes(code);button.classList.toggle('is-active',active);}
   }
   private readonly onKeyDown = (event: KeyboardEvent) => {
+    if(document.querySelector<HTMLElement>('#app')?.inert)return;
     if (event.code==='Escape'&&this.walking&&this.container.dataset.exhibitPanel!=='open') {event.preventDefault();this.paused=!this.paused;this.clearInput();this.syncWalkingLook();return;}
     const target=event.target as HTMLElement|null;
     if (this.container.dataset.exhibitPanel==='open' || event.ctrlKey || event.metaKey || event.altKey || target?.isContentEditable || target?.closest('input,textarea,select')) return;

@@ -45,7 +45,8 @@ export class ExhibitionApp {
   private projection?: WallProjection;
   private interactions?: ExhibitionInteractions;
 
-  constructor(private readonly container: HTMLElement, private readonly status: HTMLElement) {
+  constructor(private readonly container: HTMLElement, private readonly status: HTMLElement,
+    private readonly startupProgress:(value:number,label:string)=>void = () => {}) {
     container.append(this.renderer.domElement);
     this.stopObserving = observeViewport(container, this.renderer, this.inspection.camera);
     this.renderer.domElement.addEventListener('webglcontextlost', this.onContextLost);
@@ -60,6 +61,7 @@ export class ExhibitionApp {
   };
 
   start(): void {
+    this.startupProgress(2, 'Preparing the gallery...');
     this.status.textContent = 'Loading exported Unreal architecture...';
     void this.loadWall();
     this.renderer.setAnimationLoop((time: number) => {
@@ -69,8 +71,8 @@ export class ExhibitionApp {
       this.diagnostics.begin();
       graphicsQuality.sample(time,this.modelLoaded&&this.container.dataset.exhibitPanel!=='open');
       if (this.inspection.controls.enabled) this.inspection.controls.update();
-      this.walking?.update(time);
-      this.interactions?.update(time);
+      const entered = !document.querySelector<HTMLElement>('#app')!.inert;
+      if (entered) { this.walking?.update(time); this.interactions?.update(time); }
       if(time-this.lastDetailCheck>750&&!this.detailBusy){
         this.lastDetailCheck=time;
         const camera=this.inspection.camera,panel=`${this.container.dataset.exhibitPanel??''}|${this.container.dataset.selectedExhibit??''}`;
@@ -86,7 +88,7 @@ export class ExhibitionApp {
       const shadowChanges=this.interactions?.takeShadowChanges(time/1000);
       if(shadowChanges?.length)this.lighting?.refreshShadows(shadowChanges);
       this.content?.update(this.interactions?.elapsed??time/1000);
-      this.projection?.updateVisibility(this.inspection.camera.position);
+      if (entered) this.projection?.updateVisibility(this.inspection.camera.position);
       this.lighting?.update(this.inspection.camera);
       if(this.lighting&&time-this.lastStatistics>250){this.container.dataset.lightingStatistics=JSON.stringify(this.lighting.statistics);this.lastStatistics=time;}
       this.renderer.info.reset();
@@ -102,7 +104,9 @@ export class ExhibitionApp {
     try {
       const singleWall = new URLSearchParams(location.search).get('scene') === 'wall';
       const complete = !singleWall && new URLSearchParams(location.search).get('scene') !== 'batch';
-      const model = await (singleWall ? loadInspectionWall() : loadArchitectureBatch(complete, Math.min(8,this.renderer.capabilities.getMaxAnisotropy())));
+      const model = await (singleWall ? loadInspectionWall() : loadArchitectureBatch(complete, Math.min(8,this.renderer.capabilities.getMaxAnisotropy()),
+        (done,total)=>this.startupProgress(4+44*done/total, 'Loading the gallery...')));
+      this.startupProgress(50, 'Preparing the architecture...');
       if (this.disposed) {
         model.wrapper.traverse(object => {
           if (object instanceof Mesh) {
@@ -137,7 +141,9 @@ export class ExhibitionApp {
       const architecture = !singleWall ? model as Awaited<ReturnType<typeof loadArchitectureBatch>> : undefined;
       if(complete&&new URLSearchParams(location.search).get('artworks')!=='off') {
         this.status.textContent='Loading tree-ring artworks...';
-        const artworks=await loadTreeRingArtworks(Math.min(8,this.renderer.capabilities.getMaxAnisotropy()));
+        this.startupProgress(52, 'Loading the artworks...');
+        const artworks=await loadTreeRingArtworks(Math.min(8,this.renderer.capabilities.getMaxAnisotropy()),
+          (done,total)=>this.startupProgress(52+10*done/total, 'Loading the artworks...'));
         if(this.disposed){artworks.dispose();return;}
         const added=addUpperGalleryRings(artworks.wrapper,model.wrapper);
         artworks.statistics.objects+=added.objects;artworks.statistics.meshes+=added.meshes;artworks.statistics.triangles+=added.triangles;
@@ -145,7 +151,9 @@ export class ExhibitionApp {
         this.container.dataset.artworkStatistics=JSON.stringify(artworks.statistics);
       }
       if(complete&&new URLSearchParams(location.search).get('content')!=='off') {
-        const content=await loadExhibitionContent(Math.min(8,this.renderer.capabilities.getMaxAnisotropy()),text=>{this.status.textContent=text;});
+        this.startupProgress(65, 'Preparing plants and exhibition details...');
+        const content=await loadExhibitionContent(Math.min(8,this.renderer.capabilities.getMaxAnisotropy()),text=>{this.status.textContent=text;},
+          (done,total)=>this.startupProgress(65+15*done/total, 'Loading plants and exhibition details...'));
         if(this.disposed){content.dispose();return;}
         this.content=content;this.scene.add(content.wrapper);this.container.dataset.contentStatistics=JSON.stringify(content.statistics);
         this.projection=await WallProjection.create(model.wrapper,content.manifest);
@@ -158,6 +166,7 @@ export class ExhibitionApp {
         this.container.dataset.vegetationBatches=JSON.stringify(consolidateVegetation(this.content.wrapper));
       }
       if(complete&&new URLSearchParams(location.search).get('lighting')!=='inspection') {
+        this.startupProgress(84, 'Preparing the lighting...');
         this.lighting=await ExhibitionLighting.load(this.scene,this.renderer,model.wrapper,this.content?7:5);
         if(this.disposed){this.lighting.dispose();return;}
         this.container.dataset.lighting='source';
@@ -230,6 +239,7 @@ export class ExhibitionApp {
         this.viewSelector = selector;
         applyView();
         this.status.textContent = 'Preparing walking collision...';
+        this.startupProgress(90, 'Preparing your route through the exhibition...');
         const collisionSources=new Group();collisionSources.add(model.wrapper.clone(true));
         if(this.content)collisionSources.add(this.content.solids);
         const world = await CollisionWorld.create(collisionSources);
@@ -243,6 +253,7 @@ export class ExhibitionApp {
           this.interactions=new ExhibitionInteractions(camera,this.renderer.domElement,model.wrapper,this.content.wrapper,this.artworks?.wrapper,this.projection,selector,this.container);
           this.lighting?.update(camera);
           this.status.textContent='Preparing water reflections...';
+          this.startupProgress(94, 'Preparing reflections...');
           await this.renderer.compileAsync(this.scene,camera);
           if(this.disposed)return;
           this.content.captureWaterReflection(this.scene,this.renderer);
@@ -250,12 +261,14 @@ export class ExhibitionApp {
         if (import.meta.env.DEV) Object.assign(window, { __exhibitionNavigation: { world, motor: this.walking.motor, camera, orbit: controls, architecture: model.wrapper, artworks: this.artworks?.wrapper, content:this.content?.wrapper, interactions:this.interactions, projection:this.projection, lighting:this.lighting, quality:graphicsQuality } });
       }
       this.status.textContent='Preparing exhibition detail...';
+      this.startupProgress(96, 'Finishing exhibition details...');
       const detailed=await refineVisibleTextures(this.scene,this.inspection.camera,true);
       if(this.disposed)return;
       if(detailed.length){this.lighting?.refreshShadows(detailed);this.lighting?.update(this.inspection.camera);}
       this.detailPosition.copy(this.inspection.camera.position);this.detailRotation.copy(this.inspection.camera.quaternion);
       this.detailPanel=`${this.container.dataset.exhibitPanel??''}|${this.container.dataset.selectedExhibit??''}`;
       this.status.textContent='Preparing final graphics...';
+      this.startupProgress(98, 'Preparing the final view...');
       await this.renderer.compileAsync(this.scene,this.inspection.camera);
       if(this.disposed)return;
       if(this.contactShadows)this.contactShadows.render();else this.renderer.render(this.scene,this.inspection.camera);

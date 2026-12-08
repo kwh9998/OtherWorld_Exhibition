@@ -22,6 +22,7 @@ async (page) => {
       await test.goto(origin+'?mode=orbit&view=turntable&quality=high');
       await test.waitForFunction(()=>document.querySelector('#viewport')?.dataset.modelState==='loaded',{}, {timeout:120000});
       const startup=await test.evaluate(()=>({requests:performance.getEntriesByType('resource').length,bytes:performance.getEntriesByType('resource').reduce((s,r)=>s+r.transferSize,performance.getEntriesByType('navigation')[0].transferSize),readyMs:performance.now(),audioElements:window.__modeMedia.filter(v=>v.tagName==='AUDIO').length}));
+      await test.getByRole('button',{name:'Enter exhibition',exact:true}).click();
       await test.mouse.click(611.61,388.12);
       await test.waitForFunction(()=>document.querySelector('#viewport').dataset.exhibitPanel==='open');
       const button=await describe(test.getByRole('button',{name:'Play audio',exact:true}));
