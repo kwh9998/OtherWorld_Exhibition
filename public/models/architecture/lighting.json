@@ -1,0 +1,1299 @@
+{
+  "version": 1,
+  "sourceWorld": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable",
+  "coordinateSystem": "glTF right-handed Y-up, metres",
+  "exposure": 1.1,
+  "skyFill": 0.18,
+  "groundFill": 0.06,
+  "localShadowBudget": 10,
+  "sunShadowSize": 4096,
+  "localShadowSize": 1024,
+  "lights": [
+    {
+      "name": "RectLight",
+      "sourceActor": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.RectLight_0",
+      "kind": "area-proxy",
+      "position": [
+        4.634200630187989,
+        3.5,
+        6.7450894927978515
+      ],
+      "direction": [
+        -4.440892098500626e-16,
+        -1.0000000000000002,
+        5.9164567891575885e-31
+      ],
+      "colorSrgb": [
+        1.0,
+        0.8549019607843137,
+        0.7137254901960784
+      ],
+      "intensity": 8.0,
+      "units": "<LightUnits.CANDELAS: 1>",
+      "range": 10.0,
+      "innerAngle": 0,
+      "outerAngle": 72,
+      "sourceSize": [
+        0.64,
+        0.64
+      ],
+      "castsShadow": true,
+      "inverseSquare": null
+    },
+    {
+      "name": "DirectionalLight",
+      "sourceActor": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.DirectionalLight_0",
+      "kind": "sun",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "direction": [
+        -0.8774701330051649,
+        -0.45399049973954697,
+        -0.15472165921465572
+      ],
+      "colorSrgb": [
+        1.0,
+        0.9094659440567877,
+        0.8340734229624407
+      ],
+      "intensity": 10.0,
+      "units": null,
+      "range": 0.0,
+      "innerAngle": 0,
+      "outerAngle": 72,
+      "sourceSize": [
+        0.0,
+        0.0
+      ],
+      "castsShadow": true,
+      "inverseSquare": null
+    },
+    {
+      "name": "RectLight2",
+      "sourceActor": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.RectLight_1",
+      "kind": "area-proxy",
+      "position": [
+        -4.2,
+        3.5,
+        5.8
+      ],
+      "direction": [
+        -2.220446049250313e-16,
+        -1.0,
+        2.465190328815662e-32
+      ],
+      "colorSrgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "intensity": 8.0,
+      "units": "<LightUnits.CANDELAS: 1>",
+      "range": 10.0,
+      "innerAngle": 0,
+      "outerAngle": 72,
+      "sourceSize": [
+        0.64,
+        0.64
+      ],
+      "castsShadow": true,
+      "inverseSquare": null
+    },
+    {
+      "name": "RectLight3",
+      "sourceActor": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.RectLight_2",
+      "kind": "area-proxy",
+      "position": [
+        -6.7,
+        3.5,
+        -8.3
+      ],
+      "direction": [
+        -2.220446049250313e-16,
+        -1.0,
+        2.465190328815662e-32
+      ],
+      "colorSrgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "intensity": 8.0,
+      "units": "<LightUnits.CANDELAS: 1>",
+      "range": 10.0,
+      "innerAngle": 0,
+      "outerAngle": 72,
+      "sourceSize": [
+        0.64,
+        0.64
+      ],
+      "castsShadow": true,
+      "inverseSquare": null
+    },
+    {
+      "name": "RectLight5",
+      "sourceActor": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.RectLight_4",
+      "kind": "area-proxy",
+      "position": [
+        6.5,
+        3.5,
+        -0.9
+      ],
+      "direction": [
+        -2.220446049250313e-16,
+        -1.0,
+        2.465190328815662e-32
+      ],
+      "colorSrgb": [
+        1.0,
+        0.9490196078431372,
+        0.9058823529411765
+      ],
+      "intensity": 8.0,
+      "units": "<LightUnits.CANDELAS: 1>",
+      "range": 10.0,
+      "innerAngle": 0,
+      "outerAngle": 72,
+      "sourceSize": [
+        0.64,
+        0.64
+      ],
+      "castsShadow": true,
+      "inverseSquare": null
+    },
+    {
+      "name": "RectLight6",
+      "sourceActor": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.RectLight_5",
+      "kind": "area-proxy",
+      "position": [
+        -19.5,
+        3.5,
+        -3.0
+      ],
+      "direction": [
+        -2.220446049250313e-16,
+        -1.0,
+        2.465190328815662e-32
+      ],
+      "colorSrgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "intensity": 8.0,
+      "units": "<LightUnits.CANDELAS: 1>",
+      "range": 10.0,
+      "innerAngle": 0,
+      "outerAngle": 72,
+      "sourceSize": [
+        0.64,
+        0.64
+      ],
+      "castsShadow": true,
+      "inverseSquare": null
+    },
+    {
+      "name": "RectLight7",
+      "sourceActor": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.RectLight_6",
+      "kind": "area-proxy",
+      "position": [
+        14.6,
+        3.5,
+        -9.6
+      ],
+      "direction": [
+        -2.220446049250313e-16,
+        -1.0,
+        2.465190328815662e-32
+      ],
+      "colorSrgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "intensity": 3.4485819339752197,
+      "units": "<LightUnits.CANDELAS: 1>",
+      "range": 10.0,
+      "innerAngle": 0,
+      "outerAngle": 72,
+      "sourceSize": [
+        0.64,
+        0.64
+      ],
+      "castsShadow": true,
+      "inverseSquare": null
+    },
+    {
+      "name": "SkyLight",
+      "sourceActor": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.SkyLight_1",
+      "kind": "sky",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "colorSrgb": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "intensity": 1.0,
+      "units": null,
+      "range": 0.0,
+      "innerAngle": 0,
+      "outerAngle": 72,
+      "sourceSize": [
+        0.0,
+        0.0
+      ],
+      "castsShadow": true,
+      "inverseSquare": null
+    },
+    {
+      "name": "RectLight8",
+      "sourceActor": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.RectLight_7",
+      "kind": "area-proxy",
+      "position": [
+        -6.832231987903896,
+        -2.8734829918631646,
+        -2.021652983692217
+      ],
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "colorSrgb": [
+        1.0,
+        0.796078431372549,
+        0.5764705882352941
+      ],
+      "intensity": 4.0,
+      "units": "<LightUnits.CANDELAS: 1>",
+      "range": 8.840287475585937,
+      "innerAngle": 0,
+      "outerAngle": 72,
+      "sourceSize": [
+        0.64,
+        0.64
+      ],
+      "castsShadow": true,
+      "inverseSquare": null
+    },
+    {
+      "name": "SpotLight2",
+      "sourceActor": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.SpotLight_1",
+      "kind": "spot",
+      "position": [
+        -2.8747898607793934,
+        -0.6466687449579592,
+        -1.592157562035984
+      ],
+      "direction": [
+        2.220446049250313e-16,
+        -1.0,
+        0.0
+      ],
+      "colorSrgb": [
+        1.0,
+        0.7607843137254902,
+        0.6039215686274509
+      ],
+      "intensity": 50.743770599365234,
+      "units": "<LightUnits.CANDELAS: 1>",
+      "range": 10.0,
+      "innerAngle": 0,
+      "outerAngle": 44.0,
+      "sourceSize": [
+        0.0,
+        0.0
+      ],
+      "castsShadow": true,
+      "inverseSquare": true
+    },
+    {
+      "name": "SpotLight3",
+      "sourceActor": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.SpotLight_2",
+      "kind": "spot",
+      "position": [
+        -3.5711528556756913,
+        -0.8544165906229739,
+        -3.314563867064736
+      ],
+      "direction": [
+        -0.28578215905046256,
+        -0.6998535979658105,
+        -0.6546247008651337
+      ],
+      "colorSrgb": [
+        1.0,
+        0.6941176470588235,
+        0.3607843137254902
+      ],
+      "intensity": 8.0,
+      "units": "<LightUnits.CANDELAS: 1>",
+      "range": 10.0,
+      "innerAngle": 0,
+      "outerAngle": 20.16455841064453,
+      "sourceSize": [
+        0.0,
+        0.0
+      ],
+      "castsShadow": true,
+      "inverseSquare": true
+    },
+    {
+      "name": "SpotLight4",
+      "sourceActor": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.SpotLight_3",
+      "kind": "spot",
+      "position": [
+        -2.401595593764649,
+        -0.8446687796362305,
+        -3.31456387
+      ],
+      "direction": [
+        -0.2857821622129464,
+        -0.6998535939132762,
+        -0.6546247038170526
+      ],
+      "colorSrgb": [
+        1.0,
+        0.6941176470588235,
+        0.3607843137254902
+      ],
+      "intensity": 8.0,
+      "units": "<LightUnits.CANDELAS: 1>",
+      "range": 10.0,
+      "innerAngle": 0,
+      "outerAngle": 20.16455841064453,
+      "sourceSize": [
+        0.0,
+        0.0
+      ],
+      "castsShadow": true,
+      "inverseSquare": true
+    },
+    {
+      "name": "SpotLight5",
+      "sourceActor": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.SpotLight_4",
+      "kind": "spot",
+      "position": [
+        -4.80554968006836,
+        -0.771015596652832,
+        -3.037739948796387
+      ],
+      "direction": [
+        -0.2857821622129464,
+        -0.6998535939132762,
+        -0.6546247038170526
+      ],
+      "colorSrgb": [
+        1.0,
+        0.6941176470588235,
+        0.3607843137254902
+      ],
+      "intensity": 8.0,
+      "units": "<LightUnits.CANDELAS: 1>",
+      "range": 10.0,
+      "innerAngle": 0,
+      "outerAngle": 20.16455841064453,
+      "sourceSize": [
+        0.0,
+        0.0
+      ],
+      "castsShadow": true,
+      "inverseSquare": true
+    },
+    {
+      "name": "SpotLight6",
+      "sourceActor": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.SpotLight_5",
+      "kind": "spot",
+      "position": [
+        -5.4818702709729,
+        -1.6682684076171876,
+        -0.8930864389526368
+      ],
+      "direction": [
+        -0.8271199457640124,
+        -0.5209659616154887,
+        -0.21087214647123617
+      ],
+      "colorSrgb": [
+        1.0,
+        0.6941176470588235,
+        0.3607843137254902
+      ],
+      "intensity": 8.0,
+      "units": "<LightUnits.CANDELAS: 1>",
+      "range": 10.0,
+      "innerAngle": 0,
+      "outerAngle": 13.663987159729004,
+      "sourceSize": [
+        0.0,
+        0.0
+      ],
+      "castsShadow": true,
+      "inverseSquare": true
+    },
+    {
+      "name": "SpotLight7",
+      "sourceActor": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.SpotLight_6",
+      "kind": "spot",
+      "position": [
+        -5.48187027,
+        -1.749554795900879,
+        -1.9159423894018557
+      ],
+      "direction": [
+        -0.8023898330604053,
+        -0.5583041227465838,
+        -0.2108721468697605
+      ],
+      "colorSrgb": [
+        1.0,
+        0.6941176470588235,
+        0.3607843137254902
+      ],
+      "intensity": 8.0,
+      "units": "<LightUnits.CANDELAS: 1>",
+      "range": 10.0,
+      "innerAngle": 0,
+      "outerAngle": 15.108559608459473,
+      "sourceSize": [
+        0.0,
+        0.0
+      ],
+      "castsShadow": true,
+      "inverseSquare": true
+    },
+    {
+      "name": "SpotLight8",
+      "sourceActor": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.SpotLight_7",
+      "kind": "spot",
+      "position": [
+        -1.2033766340063476,
+        -0.84466878,
+        -3.722085527943726
+      ],
+      "direction": [
+        -0.2857821622129464,
+        -0.6998535939132762,
+        -0.6546247038170526
+      ],
+      "colorSrgb": [
+        1.0,
+        0.6941176470588235,
+        0.3607843137254902
+      ],
+      "intensity": 8.0,
+      "units": "<LightUnits.CANDELAS: 1>",
+      "range": 10.0,
+      "innerAngle": 0,
+      "outerAngle": 15.108559608459473,
+      "sourceSize": [
+        0.0,
+        0.0
+      ],
+      "castsShadow": true,
+      "inverseSquare": true
+    },
+    {
+      "name": "RectLight9",
+      "sourceActor": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.RectLight_9",
+      "kind": "area-proxy",
+      "position": [
+        -0.07062198748230003,
+        -1.6103731724951171,
+        -2.5907256652416994
+      ],
+      "direction": [
+        -0.9875379108768887,
+        -0.017452406437283505,
+        0.15641063931349797
+      ],
+      "colorSrgb": [
+        1.0,
+        0.796078431372549,
+        0.5764705882352941
+      ],
+      "intensity": 2.0,
+      "units": "<LightUnits.CANDELAS: 1>",
+      "range": 8.840287475585937,
+      "innerAngle": 0,
+      "outerAngle": 72,
+      "sourceSize": [
+        0.64,
+        0.64
+      ],
+      "castsShadow": true,
+      "inverseSquare": null
+    },
+    {
+      "name": "Water gallery - soft ceiling light 01",
+      "sourceActor": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.RectLight_3",
+      "kind": "area-proxy",
+      "position": [
+        -18.1,
+        3.47,
+        -4.7
+      ],
+      "direction": [
+        -2.220446049250313e-16,
+        -1.0000000000000002,
+        0.0
+      ],
+      "colorSrgb": [
+        1.0,
+        0.901891306468977,
+        0.8209834693437615
+      ],
+      "intensity": 80.0,
+      "units": "<LightUnits.LUMENS: 2>",
+      "range": 15.0,
+      "innerAngle": 0,
+      "outerAngle": 72,
+      "sourceSize": [
+        4.6000000000000005,
+        3.2
+      ],
+      "castsShadow": true,
+      "inverseSquare": null
+    },
+    {
+      "name": "Water gallery - soft ceiling light 02",
+      "sourceActor": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.RectLight_10",
+      "kind": "area-proxy",
+      "position": [
+        -18.1,
+        3.47,
+        1.3
+      ],
+      "direction": [
+        -2.220446049250313e-16,
+        -1.0000000000000002,
+        0.0
+      ],
+      "colorSrgb": [
+        1.0,
+        0.901891306468977,
+        0.8209834693437615
+      ],
+      "intensity": 80.0,
+      "units": "<LightUnits.LUMENS: 2>",
+      "range": 15.0,
+      "innerAngle": 0,
+      "outerAngle": 72,
+      "sourceSize": [
+        4.6000000000000005,
+        3.2
+      ],
+      "castsShadow": true,
+      "inverseSquare": null
+    },
+    {
+      "name": "Water gallery - soft ceiling light 03",
+      "sourceActor": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.RectLight_11",
+      "kind": "area-proxy",
+      "position": [
+        -24.3,
+        3.47,
+        -5.7
+      ],
+      "direction": [
+        -2.220446049250313e-16,
+        -1.0000000000000002,
+        0.0
+      ],
+      "colorSrgb": [
+        1.0,
+        0.901891306468977,
+        0.8209834693437615
+      ],
+      "intensity": 80.0,
+      "units": "<LightUnits.LUMENS: 2>",
+      "range": 15.0,
+      "innerAngle": 0,
+      "outerAngle": 72,
+      "sourceSize": [
+        4.6000000000000005,
+        3.2
+      ],
+      "castsShadow": true,
+      "inverseSquare": null
+    },
+    {
+      "name": "Water gallery - soft ceiling light 04",
+      "sourceActor": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.RectLight_12",
+      "kind": "area-proxy",
+      "position": [
+        -24.3,
+        3.47,
+        -0.5
+      ],
+      "direction": [
+        -2.220446049250313e-16,
+        -1.0000000000000002,
+        0.0
+      ],
+      "colorSrgb": [
+        1.0,
+        0.901891306468977,
+        0.8209834693437615
+      ],
+      "intensity": 80.0,
+      "units": "<LightUnits.LUMENS: 2>",
+      "range": 15.0,
+      "innerAngle": 0,
+      "outerAngle": 72,
+      "sourceSize": [
+        4.6000000000000005,
+        3.2
+      ],
+      "castsShadow": true,
+      "inverseSquare": null
+    },
+    {
+      "name": "Water gallery - soft ceiling light 05",
+      "sourceActor": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.RectLight_13",
+      "kind": "area-proxy",
+      "position": [
+        -30.400000000000002,
+        3.47,
+        -6.9
+      ],
+      "direction": [
+        -2.220446049250313e-16,
+        -1.0000000000000002,
+        0.0
+      ],
+      "colorSrgb": [
+        1.0,
+        0.901891306468977,
+        0.8209834693437615
+      ],
+      "intensity": 80.0,
+      "units": "<LightUnits.LUMENS: 2>",
+      "range": 15.0,
+      "innerAngle": 0,
+      "outerAngle": 72,
+      "sourceSize": [
+        4.6000000000000005,
+        3.2
+      ],
+      "castsShadow": true,
+      "inverseSquare": null
+    },
+    {
+      "name": "Water gallery - soft ceiling light 06",
+      "sourceActor": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.RectLight_14",
+      "kind": "area-proxy",
+      "position": [
+        -30.400000000000002,
+        3.47,
+        -2.3000000000000003
+      ],
+      "direction": [
+        -2.220446049250313e-16,
+        -1.0000000000000002,
+        0.0
+      ],
+      "colorSrgb": [
+        1.0,
+        0.901891306468977,
+        0.8209834693437615
+      ],
+      "intensity": 80.0,
+      "units": "<LightUnits.LUMENS: 2>",
+      "range": 15.0,
+      "innerAngle": 0,
+      "outerAngle": 72,
+      "sourceSize": [
+        4.6000000000000005,
+        3.2
+      ],
+      "castsShadow": true,
+      "inverseSquare": null
+    },
+    {
+      "name": "RectLight4",
+      "sourceActor": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.RectLight_8",
+      "kind": "area-proxy",
+      "position": [
+        -0.9379614121566067,
+        -0.5362954782440398,
+        7.29815070819984
+      ],
+      "direction": [
+        -4.440892098500626e-16,
+        -1.0000000000000004,
+        -1.1102230246251565e-16
+      ],
+      "colorSrgb": [
+        1.0,
+        0.9764705882352941,
+        0.8666666666666667
+      ],
+      "intensity": 5.0,
+      "units": "<LightUnits.CANDELAS: 1>",
+      "range": 10.0,
+      "innerAngle": 0,
+      "outerAngle": 72,
+      "sourceSize": [
+        0.96,
+        0.96
+      ],
+      "castsShadow": true,
+      "inverseSquare": null
+    },
+    {
+      "name": "SpotLight9",
+      "sourceActor": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.SpotLight_8",
+      "kind": "spot",
+      "position": [
+        -1.3850927669323734,
+        -1.6680564409802248,
+        -3.85790527029541
+      ],
+      "direction": [
+        0.6419157838286329,
+        -0.6998535939132728,
+        -0.3132875253793992
+      ],
+      "colorSrgb": [
+        1.0,
+        0.6941176470588235,
+        0.3607843137254902
+      ],
+      "intensity": 8.0,
+      "units": "<LightUnits.CANDELAS: 1>",
+      "range": 10.0,
+      "innerAngle": 0,
+      "outerAngle": 15.108559608459473,
+      "sourceSize": [
+        0.0,
+        0.0
+      ],
+      "castsShadow": true,
+      "inverseSquare": true
+    },
+    {
+      "name": "SpotLight10",
+      "sourceActor": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.SpotLight_9",
+      "kind": "spot",
+      "position": [
+        -1.38509277,
+        -1.4439277550024414,
+        -2.5767185939746096
+      ],
+      "direction": [
+        0.6419157818552801,
+        -0.6998535939132764,
+        -0.3132875294227256
+      ],
+      "colorSrgb": [
+        1.0,
+        0.6941176470588235,
+        0.3607843137254902
+      ],
+      "intensity": 8.0,
+      "units": "<LightUnits.CANDELAS: 1>",
+      "range": 10.0,
+      "innerAngle": 0,
+      "outerAngle": 15.108559608459473,
+      "sourceSize": [
+        0.0,
+        0.0
+      ],
+      "castsShadow": true,
+      "inverseSquare": true
+    },
+    {
+      "name": "SpotLight11",
+      "sourceActor": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.SpotLight_10",
+      "kind": "spot",
+      "position": [
+        -1.2093513645129395,
+        -1.44392776,
+        -1.4603995439794921
+      ],
+      "direction": [
+        0.6419157818552801,
+        -0.6998535939132764,
+        -0.3132875294227256
+      ],
+      "colorSrgb": [
+        1.0,
+        0.6941176470588235,
+        0.3607843137254902
+      ],
+      "intensity": 8.0,
+      "units": "<LightUnits.CANDELAS: 1>",
+      "range": 10.0,
+      "innerAngle": 0,
+      "outerAngle": 15.108559608459473,
+      "sourceSize": [
+        0.0,
+        0.0
+      ],
+      "castsShadow": true,
+      "inverseSquare": true
+    },
+    {
+      "name": "SpotLight12",
+      "sourceActor": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.SpotLight_11",
+      "kind": "spot",
+      "position": [
+        -4.8055496799999995,
+        -0.5681617868286134,
+        -2.9425737245666506
+      ],
+      "direction": [
+        -0.7073183326192773,
+        -0.6998535939132702,
+        0.09952750085964163
+      ],
+      "colorSrgb": [
+        1.0,
+        0.6941176470588235,
+        0.3607843137254902
+      ],
+      "intensity": 8.0,
+      "units": "<LightUnits.CANDELAS: 1>",
+      "range": 10.0,
+      "innerAngle": 0,
+      "outerAngle": 20.16455841064453,
+      "sourceSize": [
+        0.0,
+        0.0
+      ],
+      "castsShadow": true,
+      "inverseSquare": true
+    },
+    {
+      "name": "SpotLight13",
+      "sourceActor": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.SpotLight_12",
+      "kind": "spot",
+      "position": [
+        -4.8055496799999995,
+        -0.26058179579833984,
+        -1.823781186125488
+      ],
+      "direction": [
+        -0.7073183328688688,
+        -0.6998535939132762,
+        0.09952749908580066
+      ],
+      "colorSrgb": [
+        1.0,
+        0.6941176470588235,
+        0.3607843137254902
+      ],
+      "intensity": 8.0,
+      "units": "<LightUnits.CANDELAS: 1>",
+      "range": 10.0,
+      "innerAngle": 0,
+      "outerAngle": 20.16455841064453,
+      "sourceSize": [
+        0.0,
+        0.0
+      ],
+      "castsShadow": true,
+      "inverseSquare": true
+    },
+    {
+      "name": "SpotLight14",
+      "sourceActor": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.SpotLight_15",
+      "kind": "spot",
+      "position": [
+        0.7288471400000005,
+        -0.054416590000000195,
+        7.285436130000001
+      ],
+      "direction": [
+        -0.059603623892929836,
+        -0.8815420928548284,
+        -0.46832781952811553
+      ],
+      "colorSrgb": [
+        1.0,
+        0.6941176470588235,
+        0.3607843137254902
+      ],
+      "intensity": 70.51651000976562,
+      "units": "<LightUnits.CANDELAS: 1>",
+      "range": 10.0,
+      "innerAngle": 0,
+      "outerAngle": 20.16455841064453,
+      "sourceSize": [
+        0.0,
+        0.0
+      ],
+      "castsShadow": true,
+      "inverseSquare": true
+    },
+    {
+      "name": "SpotLight15",
+      "sourceActor": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.SpotLight_16",
+      "kind": "spot",
+      "position": [
+        0.82884714,
+        -0.05441659000000005,
+        5.68543613
+      ],
+      "direction": [
+        -0.059603626664209486,
+        -0.8815420901334139,
+        -0.46832782429798686
+      ],
+      "colorSrgb": [
+        1.0,
+        0.6941176470588235,
+        0.3607843137254902
+      ],
+      "intensity": 70.51651000976562,
+      "units": "<LightUnits.CANDELAS: 1>",
+      "range": 10.0,
+      "innerAngle": 0,
+      "outerAngle": 20.16455841064453,
+      "sourceSize": [
+        0.0,
+        0.0
+      ],
+      "castsShadow": true,
+      "inverseSquare": true
+    },
+    {
+      "name": "SpotLight16",
+      "sourceActor": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.SpotLight_17",
+      "kind": "spot",
+      "position": [
+        0.32884714000000004,
+        -0.054416590000000015,
+        3.9854361300000005
+      ],
+      "direction": [
+        -0.05960362666421104,
+        -0.8815420901334144,
+        -0.4683278242979845
+      ],
+      "colorSrgb": [
+        1.0,
+        0.6941176470588235,
+        0.3607843137254902
+      ],
+      "intensity": 70.51651000976562,
+      "units": "<LightUnits.CANDELAS: 1>",
+      "range": 10.0,
+      "innerAngle": 0,
+      "outerAngle": 20.16455841064453,
+      "sourceSize": [
+        0.0,
+        0.0
+      ],
+      "castsShadow": true,
+      "inverseSquare": true
+    },
+    {
+      "name": "SpotLight17",
+      "sourceActor": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.SpotLight_18",
+      "kind": "spot",
+      "position": [
+        -5.171152859999999,
+        -0.054416589999999765,
+        7.68543613
+      ],
+      "direction": [
+        -0.05960362666421104,
+        -0.8815420901334144,
+        -0.4683278242979845
+      ],
+      "colorSrgb": [
+        1.0,
+        0.6941176470588235,
+        0.3607843137254902
+      ],
+      "intensity": 70.51651000976562,
+      "units": "<LightUnits.CANDELAS: 1>",
+      "range": 10.0,
+      "innerAngle": 0,
+      "outerAngle": 20.16455841064453,
+      "sourceSize": [
+        0.0,
+        0.0
+      ],
+      "castsShadow": true,
+      "inverseSquare": true
+    },
+    {
+      "name": "SpotLight18",
+      "sourceActor": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.SpotLight_19",
+      "kind": "spot",
+      "position": [
+        -4.87115286,
+        -0.054416589999999765,
+        6.085436130000001
+      ],
+      "direction": [
+        -0.05960362666421104,
+        -0.8815420901334144,
+        -0.4683278242979845
+      ],
+      "colorSrgb": [
+        1.0,
+        0.6941176470588235,
+        0.3607843137254902
+      ],
+      "intensity": 70.51651000976562,
+      "units": "<LightUnits.CANDELAS: 1>",
+      "range": 10.0,
+      "innerAngle": 0,
+      "outerAngle": 20.16455841064453,
+      "sourceSize": [
+        0.0,
+        0.0
+      ],
+      "castsShadow": true,
+      "inverseSquare": true
+    },
+    {
+      "name": "SpotLight19",
+      "sourceActor": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.SpotLight_20",
+      "kind": "spot",
+      "position": [
+        -4.87115286,
+        -0.054416589999999765,
+        4.38543613
+      ],
+      "direction": [
+        -0.05960362666421104,
+        -0.8815420901334144,
+        -0.4683278242979845
+      ],
+      "colorSrgb": [
+        1.0,
+        0.6941176470588235,
+        0.3607843137254902
+      ],
+      "intensity": 70.51651000976562,
+      "units": "<LightUnits.CANDELAS: 1>",
+      "range": 10.0,
+      "innerAngle": 0,
+      "outerAngle": 20.16455841064453,
+      "sourceSize": [
+        0.0,
+        0.0
+      ],
+      "castsShadow": true,
+      "inverseSquare": true
+    },
+    {
+      "name": "RectLight10",
+      "sourceActor": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.RectLight_15",
+      "kind": "area-proxy",
+      "position": [
+        -3.1379614100000004,
+        -0.53629548,
+        7.29815071
+      ],
+      "direction": [
+        -4.440892098500626e-16,
+        -1.0000000000000004,
+        -1.1102230246251565e-16
+      ],
+      "colorSrgb": [
+        1.0,
+        0.9764705882352941,
+        0.8666666666666667
+      ],
+      "intensity": 5.0,
+      "units": "<LightUnits.CANDELAS: 1>",
+      "range": 10.0,
+      "innerAngle": 0,
+      "outerAngle": 72,
+      "sourceSize": [
+        0.96,
+        0.96
+      ],
+      "castsShadow": true,
+      "inverseSquare": null
+    },
+    {
+      "name": "SpotLight20",
+      "sourceActor": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.SpotLight_13",
+      "kind": "spot",
+      "position": [
+        0.6288471400000001,
+        -0.25441659,
+        1.38543613
+      ],
+      "direction": [
+        -0.05960362666421104,
+        -0.8815420901334144,
+        -0.4683278242979845
+      ],
+      "colorSrgb": [
+        1.0,
+        0.6941176470588235,
+        0.3607843137254902
+      ],
+      "intensity": 70.51651000976562,
+      "units": "<LightUnits.CANDELAS: 1>",
+      "range": 10.0,
+      "innerAngle": 0,
+      "outerAngle": 20.16455841064453,
+      "sourceSize": [
+        0.0,
+        0.0
+      ],
+      "castsShadow": true,
+      "inverseSquare": true
+    },
+    {
+      "name": "SpotLight21",
+      "sourceActor": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.SpotLight_14",
+      "kind": "spot",
+      "position": [
+        3.3156105791784674,
+        3.1988160798303222,
+        -0.8525750871173097
+      ],
+      "direction": [
+        0.4683278235727464,
+        -0.8815420901334059,
+        -0.059603632362804915
+      ],
+      "colorSrgb": [
+        1.0,
+        0.6941176470588235,
+        0.3607843137254902
+      ],
+      "intensity": 97.45964050292969,
+      "units": "<LightUnits.CANDELAS: 1>",
+      "range": 10.0,
+      "innerAngle": 0,
+      "outerAngle": 20.16455841064453,
+      "sourceSize": [
+        0.0,
+        0.0
+      ],
+      "castsShadow": true,
+      "inverseSquare": true
+    },
+    {
+      "name": "SpotLight22",
+      "sourceActor": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.SpotLight_21",
+      "kind": "spot",
+      "position": [
+        2.9164216227856445,
+        3.1988160800000003,
+        -5.969640061923829
+      ],
+      "direction": [
+        0.3757819759803408,
+        -0.8815420901334106,
+        -0.2857821720323506
+      ],
+      "colorSrgb": [
+        1.0,
+        0.6941176470588235,
+        0.3607843137254902
+      ],
+      "intensity": 97.45964050292969,
+      "units": "<LightUnits.CANDELAS: 1>",
+      "range": 10.0,
+      "innerAngle": 0,
+      "outerAngle": 20.16455841064453,
+      "sourceSize": [
+        0.0,
+        0.0
+      ],
+      "castsShadow": true,
+      "inverseSquare": true
+    },
+    {
+      "name": "RectLight11",
+      "sourceActor": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.RectLight_16",
+      "kind": "area-proxy",
+      "position": [
+        -1.5281591417285154,
+        3.5,
+        -8.666032183583985
+      ],
+      "direction": [
+        -2.220446049250313e-16,
+        -1.0,
+        2.465190328815662e-32
+      ],
+      "colorSrgb": [
+        1.0,
+        0.8549019607843137,
+        0.7137254901960784
+      ],
+      "intensity": 8.0,
+      "units": "<LightUnits.CANDELAS: 1>",
+      "range": 10.0,
+      "innerAngle": 0,
+      "outerAngle": 72,
+      "sourceSize": [
+        0.64,
+        0.64
+      ],
+      "castsShadow": true,
+      "inverseSquare": null
+    },
+    {
+      "name": "SpotLight23",
+      "sourceActor": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.SpotLight_22",
+      "kind": "spot",
+      "position": [
+        5.842612419755887,
+        3.6256076062993032,
+        2.4331773271995383
+      ],
+      "direction": [
+        2.220446049250313e-16,
+        -1.0,
+        9.860761315262648e-32
+      ],
+      "colorSrgb": [
+        1.0,
+        0.8431372549019608,
+        0.7490196078431373
+      ],
+      "intensity": 81.61634826660156,
+      "units": "<LightUnits.CANDELAS: 1>",
+      "range": 10.0,
+      "innerAngle": 0,
+      "outerAngle": 40.62932205200195,
+      "sourceSize": [
+        0.0,
+        0.0
+      ],
+      "castsShadow": true,
+      "inverseSquare": true
+    }
+  ],
+  "excluded": [
+    {
+      "name": "SpotLight",
+      "reason": "media projection light"
+    }
+  ],
+  "limitations": [
+    "Fixed ACES exposure is a browser calibration, not a reproduction of Unreal film settings.",
+    "Four cached room-surface irradiance probes approximate one diffuse bounce, blended by room proximity, plus a small hemisphere fill; no Lumen GI.",
+    "Rectangular emitters use wide spot proxies for wall occlusion; source position, direction, color and axial candela are retained, source shape is approximate.",
+    "Up to ten local shadow maps are assigned to nearby lights within the texture-unit budget; other local lights are disabled to prevent unshadowed light leaking through walls. Selection changes while travelling, so distant illumination is approximate.",
+    "Temperature tint is an approximate blackbody conversion.",
+    "No projection light functions, volumetric scattering, reflection captures or bloom."
+  ],
+  "indirectMode": "cached one-bounce room irradiance probes"
+}

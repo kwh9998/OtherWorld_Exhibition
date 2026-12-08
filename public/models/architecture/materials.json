@@ -1,0 +1,1096 @@
+{
+  "version": 1,
+  "materials": {
+    "/Engine/EngineMaterials/WorldGridMaterial.WorldGridMaterial": {
+      "kind": "grid",
+      "baseColor": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 1,
+      "metalness": 0,
+      "specular": 0.5,
+      "twoSided": false,
+      "uv": {
+        "repeat": [
+          1,
+          1
+        ],
+        "offset": [
+          0,
+          0
+        ],
+        "rotation": 0
+      },
+      "source": "/Engine/EngineMaterials/WorldGridMaterial.WorldGridMaterial",
+      "name": "WorldGridMaterial",
+      "limitations": [
+        "Engine WorldGrid distance fade is approximated from browser view distance; original checker masks and UV frequencies are retained."
+      ],
+      "map": "/assets/textures/architecture/2dd5f7cb74d2.png",
+      "normalMap": "/assets/textures/architecture/cefcb72d012a.png",
+      "normalScale": [
+        0.3,
+        -0.3
+      ]
+    },
+    "/Game/Calgary/Curtains/Materials/M_Step6_Bronze_Track.M_Step6_Bronze_Track": {
+      "kind": "pbr",
+      "baseColor": [
+        0.10999999940395355,
+        0.07500000298023224,
+        0.03999999910593033
+      ],
+      "roughness": 0.5,
+      "metalness": 0,
+      "specular": 0.5,
+      "twoSided": true,
+      "uv": {
+        "repeat": [
+          1,
+          1
+        ],
+        "offset": [
+          0,
+          0
+        ],
+        "rotation": 0
+      },
+      "source": "/Game/Calgary/Curtains/Materials/M_Step6_Bronze_Track.M_Step6_Bronze_Track",
+      "name": "M_Step6_Bronze_Track",
+      "limitations": [
+        "Unconnected roughness/metallic use standard Unreal defaults (0.5 / 0); native input constants are not exposed by this API."
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ]
+    },
+    "/Game/Calgary/Curtains/Materials/M_Step6_Opaque_Grey_Fabric.M_Step6_Opaque_Grey_Fabric": {
+      "kind": "pbr",
+      "baseColor": [
+        0.04196299985051155,
+        0.12428200244903564,
+        0.2065970003604889
+      ],
+      "roughness": 0.5,
+      "metalness": 0,
+      "specular": 0.5,
+      "twoSided": true,
+      "uv": {
+        "repeat": [
+          1,
+          1
+        ],
+        "offset": [
+          0,
+          0
+        ],
+        "rotation": 0
+      },
+      "source": "/Game/Calgary/Curtains/Materials/M_Step6_Opaque_Grey_Fabric.M_Step6_Opaque_Grey_Fabric",
+      "name": "M_Step6_Opaque_Grey_Fabric",
+      "limitations": [
+        "Unconnected roughness/metallic use standard Unreal defaults (0.5 / 0); native input constants are not exposed by this API."
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ]
+    },
+    "/Game/Calgary/Curtains/Materials/M_Turntable_Matte_Woven_Cloth.M_Turntable_Matte_Woven_Cloth": {
+      "kind": "woven",
+      "baseColor": [
+        0.225,
+        0.23,
+        0.235
+      ],
+      "roughness": 0.94,
+      "metalness": 0,
+      "specular": 0.12,
+      "twoSided": true,
+      "uv": {
+        "repeat": [
+          1,
+          1
+        ],
+        "offset": [
+          0,
+          0
+        ],
+        "rotation": 0
+      },
+      "source": "/Game/Calgary/Curtains/Materials/M_Turntable_Matte_Woven_Cloth.M_Turntable_Matte_Woven_Cloth",
+      "name": "M_Turntable_Matte_Woven_Cloth",
+      "limitations": [
+        "Unreal Cloth shading is approximated by physical-material sheen; derivative-filtered warp/weft math is ported from the original custom shader."
+      ],
+      "sheen": 0.4,
+      "sheenColor": [
+        0.13,
+        0.135,
+        0.14
+      ]
+    },
+    "/Game/Calgary/Overgrowth/Materials/MI_sdxlbexa_DescendingParapet_Rot90.MI_sdxlbexa_DescendingParapet_Rot90": {
+      "kind": "pbr",
+      "baseColor": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "specular": 0.5,
+      "twoSided": false,
+      "uv": {
+        "repeat": [
+          1.683892011642456,
+          1.683892011642456
+        ],
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "rotation": 1.600000023841858,
+        "center": [
+          0.5,
+          0.5
+        ]
+      },
+      "source": "/Game/Calgary/Overgrowth/Materials/MI_sdxlbexa_DescendingParapet_Rot90.MI_sdxlbexa_DescendingParapet_Rot90",
+      "name": "MI_sdxlbexa_DescendingParapet_Rot90",
+      "limitations": [],
+      "map": "/assets/textures/architecture/9c54fff3cc7c.webp",
+      "normalMap": "/assets/textures/architecture/c3f2bea68f90.png",
+      "ormMap": "/assets/textures/architecture/47d4bac1d733.png",
+      "normalScale": [
+        1.0,
+        1.0
+      ],
+      "adjustments": {
+        "saturation": 1.0,
+        "brightness": 3.055227041244507,
+        "contrast": 1.0,
+        "tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "minRoughness": 0.0,
+        "maxRoughness": 1.0
+      },
+      "aoEnabled": false,
+      "aoStrength": 1.0
+    },
+    "/Game/Calgary/WaterGallery/Materials/M_Dark_Timber_Supports.M_Dark_Timber_Supports": {
+      "kind": "pbr",
+      "baseColor": [
+        0.04500000178813934,
+        0.03200000151991844,
+        0.017999999225139618
+      ],
+      "roughness": 0.75,
+      "metalness": 0,
+      "specular": 0.5,
+      "twoSided": false,
+      "uv": {
+        "repeat": [
+          1,
+          1
+        ],
+        "offset": [
+          0,
+          0
+        ],
+        "rotation": 0
+      },
+      "source": "/Game/Calgary/WaterGallery/Materials/M_Dark_Timber_Supports.M_Dark_Timber_Supports",
+      "name": "M_Dark_Timber_Supports",
+      "limitations": [
+        "Unconnected roughness/metallic use standard Unreal defaults (0.5 / 0); native input constants are not exposed by this API."
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ]
+    },
+    "/Game/Calgary/WaterGallery/Materials/M_Living_Pond_Dark_Bed.M_Living_Pond_Dark_Bed": {
+      "kind": "pbr",
+      "baseColor": [
+        0.00800000037997961,
+        0.014000000432133675,
+        0.008999999612569809
+      ],
+      "roughness": 0.949999988079071,
+      "metalness": 0,
+      "specular": 0.5,
+      "twoSided": false,
+      "uv": {
+        "repeat": [
+          1,
+          1
+        ],
+        "offset": [
+          0,
+          0
+        ],
+        "rotation": 0
+      },
+      "source": "/Game/Calgary/WaterGallery/Materials/M_Living_Pond_Dark_Bed.M_Living_Pond_Dark_Bed",
+      "name": "M_Living_Pond_Dark_Bed",
+      "limitations": [
+        "Unconnected roughness/metallic use standard Unreal defaults (0.5 / 0); native input constants are not exposed by this API."
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ]
+    },
+    "/Game/Calgary/WaterGallery/Materials/M_Pale_Gallery_Concrete.M_Pale_Gallery_Concrete": {
+      "kind": "pbr",
+      "baseColor": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 0.8500000238418579,
+      "metalness": 0,
+      "specular": 0.5,
+      "twoSided": false,
+      "uv": {
+        "repeat": [
+          1,
+          1
+        ],
+        "offset": [
+          0,
+          0
+        ],
+        "rotation": 0
+      },
+      "source": "/Game/Calgary/WaterGallery/Materials/M_Pale_Gallery_Concrete.M_Pale_Gallery_Concrete",
+      "name": "M_Pale_Gallery_Concrete",
+      "limitations": [
+        "Unconnected roughness/metallic use standard Unreal defaults (0.5 / 0); native input constants are not exposed by this API."
+      ],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "map": "/assets/textures/architecture/8697dbffdea3.webp",
+      "normalMap": "/assets/textures/architecture/fd81847dd274.png",
+      "normalScale": [
+        1,
+        1
+      ]
+    },
+    "/Game/Calgary/WaterGallery/Materials/M_Pale_Quixel_Timber.M_Pale_Quixel_Timber": {
+      "kind": "pbr",
+      "baseColor": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 0.5199999809265137,
+      "metalness": 0.0,
+      "specular": 0.5,
+      "twoSided": false,
+      "uv": {
+        "repeat": [
+          1,
+          1
+        ],
+        "offset": [
+          0,
+          0
+        ],
+        "rotation": 0
+      },
+      "source": "/Game/Calgary/WaterGallery/Materials/M_Pale_Quixel_Timber.M_Pale_Quixel_Timber",
+      "name": "M_Pale_Quixel_Timber",
+      "limitations": [],
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "normalMap": "/assets/textures/architecture/763dee46de7f.png",
+      "normalScale": [
+        1,
+        1
+      ],
+      "map": "/assets/textures/architecture/68e5a72853f0.webp",
+      "adjustments": {
+        "mixColor": [
+          0.41999998688697815,
+          0.30000001192092896,
+          0.1599999964237213
+        ],
+        "mixAmount": 0.27000001072883606
+      }
+    },
+    "/Game/Calgary/WaterGallery/Materials/M_Soft_White_Gallery_Ceiling.M_Soft_White_Gallery_Ceiling": {
+      "kind": "pbr",
+      "baseColor": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 0.8799999952316284,
+      "metalness": 0,
+      "specular": 0.5,
+      "twoSided": false,
+      "uv": {
+        "repeat": [
+          1,
+          1
+        ],
+        "offset": [
+          0,
+          0
+        ],
+        "rotation": 0
+      },
+      "source": "/Game/Calgary/WaterGallery/Materials/M_Soft_White_Gallery_Ceiling.M_Soft_White_Gallery_Ceiling",
+      "name": "M_Soft_White_Gallery_Ceiling",
+      "limitations": [
+        "Unconnected roughness/metallic use standard Unreal defaults (0.5 / 0); native input constants are not exposed by this API."
+      ],
+      "emissive": [
+        0.00800000037997961,
+        0.008999999612569809,
+        0.00800000037997961
+      ],
+      "map": "/assets/textures/architecture/cd4fe887e288.webp"
+    },
+    "/Game/Fab/Megascans/Surfaces/Concrete_Slab_segjee0a/Medium/segjee0a_tier_2/Materials/MI_segjee0a.MI_segjee0a": {
+      "kind": "pbr",
+      "baseColor": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "specular": 0.5,
+      "twoSided": false,
+      "uv": {
+        "repeat": [
+          1.0,
+          1.0
+        ],
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "rotation": 0
+      },
+      "source": "/Game/Fab/Megascans/Surfaces/Concrete_Slab_segjee0a/Medium/segjee0a_tier_2/Materials/MI_segjee0a.MI_segjee0a",
+      "name": "MI_segjee0a",
+      "limitations": [],
+      "map": "/assets/textures/architecture/8697dbffdea3.webp",
+      "normalMap": "/assets/textures/architecture/fd81847dd274.png",
+      "ormMap": "/assets/textures/architecture/d5296e0dd78f.png",
+      "normalScale": [
+        1.0,
+        1.0
+      ],
+      "adjustments": {
+        "saturation": 1.0,
+        "brightness": 2.0,
+        "contrast": 0.5,
+        "tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "minRoughness": 0.0,
+        "maxRoughness": 1.0
+      },
+      "aoEnabled": false,
+      "aoStrength": 1.0
+    },
+    "/Game/Fab/Megascans/Surfaces/Glazed_Ceramic_Tiles_uiemcaon/High/uiemcaon_tier_1/Materials/MI_uiemcaon.MI_uiemcaon": {
+      "kind": "pbr",
+      "baseColor": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "specular": 0.5,
+      "twoSided": false,
+      "uv": {
+        "repeat": [
+          1.5939979553222656,
+          1.5939979553222656
+        ],
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "rotation": 0
+      },
+      "source": "/Game/Fab/Megascans/Surfaces/Glazed_Ceramic_Tiles_uiemcaon/High/uiemcaon_tier_1/Materials/MI_uiemcaon.MI_uiemcaon",
+      "name": "MI_uiemcaon",
+      "limitations": [],
+      "map": "/assets/textures/architecture/04e99e333a89.webp",
+      "normalMap": "/assets/textures/architecture/b62fc2c8d9bb.png",
+      "ormMap": "/assets/textures/architecture/077d2e7b580b.png",
+      "normalScale": [
+        1.0,
+        1.0
+      ],
+      "adjustments": {
+        "saturation": 0.5,
+        "brightness": 1.0,
+        "contrast": 1.0,
+        "tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "minRoughness": 0.0,
+        "maxRoughness": 1.0
+      },
+      "aoEnabled": false,
+      "aoStrength": 1.0
+    },
+    "/Game/Fab/Megascans/Surfaces/Glazed_Ceramic_Tiles_uiemcaon/High/uiemcaon_tier_1/Materials/MI_uiemcaon1.MI_uiemcaon1": {
+      "kind": "pbr",
+      "baseColor": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "specular": 0.5,
+      "twoSided": false,
+      "uv": {
+        "repeat": [
+          6.803664207458496,
+          6.803664207458496
+        ],
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "rotation": 0
+      },
+      "source": "/Game/Fab/Megascans/Surfaces/Glazed_Ceramic_Tiles_uiemcaon/High/uiemcaon_tier_1/Materials/MI_uiemcaon1.MI_uiemcaon1",
+      "name": "MI_uiemcaon1",
+      "limitations": [],
+      "map": "/assets/textures/architecture/04e99e333a89.webp",
+      "normalMap": "/assets/textures/architecture/b62fc2c8d9bb.png",
+      "ormMap": "/assets/textures/architecture/077d2e7b580b.png",
+      "normalScale": [
+        1.0,
+        1.0
+      ],
+      "adjustments": {
+        "saturation": 0.5,
+        "brightness": 1.0,
+        "contrast": 1.0,
+        "tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "minRoughness": -0.12266699969768524,
+        "maxRoughness": 1.0
+      },
+      "aoEnabled": false,
+      "aoStrength": 1.0
+    },
+    "/Game/Fab/Megascans/Surfaces/Glazed_Ceramic_Tiles_uiemcaon/High/uiemcaon_tier_1/Materials/MI_uiemcaon2.MI_uiemcaon2": {
+      "kind": "pbr",
+      "baseColor": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "specular": 0.5,
+      "twoSided": false,
+      "uv": {
+        "repeat": [
+          12.640010833740234,
+          12.640010833740234
+        ],
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "rotation": 0
+      },
+      "source": "/Game/Fab/Megascans/Surfaces/Glazed_Ceramic_Tiles_uiemcaon/High/uiemcaon_tier_1/Materials/MI_uiemcaon2.MI_uiemcaon2",
+      "name": "MI_uiemcaon2",
+      "limitations": [],
+      "map": "/assets/textures/architecture/04e99e333a89.webp",
+      "normalMap": "/assets/textures/architecture/b62fc2c8d9bb.png",
+      "ormMap": "/assets/textures/architecture/077d2e7b580b.png",
+      "normalScale": [
+        1.0,
+        1.0
+      ],
+      "adjustments": {
+        "saturation": 0.5,
+        "brightness": 1.0,
+        "contrast": 1.0,
+        "tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "minRoughness": 0.0,
+        "maxRoughness": 1.0
+      },
+      "aoEnabled": false,
+      "aoStrength": 1.0
+    },
+    "/Game/Fab/Megascans/Surfaces/Urban_European_Park_Path_Concrete_Small_yfjmbczf89fh/High/yfjmbczf89fh_tier_1/Materials/MI_yfjmbczf89fh.MI_yfjmbczf89fh": {
+      "kind": "pbr",
+      "baseColor": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "specular": 0.5,
+      "twoSided": false,
+      "uv": {
+        "repeat": [
+          1.0,
+          1.0
+        ],
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "rotation": 0
+      },
+      "source": "/Game/Fab/Megascans/Surfaces/Urban_European_Park_Path_Concrete_Small_yfjmbczf89fh/High/yfjmbczf89fh_tier_1/Materials/MI_yfjmbczf89fh.MI_yfjmbczf89fh",
+      "name": "MI_yfjmbczf89fh",
+      "limitations": [],
+      "map": "/assets/textures/architecture/a40a44db25e9.webp",
+      "normalMap": "/assets/textures/architecture/e983c34cafb7.png",
+      "ormMap": "/assets/textures/architecture/518ecc00ceb8.png",
+      "normalScale": [
+        1.0,
+        1.0
+      ],
+      "adjustments": {
+        "saturation": 1.0,
+        "brightness": 0.2586669921875,
+        "contrast": 1.0,
+        "tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "minRoughness": 0.0,
+        "maxRoughness": 1.0
+      },
+      "aoEnabled": false,
+      "aoStrength": 1.0
+    },
+    "/Game/Fab/Megascans/Surfaces/Wall_Plaster_thbmaign/Medium/thbmaign_tier_2/Materials/MI_thbmaign.MI_thbmaign": {
+      "kind": "pbr",
+      "baseColor": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "specular": 0.5,
+      "twoSided": false,
+      "uv": {
+        "repeat": [
+          1.0,
+          1.0
+        ],
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "rotation": 0
+      },
+      "source": "/Game/Fab/Megascans/Surfaces/Wall_Plaster_thbmaign/Medium/thbmaign_tier_2/Materials/MI_thbmaign.MI_thbmaign",
+      "name": "MI_thbmaign",
+      "limitations": [],
+      "map": "/assets/textures/architecture/43942a4fbfab.webp",
+      "normalMap": "/assets/textures/architecture/aaf1aac7b653.png",
+      "ormMap": "/assets/textures/architecture/10986b6e0710.png",
+      "normalScale": [
+        1.0,
+        1.0
+      ],
+      "adjustments": {
+        "saturation": 1.0,
+        "brightness": 1.0,
+        "contrast": 1.0,
+        "tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "minRoughness": 0.0,
+        "maxRoughness": 1.0
+      },
+      "aoEnabled": false,
+      "aoStrength": 1.0
+    },
+    "/Game/Fab/Megascans/Surfaces/Wooden_Floor_udulbein/Medium/udulbein_tier_2/Materials/MI_udulbein.MI_udulbein": {
+      "kind": "pbr",
+      "baseColor": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "specular": 0.5,
+      "twoSided": false,
+      "uv": {
+        "repeat": [
+          1.0,
+          1.0
+        ],
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "rotation": 0
+      },
+      "source": "/Game/Fab/Megascans/Surfaces/Wooden_Floor_udulbein/Medium/udulbein_tier_2/Materials/MI_udulbein.MI_udulbein",
+      "name": "MI_udulbein",
+      "limitations": [],
+      "map": "/assets/textures/architecture/68e5a72853f0.webp",
+      "normalMap": "/assets/textures/architecture/763dee46de7f.png",
+      "ormMap": "/assets/textures/architecture/4c11d929f213.png",
+      "normalScale": [
+        1.0,
+        1.0
+      ],
+      "adjustments": {
+        "saturation": 1.0,
+        "brightness": 1.0,
+        "contrast": 1.0,
+        "tint": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "minRoughness": 0.0,
+        "maxRoughness": 1.0
+      },
+      "aoEnabled": false,
+      "aoStrength": 1.0
+    },
+    "__unassigned__": {
+      "kind": "pbr",
+      "baseColor": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "roughness": 0.5,
+      "metalness": 0,
+      "specular": 0.5,
+      "twoSided": false,
+      "uv": {
+        "repeat": [
+          1,
+          1
+        ],
+        "offset": [
+          0,
+          0
+        ],
+        "rotation": 0
+      },
+      "source": null,
+      "name": "Unassigned source slot",
+      "limitations": [
+        "The original slot has no material assigned; a neutral default surface is shown."
+      ]
+    }
+  },
+  "textures": [
+    {
+      "source": "/Engine/EngineMaterials/T_Default_Material_Grid_M.T_Default_Material_Grid_M",
+      "url": "/assets/textures/architecture/2dd5f7cb74d2.png",
+      "role": "linear",
+      "sourceDimensions": [
+        512,
+        512
+      ],
+      "dimensions": [
+        512,
+        512
+      ],
+      "bytes": 100241,
+      "colorSpace": "linear",
+      "sourceSha256": "ace1e0ad4210d1bc6435df54b52d02939b63a987ee5f8b55a855c30fee8478aa",
+      "normalY": -1
+    },
+    {
+      "source": "/Engine/EngineMaterials/T_Default_Material_Grid_N.T_Default_Material_Grid_N",
+      "url": "/assets/textures/architecture/cefcb72d012a.png",
+      "role": "normal",
+      "sourceDimensions": [
+        256,
+        256
+      ],
+      "dimensions": [
+        256,
+        256
+      ],
+      "bytes": 2714,
+      "colorSpace": "linear",
+      "sourceSha256": "1a4be5d579f7e06e95ea7460cc2b11cae4d53113da6c8abeda7fa9d6ecbd1463",
+      "normalY": -1
+    },
+    {
+      "source": "/Game/Fab/Megascans/Surfaces/Concrete_Slab_sdxlbexa/Medium/sdxlbexa_tier_2/Textures/T_sdxlbexa_2K_B.T_sdxlbexa_2K_B",
+      "url": "/assets/textures/architecture/9c54fff3cc7c.webp",
+      "role": "color",
+      "sourceDimensions": [
+        2048,
+        2048
+      ],
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "bytes": 1405516,
+      "colorSpace": "srgb",
+      "sourceSha256": "286dd61641eb78b06c49dedec8cabd65dcbdf34465bc8a76905b392862da83ed",
+      "normalY": -1
+    },
+    {
+      "source": "/Game/Fab/Megascans/Surfaces/Concrete_Slab_sdxlbexa/Medium/sdxlbexa_tier_2/Textures/T_sdxlbexa_2K_N.T_sdxlbexa_2K_N",
+      "url": "/assets/textures/architecture/c3f2bea68f90.png",
+      "role": "normal",
+      "sourceDimensions": [
+        2048,
+        2048
+      ],
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "bytes": 1390850,
+      "colorSpace": "linear",
+      "sourceSha256": "5563c731b2715a7d837d28d7481691ff000af7c72ddfc17baed005d64b4b88b8",
+      "normalY": 1
+    },
+    {
+      "source": "/Game/Fab/Megascans/Surfaces/Concrete_Slab_sdxlbexa/Medium/sdxlbexa_tier_2/Textures/T_sdxlbexa_2K_ORM.T_sdxlbexa_2K_ORM",
+      "url": "/assets/textures/architecture/47d4bac1d733.png",
+      "role": "orm",
+      "sourceDimensions": [
+        2048,
+        2048
+      ],
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "bytes": 609442,
+      "colorSpace": "linear",
+      "sourceSha256": "aec139294779bb0537240c582900e0b87b95b054ce6962059c0af509f68037ed",
+      "normalY": -1
+    },
+    {
+      "source": "/Game/Fab/Megascans/Surfaces/Concrete_Slab_segjee0a/Medium/segjee0a_tier_2/Textures/T_segjee0a_2K_B.T_segjee0a_2K_B",
+      "url": "/assets/textures/architecture/8697dbffdea3.webp",
+      "role": "color",
+      "sourceDimensions": [
+        2048,
+        2048
+      ],
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "bytes": 1668836,
+      "colorSpace": "srgb",
+      "sourceSha256": "9b8a77a1dfcc30c90a43dacbf001cd0ebe886b2b77834d47da069f4c36ca84ac",
+      "normalY": -1
+    },
+    {
+      "source": "/Game/Fab/Megascans/Surfaces/Concrete_Slab_segjee0a/Medium/segjee0a_tier_2/Textures/T_segjee0a_2K_N.T_segjee0a_2K_N",
+      "url": "/assets/textures/architecture/fd81847dd274.png",
+      "role": "normal",
+      "sourceDimensions": [
+        2048,
+        2048
+      ],
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "bytes": 1354110,
+      "colorSpace": "linear",
+      "sourceSha256": "825b774c296ae1df685d6f2ff744b1a9db3cb0db40b5520c0fa2df9c91ebef74",
+      "normalY": 1
+    },
+    {
+      "source": "/Game/Fab/Megascans/Surfaces/Wooden_Floor_udulbein/Medium/udulbein_tier_2/Textures/T_udulbein_2K_N.T_udulbein_2K_N",
+      "url": "/assets/textures/architecture/763dee46de7f.png",
+      "role": "normal",
+      "sourceDimensions": [
+        2048,
+        2048
+      ],
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "bytes": 1447891,
+      "colorSpace": "linear",
+      "sourceSha256": "2a43e00fff49bf72a6c95d263e263aa1b1cd4ec99e7bcf9d601096e2b214fb88",
+      "normalY": 1
+    },
+    {
+      "source": "/Game/Fab/Megascans/Surfaces/Wooden_Floor_udulbein/Medium/udulbein_tier_2/Textures/T_udulbein_2K_B.T_udulbein_2K_B",
+      "url": "/assets/textures/architecture/68e5a72853f0.webp",
+      "role": "color",
+      "sourceDimensions": [
+        2048,
+        2048
+      ],
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "bytes": 1395218,
+      "colorSpace": "srgb",
+      "sourceSha256": "d2ac871684042f3344ccb6f680e6e55c6b566ce00150425306aa811f3d9dd1ad",
+      "normalY": -1
+    },
+    {
+      "source": "/Game/Calgary/WaterGallery/Textures/T_WaterGallery_CeilingPanels.T_WaterGallery_CeilingPanels",
+      "url": "/assets/textures/architecture/cd4fe887e288.webp",
+      "role": "color",
+      "sourceDimensions": [
+        1024,
+        1024
+      ],
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "bytes": 43360,
+      "colorSpace": "srgb",
+      "sourceSha256": "5db59b24bd58611a07daefc39d97e8ae299702958ec91e5ba859fe7483be155e",
+      "normalY": -1
+    },
+    {
+      "source": "/Game/Fab/Megascans/Surfaces/Concrete_Slab_segjee0a/Medium/segjee0a_tier_2/Textures/T_segjee0a_2K_ORM.T_segjee0a_2K_ORM",
+      "url": "/assets/textures/architecture/d5296e0dd78f.png",
+      "role": "orm",
+      "sourceDimensions": [
+        2048,
+        2048
+      ],
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "bytes": 940231,
+      "colorSpace": "linear",
+      "sourceSha256": "935525d8a727ff97efe9cb7c0fd4e0f51997de3c043f98088baf50f76428af98",
+      "normalY": -1
+    },
+    {
+      "source": "/Game/Fab/Megascans/Surfaces/Glazed_Ceramic_Tiles_uiemcaon/High/uiemcaon_tier_1/Textures/T_uiemcaon_4K_B.T_uiemcaon_4K_B",
+      "url": "/assets/textures/architecture/04e99e333a89.webp",
+      "role": "color",
+      "sourceDimensions": [
+        4096,
+        4096
+      ],
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "bytes": 1944204,
+      "colorSpace": "srgb",
+      "sourceSha256": "3c161e640d0677bdc7c97ea6d49f6ab239584996f8cd1cd3c81c8479c8831b7d",
+      "normalY": -1
+    },
+    {
+      "source": "/Game/Fab/Megascans/Surfaces/Glazed_Ceramic_Tiles_uiemcaon/High/uiemcaon_tier_1/Textures/T_uiemcaon_4K_N.T_uiemcaon_4K_N",
+      "url": "/assets/textures/architecture/b62fc2c8d9bb.png",
+      "role": "normal",
+      "sourceDimensions": [
+        4096,
+        4096
+      ],
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "bytes": 1458910,
+      "colorSpace": "linear",
+      "sourceSha256": "be44ad032693945b93b78c48f9b58faf96040d8e43ab03c0b58d3e46ca7bb515",
+      "normalY": 1
+    },
+    {
+      "source": "/Game/Fab/Megascans/Surfaces/Glazed_Ceramic_Tiles_uiemcaon/High/uiemcaon_tier_1/Textures/T_uiemcaon_4K_ORM.T_uiemcaon_4K_ORM",
+      "url": "/assets/textures/architecture/077d2e7b580b.png",
+      "role": "orm",
+      "sourceDimensions": [
+        4096,
+        4096
+      ],
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "bytes": 1273433,
+      "colorSpace": "linear",
+      "sourceSha256": "517948e00bb4fc6ab0f2cf8b28047972a45a1148158936695b71786c00938922",
+      "normalY": -1
+    },
+    {
+      "source": "/Game/Fab/Megascans/Surfaces/Urban_European_Park_Path_Concrete_Small_yfjmbczf89fh/High/yfjmbczf89fh_tier_1/Textures/T_yfjmbczf89fh_4k_B.T_yfjmbczf89fh_4k_B",
+      "url": "/assets/textures/architecture/a40a44db25e9.webp",
+      "role": "color",
+      "sourceDimensions": [
+        4096,
+        2048
+      ],
+      "dimensions": [
+        2048,
+        1024
+      ],
+      "bytes": 3786,
+      "colorSpace": "srgb",
+      "sourceSha256": "4f99cc3a9c5dc3edd5445c5694d90a5d7e1e0b32d266646dd8b500b45d4ffb69",
+      "normalY": -1
+    },
+    {
+      "source": "/Game/Fab/Megascans/Surfaces/Urban_European_Park_Path_Concrete_Small_yfjmbczf89fh/High/yfjmbczf89fh_tier_1/Textures/T_yfjmbczf89fh_4k_N.T_yfjmbczf89fh_4k_N",
+      "url": "/assets/textures/architecture/e983c34cafb7.png",
+      "role": "normal",
+      "sourceDimensions": [
+        4096,
+        2048
+      ],
+      "dimensions": [
+        1024,
+        512
+      ],
+      "bytes": 1085419,
+      "colorSpace": "linear",
+      "sourceSha256": "eebc9ce2d82ef35aca8c638199a67098e2ffeff8e8886ce7dcb1097bcefa6a2a",
+      "normalY": 1
+    },
+    {
+      "source": "/Game/Fab/Megascans/Surfaces/Urban_European_Park_Path_Concrete_Small_yfjmbczf89fh/High/yfjmbczf89fh_tier_1/Textures/T_yfjmbczf89fh_4k_ORM.T_yfjmbczf89fh_4k_ORM",
+      "url": "/assets/textures/architecture/518ecc00ceb8.png",
+      "role": "orm",
+      "sourceDimensions": [
+        4096,
+        2048
+      ],
+      "dimensions": [
+        1024,
+        512
+      ],
+      "bytes": 729654,
+      "colorSpace": "linear",
+      "sourceSha256": "2e396ab88ac33daa692ff33ed30487cc7e8e191d1c8389056de50ea89bbd9a96",
+      "normalY": -1
+    },
+    {
+      "source": "/Game/Fab/Megascans/Surfaces/Wall_Plaster_thbmaign/Medium/thbmaign_tier_2/Textures/T_thbmaign_2K_B.T_thbmaign_2K_B",
+      "url": "/assets/textures/architecture/43942a4fbfab.webp",
+      "role": "color",
+      "sourceDimensions": [
+        2048,
+        2048
+      ],
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "bytes": 1240550,
+      "colorSpace": "srgb",
+      "sourceSha256": "d21dec432e4708c556aa6b97966b8f5808a48ee621de0d5513ee5e9f87ab3d82",
+      "normalY": -1
+    },
+    {
+      "source": "/Game/Fab/Megascans/Surfaces/Wall_Plaster_thbmaign/Medium/thbmaign_tier_2/Textures/T_thbmaign_2K_N.T_thbmaign_2K_N",
+      "url": "/assets/textures/architecture/aaf1aac7b653.png",
+      "role": "normal",
+      "sourceDimensions": [
+        2048,
+        2048
+      ],
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "bytes": 1096571,
+      "colorSpace": "linear",
+      "sourceSha256": "01ccf4d613ed75ff536c6b34d824187e7866f774d52cc873095b78b89b59a81d",
+      "normalY": 1
+    },
+    {
+      "source": "/Game/Fab/Megascans/Surfaces/Wall_Plaster_thbmaign/Medium/thbmaign_tier_2/Textures/T_thbmaign_2K_ORM.T_thbmaign_2K_ORM",
+      "url": "/assets/textures/architecture/10986b6e0710.png",
+      "role": "orm",
+      "sourceDimensions": [
+        2048,
+        2048
+      ],
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "bytes": 586663,
+      "colorSpace": "linear",
+      "sourceSha256": "af3f710e5cba7371a6e2ca198e021aa0cf59415710d514fde1a665d516873ebf",
+      "normalY": -1
+    },
+    {
+      "source": "/Game/Fab/Megascans/Surfaces/Wooden_Floor_udulbein/Medium/udulbein_tier_2/Textures/T_udulbein_2K_ORM.T_udulbein_2K_ORM",
+      "url": "/assets/textures/architecture/4c11d929f213.png",
+      "role": "orm",
+      "sourceDimensions": [
+        2048,
+        2048
+      ],
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "bytes": 663027,
+      "colorSpace": "linear",
+      "sourceSha256": "a55abc515b72911dc2c42123a901e5a5a9bfda43795295d17b0aa5144a290a6c",
+      "normalY": -1
+    }
+  ],
+  "statistics": {
+    "materialDefinitions": 18,
+    "sourceMaterials": 17,
+    "textureFiles": 21,
+    "textureBytes": 20440626
+  }
+}

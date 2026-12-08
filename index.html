@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#e8e9e5" />
+    <meta name="description" content="Contemporary Calgary virtual exhibition — browser rendering foundation." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Web Exhibition · Contemporary Calgary</title>
+  </head>
+  <body>
+    <main id="app">
+      <div id="viewport" aria-label="Interactive 3D scene"></div>
+      <header class="masthead">
+        <p class="eyebrow">Contemporary Calgary</p>
+        <h1>Web Exhibition<span class="period">.</span></h1>
+        <p class="subtitle">A space taking shape.</p>
+      </header>
+      <aside id="diagnostics" aria-label="Rendering diagnostics">
+        <div class="panel-heading"><span class="status-dot"></span>Live renderer</div>
+        <div id="fps-panel" aria-label="Frames per second graph"></div>
+        <dl class="metrics">
+          <div><dt>Draw calls</dt><dd id="metric-calls">—</dd></div>
+          <div><dt>Triangles</dt><dd id="metric-triangles">—</dd></div>
+          <div><dt>Geometries</dt><dd id="metric-geometries">—</dd></div>
+          <div><dt>Textures</dt><dd id="metric-textures">—</dd></div>
+        </dl>
+        <p id="viewport-size" class="panel-footnote">Initializing…</p>
+      </aside>
+      <footer class="scene-footer">
+        <div><p class="eyebrow">Scene 001 / Foundation</p><p class="scene-label">Light, form &amp; space</p><p class="scene-note">Temporary geometry · no exhibition assets loaded</p></div>
+        <p class="control-hint"><span>Drag to orbit</span><span>Scroll to zoom</span><span>Right-drag to pan</span></p>
+      </footer>
+      <p id="status" class="status" role="status">Preparing the scene…</p>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

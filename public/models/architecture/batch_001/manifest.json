@@ -1,0 +1,369 @@
+{
+  "version": 1,
+  "category": "architecture",
+  "batch": "architecture_001",
+  "units": "metres",
+  "coordinate_system": "glTF right-handed Y-up",
+  "conversion": {
+    "translation": "UE(x,z,y) * 0.01",
+    "quaternion": "(-x,-z,-y,w)",
+    "scale": "UE(x,z,y)"
+  },
+  "material_mode": "transient constant opaque placeholders; original materials excluded",
+  "objects": [
+    {
+      "id": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.StaticMeshActor_137",
+      "name": "Right blue room wall 01",
+      "source_mesh": "/Game/Calgary/BlueprintRoomsAxisAligned/SM_Right_blue_room_wall_01_AxisAligned.SM_Right_blue_room_wall_01_AxisAligned",
+      "source_materials": [
+        "/Engine/EngineMaterials/WorldGridMaterial.WorldGridMaterial"
+      ],
+      "folder": "Architecture/09 Blueprint Added Rooms",
+      "parent_actor": null,
+      "url": "/models/architecture/batch_001/right_blue_room_wall_01.glb",
+      "world_transform": {
+        "translation": [
+          13.560044555664064,
+          1.8,
+          -11.394417724609376
+        ],
+        "rotation": [
+          -0.0,
+          -0.5019268181932333,
+          0.0,
+          0.8649100931185949
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "unreal_actor_transform": {
+        "translation_cm": [
+          1356.0044555664062,
+          -1139.4417724609375,
+          180.0
+        ],
+        "rotation_xyzw": [
+          0.0,
+          -0.0,
+          0.5019268181932333,
+          0.8649100931185949
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "expected_world_bounds": {
+        "center": [
+          13.55900752773727,
+          1.8,
+          -11.405146881270662
+        ],
+        "extent": [
+          0.7536598435230144,
+          1.8,
+          0.48328927385347925
+        ]
+      }
+    },
+    {
+      "id": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.StaticMeshActor_138",
+      "name": "Right blue room wall 02",
+      "source_mesh": "/Game/Calgary/BlueprintRoomsAxisAligned/SM_Right_blue_room_wall_02_AxisAligned.SM_Right_blue_room_wall_02_AxisAligned",
+      "source_materials": [
+        "/Engine/EngineMaterials/WorldGridMaterial.WorldGridMaterial"
+      ],
+      "folder": "Architecture/09 Blueprint Added Rooms",
+      "parent_actor": null,
+      "url": "/models/architecture/batch_001/right_blue_room_wall_02.glb",
+      "world_transform": {
+        "translation": [
+          17.31776965423031,
+          1.8,
+          -16.92654994282832
+        ],
+        "rotation": [
+          -0.0,
+          -0.26392697978846413,
+          0.0,
+          0.9645426633071965
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          2.9099119108369145
+        ]
+      },
+      "unreal_actor_transform": {
+        "translation_cm": [
+          1731.776965423031,
+          -1692.654994282832,
+          180.0
+        ],
+        "rotation_xyzw": [
+          0.0,
+          -0.0,
+          0.26392697978846413,
+          0.9645426633071965
+        ],
+        "scale": [
+          1.0,
+          2.9099119108369145,
+          1.0
+        ]
+      },
+      "expected_world_bounds": {
+        "center": [
+          17.331955842412334,
+          1.8,
+          -17.00997332263643
+        ],
+        "extent": [
+          3.1808742015017266,
+          1.8,
+          5.292067542098072
+        ]
+      }
+    },
+    {
+      "id": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.StaticMeshActor_139",
+      "name": "Right blue room wall 03",
+      "source_mesh": "/Game/Calgary/BlueprintRoomsAxisAligned/SM_Right_blue_room_wall_03_AxisAligned.SM_Right_blue_room_wall_03_AxisAligned",
+      "source_materials": [
+        "/Engine/EngineMaterials/WorldGridMaterial.WorldGridMaterial"
+      ],
+      "folder": "Architecture/09 Blueprint Added Rooms",
+      "parent_actor": null,
+      "url": "/models/architecture/batch_001/right_blue_room_wall_03.glb",
+      "world_transform": {
+        "translation": [
+          22.950992150622557,
+          1.8,
+          -13.793466456061351
+        ],
+        "rotation": [
+          0.0,
+          0.22721766471113736,
+          -0.0,
+          0.9738439982067033
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.8347132315003776
+        ]
+      },
+      "unreal_actor_transform": {
+        "translation_cm": [
+          2295.0992150622556,
+          -1379.346645606135,
+          180.0
+        ],
+        "rotation_xyzw": [
+          -0.0,
+          0.0,
+          -0.22721766471113736,
+          0.9738439982067033
+        ],
+        "scale": [
+          1.0,
+          1.8347132315003776,
+          1.0
+        ]
+      },
+      "expected_world_bounds": {
+        "center": [
+          22.962212574125456,
+          1.8,
+          -13.84913816476124
+        ],
+        "extent": [
+          3.6018339350123463,
+          1.8,
+          7.174742683856189
+        ]
+      }
+    },
+    {
+      "id": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.StaticMeshActor_140",
+      "name": "Right blue room wall 04",
+      "source_mesh": "/Game/Calgary/BlueprintRoomsAxisAligned/SM_Right_blue_room_wall_04_AxisAligned.SM_Right_blue_room_wall_04_AxisAligned",
+      "source_materials": [
+        "/Engine/EngineMaterials/WorldGridMaterial.WorldGridMaterial"
+      ],
+      "folder": "Architecture/09 Blueprint Added Rooms",
+      "parent_actor": null,
+      "url": "/models/architecture/batch_001/right_blue_room_wall_04.glb",
+      "world_transform": {
+        "translation": [
+          22.299829302178463,
+          1.8,
+          -7.339344882440988
+        ],
+        "rotation": [
+          0.0,
+          0.6539116224241677,
+          -0.0,
+          0.7565709418544919
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          3.073428577200407
+        ]
+      },
+      "unreal_actor_transform": {
+        "translation_cm": [
+          2229.9829302178464,
+          -733.9344882440988,
+          180.0
+        ],
+        "rotation_xyzw": [
+          -0.0,
+          0.0,
+          -0.6539116224241677,
+          0.7565709418544919
+        ],
+        "scale": [
+          1.0,
+          3.073428577200407,
+          1.0
+        ]
+      },
+      "expected_world_bounds": {
+        "center": [
+          22.358312896792526,
+          1.8,
+          -7.326832726253523
+        ],
+        "extent": [
+          6.403147447327783,
+          1.8,
+          1.0241906480137721
+        ]
+      }
+    },
+    {
+      "id": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.StaticMeshActor_141",
+      "name": "Right blue room wall 05",
+      "source_mesh": "/Game/Calgary/BlueprintRoomsAxisAligned/SM_Right_blue_room_wall_05_AxisAligned.SM_Right_blue_room_wall_05_AxisAligned",
+      "source_materials": [
+        "/Engine/EngineMaterials/WorldGridMaterial.WorldGridMaterial"
+      ],
+      "folder": "Architecture/09 Blueprint Added Rooms",
+      "parent_actor": null,
+      "url": "/models/architecture/batch_001/right_blue_room_wall_05.glb",
+      "world_transform": {
+        "translation": [
+          15.13420166015625,
+          1.8,
+          -8.027346801757812
+        ],
+        "rotation": [
+          -0.0,
+          -0.6069936549124261,
+          0.0,
+          0.7947066772690756
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "unreal_actor_transform": {
+        "translation_cm": [
+          1513.420166015625,
+          -802.7346801757812,
+          180.0
+        ],
+        "rotation_xyzw": [
+          0.0,
+          -0.0,
+          0.6069936549124261,
+          0.7947066772690756
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "expected_world_bounds": {
+        "center": [
+          15.149961843464395,
+          1.8,
+          -8.0270152100305
+        ],
+        "extent": [
+          0.9394741593500976,
+          1.8,
+          0.35595766687868036
+        ]
+      }
+    },
+    {
+      "id": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.StaticMeshActor_136",
+      "name": "Right blue room raised floor",
+      "source_mesh": "/Game/Calgary/RightRoomSlabExtensions/SM_Right_blue_room_raised_floor_ToWall03.SM_Right_blue_room_raised_floor_ToWall03",
+      "source_materials": [
+        "/Engine/EngineMaterials/WorldGridMaterial.WorldGridMaterial"
+      ],
+      "folder": "Architecture/09 Blueprint Added Rooms",
+      "parent_actor": null,
+      "url": "/models/architecture/batch_001/right_blue_room_raised_floor.glb",
+      "world_transform": {
+        "translation": [
+          16.374794311523438,
+          0.2,
+          -11.500001525878906
+        ],
+        "rotation": [
+          0.0,
+          0.3165860935127901,
+          -0.0,
+          0.9485637803512798
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "unreal_actor_transform": {
+        "translation_cm": [
+          1637.4794311523438,
+          -1150.0001525878906,
+          20.0
+        ],
+        "rotation_xyzw": [
+          -0.0,
+          0.0,
+          -0.3165860935127901,
+          0.9485637803512798
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "expected_world_bounds": {
+        "center": [
+          19.294624030206933,
+          0.2,
+          -11.092453769069088
+        ],
+        "extent": [
+          9.481257571756728,
+          0.2,
+          9.819118560476026
+        ]
+      }
+    }
+  ]
+}

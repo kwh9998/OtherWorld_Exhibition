@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "records": {
+    "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.StaticMeshActor_91.StaticMeshComponent0": {
+      "title": "Tree ring 01",
+      "sourceActorName": "20261107080311_52ad10f8",
+      "species": "Maple (Acer)",
+      "formerLocation": "A deciduous forest in southern Ontario, Canada",
+      "ageYears": 92,
+      "story": "This tree grew through nearly a century of changing seasons. Its rings reflect periods of abundant sunlight, cold winters, and gradual growth, preserving traces of the environment that shaped its life.",
+      "audioUrl": "/assets/audio/Acer.mp3"
+    },
+    "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.StaticMeshActor_124.StaticMeshComponent0": {
+      "title": "Tree ring 02",
+      "sourceActorName": "20261108115030_6294a4c8",
+      "species": "Alder (Alnus)",
+      "formerLocation": "A riverbank in northern Germany",
+      "ageYears": 48,
+      "story": "Growing beside a river, this tree experienced changing water levels and seasonal floods. Its rings reflect a life of continuous adaptation to the shifting conditions of its surroundings.",
+      "audioUrl": "/assets/audio/Alnus.mp3"
+    },
+    "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.StaticMeshActor_112.StaticMeshComponent0": {
+      "title": "Tree ring 03",
+      "sourceActorName": "20261108115030_6294a4c9",
+      "species": "Beech (Fagus)",
+      "formerLocation": "A dense woodland in central Germany",
+      "ageYears": 136,
+      "story": "Surrounded by other trees, this beech grew slowly beneath a dense forest canopy. Its rings reveal periods of limited sunlight and renewed growth, reflecting how its life was shaped by neighboring trees.",
+      "audioUrl": "/assets/audio/Fagus.mp3"
+    },
+    "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.StaticMeshActor_115.StaticMeshComponent0": {
+      "title": "Tree ring 06",
+      "sourceActorName": "20261109073035_5176011e__1_",
+      "species": "Spruce (Picea)",
+      "formerLocation": "A mountain forest in the Canadian Rockies, Alberta, Canada",
+      "ageYears": 85,
+      "story": "This spruce grew through long winters and short growing seasons. Its rings preserve traces of changing temperatures, snowfall, and moments of growth within a demanding mountain environment.",
+      "audioUrl": "/assets/audio/Picea.mp3"
+    },
+    "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.StaticMeshActor_117.StaticMeshComponent0": {
+      "title": "Tree ring 04",
+      "sourceActorName": "20261107080311_52ad10f9",
+      "species": "Ash (Fraxinus)",
+      "formerLocation": "An open woodland in southern England",
+      "ageYears": 78,
+      "story": "This tree grew in an environment exposed to sunlight, strong winds, and seasonal changes. Its rings hold traces of both favorable and challenging conditions throughout its life.",
+      "audioUrl": "/assets/audio/Fraxinus.mp3"
+    },
+    "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.StaticMeshActor_127.StaticMeshComponent0": {
+      "title": "Tree ring 05",
+      "sourceActorName": "20261107080311_52ad10f10",
+      "species": "Walnut (Juglans)",
+      "formerLocation": "A rural hillside in southern France",
+      "ageYears": 105,
+      "story": "Over a century, this walnut tree experienced warm summers, dry seasons, and changing landscapes. Each ring represents another chapter in its life, shaped by time and the surrounding environment.",
+      "audioUrl": "/assets/audio/Juglans.mp3"
+    },
+    "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.StaticMeshActor_128.StaticMeshComponent0": {
+      "title": "Turntable tree ring",
+      "sourceActorName": "20261107080311_52ad10f11",
+      "species": "Walnut (Juglans)",
+      "formerLocation": "A rural hillside in southern France",
+      "ageYears": 105,
+      "story": "Over a century, this walnut tree experienced warm summers, dry seasons, and changing landscapes. Each ring represents another chapter in its life, shaped by time and the surrounding environment.",
+      "audioUrl": "/assets/audio/Juglans.mp3"
+    },
+    "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.StaticMeshActor_130.StaticMeshComponent0": {
+      "title": "Tree ring 07",
+      "sourceActorName": "20261109121010_0b8a8082",
+      "species": "Oak (Quercus)",
+      "formerLocation": "An ancient woodland in southern England",
+      "ageYears": 218,
+      "story": "Standing for more than two centuries, this oak witnessed generations of environmental change. Its rings form a living archive of time, carrying traces of growth, hardship, and resilience.",
+      "audioUrl": "/assets/audio/Quercus.mp3"
+    },
+    "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.StaticMeshActor_135.StaticMeshComponent0": {
+      "title": "Tree ring 08",
+      "sourceActorName": "20261107080311_52ad10f12",
+      "species": "Maple (Acer)",
+      "formerLocation": "A deciduous forest in southern Ontario, Canada",
+      "ageYears": 92,
+      "story": "This tree grew through nearly a century of changing seasons. Its rings reflect periods of abundant sunlight, cold winters, and gradual growth, preserving traces of the environment that shaped its life.",
+      "audioUrl": "/assets/audio/Acer.mp3"
+    },
+    "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.StaticMeshActor_160.StaticMeshComponent0": {
+      "title": "Tree ring 09",
+      "sourceActorName": "20261109121010_0b8a8083",
+      "species": "Alder (Alnus)",
+      "formerLocation": "A riverbank in northern Germany",
+      "ageYears": 48,
+      "story": "Growing beside a river, this tree experienced changing water levels and seasonal floods. Its rings reflect a life of continuous adaptation to the shifting conditions of its surroundings.",
+      "audioUrl": "/assets/audio/Alnus.mp3"
+    },
+    "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.StaticMeshActor_176.StaticMeshComponent0": {
+      "title": "Tree ring 10",
+      "sourceActorName": "20261108115030_6294a4c10",
+      "species": "Beech (Fagus)",
+      "formerLocation": "A dense woodland in central Germany",
+      "ageYears": 136,
+      "story": "Surrounded by other trees, this beech grew slowly beneath a dense forest canopy. Its rings reveal periods of limited sunlight and renewed growth, reflecting how its life was shaped by neighboring trees.",
+      "audioUrl": "/assets/audio/Fagus.mp3"
+    },
+    "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.StaticMeshActor_177.StaticMeshComponent0": {
+      "title": "Tree ring 11",
+      "sourceActorName": "20261109121010_0b8a8084",
+      "species": "Ash (Fraxinus)",
+      "formerLocation": "An open woodland in southern England",
+      "ageYears": 78,
+      "story": "This tree grew in an environment exposed to sunlight, strong winds, and seasonal changes. Its rings hold traces of both favorable and challenging conditions throughout its life.",
+      "audioUrl": "/assets/audio/Fraxinus.mp3"
+    }
+  }
+}
