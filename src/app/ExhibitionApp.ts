@@ -20,6 +20,8 @@ import { loadExhibitionContent } from '../scene/loadExhibitionContent';
 import { WallProjection } from '../media/WallProjection';
 import { ExhibitionInteractions } from '../interactions/ExhibitionInteractions';
 
+const ENTRANCE_RIGHT_SHIFT = 0.38; // Metres; centres the entrance poster without changing the view direction.
+
 export class ExhibitionApp {
   private readonly renderer = createRenderer();
   private readonly scene = createScene();
@@ -188,6 +190,8 @@ export class ExhibitionApp {
       controls.update();
       if (complete && architecture?.cameraReference) {
         const reference = architecture.cameraReference;
+        const entranceForward = new Vector3(1,0,0).applyQuaternion(new Quaternion().fromArray(reference.playerStart.rotation));
+        const entranceOffset = entranceForward.clone().cross(new Vector3(0,1,0)).normalize().multiplyScalar(ENTRANCE_RIGHT_SHIFT);
         camera.near = 0.03;
         controls.maxPolarAngle = Math.PI - 0.01;
         controls.minDistance = 0.1;
@@ -217,6 +221,7 @@ export class ExhibitionApp {
             camera.position.set(10.3,1.8,-5.3);controls.target.set(13,1.5,-7);
           } else {
             camera.position.fromArray(source.translation);
+            if (view === 'player') camera.position.add(entranceOffset);
             const forward = new Vector3(1,0,0).applyQuaternion(new Quaternion().fromArray(source.rotation));
             controls.target.copy(camera.position).addScaledVector(forward,3);
           }
@@ -244,8 +249,8 @@ export class ExhibitionApp {
         if(this.content)collisionSources.add(this.content.solids);
         const world = await CollisionWorld.create(collisionSources);
         if (this.disposed) { world.dispose(); return; }
-        const startEye = new Vector3().fromArray(reference.playerStart.translation);
-        const startForward = new Vector3(1,0,0).applyQuaternion(new Quaternion().fromArray(reference.playerStart.rotation));
+        const startEye = new Vector3().fromArray(reference.playerStart.translation).add(entranceOffset);
+        const startForward = entranceForward;
         this.walking = new WalkingControls(camera, controls, this.inspection.look, this.renderer.domElement, world, this.container, selector,
           startEye, startEye.clone().addScaledVector(startForward, 3), reference.playerStart.horizontalFov);
         // Development-only access for deterministic route checks using the real collision world.
