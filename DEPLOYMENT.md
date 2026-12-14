@@ -128,7 +128,7 @@ Rollback uses a known-good public-mode commit through the same guarded workflow.
 
 
 
-## Unreal nature update - 14 December 2026 (awaiting publication)
+## Unreal nature update - 14 December 2026 (published)
 
 The shared local/public code now loads `public/models/nature/manifest.json`:
 
@@ -143,9 +143,9 @@ Playwright checked the local entrance, plant and projection views, local MP3 pla
 
 Cold loading on the deliberately uncompressed local static server measured 26,447,349 transferred bytes, 250 requests and 19.81 seconds to scene-ready at the test desktop resolution. This is a local static-host measurement, not live GitHub Pages performance; it does not establish the earlier under-10-MB target. Server HTTP compression and caches affect real transfer. The new leaf GLBs also retain a losslessly compressed HTTP sidecar for compatible local hosting. A live public measurement remains pending deployment.
 
-No push or publication has been performed for this update. Publish only after owner approval, using the existing public-only GitHub Actions workflow and audio guards. The local private recordings remain intact and excluded from tracked files, history and public artifacts.
+Published after the owner's explicit approval on 14 December 2026 using the existing public-only GitHub Actions workflow and audio guards. The local private recordings remain intact and excluded from tracked files, history and public artifacts.
 
-## Shared UI and lighting update - 14 December 2026 (public build ready)
+## Shared UI and lighting update - 14 December 2026 (published)
 
 The Public Version was rebuilt from the shared codebase with today's nature effects, banner wind, Liquid Glass navigation guide, transparent chapter cards, Intro chapter, revised Design Insights for Chapters 00–04, earlier Individuality/Relationship detection, the blinking plant hold prompt, entrance lighting adjustments and stronger local projection bounce. The latest Relationship “Why this space?” copy is included. Global exposure, source architecture and artwork placement are preserved.
 
@@ -153,4 +153,20 @@ The Public Version was rebuilt from the shared codebase with today's nature effe
 
 Playwright tested the production build at `http://127.0.0.1:4174/OtherWorld_Exhibition/`. All five viewpoint options selected the expected chapter; each Design Insights panel included Lighting & Atmosphere, and Relationship displayed the latest revised copy. No audio elements, MP3 requests, recorded browser errors or shader failures occurred. Screenshot: ignored `artifacts/public-today-update.png`. Local development testing also confirmed the brighter projection and continuing video playback.
 
-This is a validated local production build, not a live-site deployment. No commit, push or publication has been performed for this update. Publication awaits the owner's approval; after deployment, repeat validation at the GitHub Pages URL.
+The owner approved publication, and commit `d7de9309f348217d79589ea6d14b432cd89ade35` was pushed to main. GitHub Actions build and Pages deployment both succeeded: https://github.com/kwh9998/OtherWorld_Exhibition/actions/runs/49419514606.
+
+### Live validation
+
+Public website: https://kwh9998.github.io/OtherWorld_Exhibition/
+
+Playwright verified the deployed bundle `assets/index-DKcn6_pB.js`, matching the validated production build. A cache-disabled desktop visit transferred **12,670,561 bytes (12.67 MB)** across **251 requests** by entry readiness. Scene-ready was **35.02 seconds** and the Enter button was ready by **36.28 seconds**, measured from navigation. These are one connection/device sample, not a universal loading guarantee. Startup remains above the earlier 10 MB target. Deferred video and detail streaming are additional to this initial measurement.
+
+- All five viewpoint options displayed the expected Intro, Self, Individuality, Relationship and Ecosystem chapters. Design Insights included Lighting & Atmosphere and the latest Relationship copy.
+- An actual canvas click on a tree ring opened its information popup. Its unchanged Play audio button opened `https://traubeck.bandcamp.com/album/years` in a separate tab. No original MP3 requests or DOM audio elements were present.
+- Holding a pedestal plant reported `playing`; releasing reported `idle` (paused), and the first-interaction prompt disappeared.
+- Clicking the projected wall opened its controls. Video status switched from playing to paused and back through the existing controls. The brighter projection, floor effects, leaves and banners rendered successfully.
+- WASD moved the camera while grounded; all 109 collision meshes remained loaded. This was a navigation smoke check, not an exhaustive collision traversal.
+- At a 390 x 844 CSS-pixel viewport, the rounded Design Insights panel fit within the screen, scrolled to its last section, and produced no horizontal page overflow. This verifies responsive layout, not physical iOS/Android hardware or touch behavior.
+- No recorded browser errors, HTTP resource errors or MP3 requests occurred during the completed live checks. No deployment-related code fixes were needed.
+
+Screenshots are preserved locally in ignored `artifacts/live-public-years.png`, `artifacts/live-public-plant-held.png`, `artifacts/live-public-projection.png` and `artifacts/live-public-mobile.png`. Original private recordings are unchanged and excluded from this deployment.
