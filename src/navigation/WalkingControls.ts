@@ -15,11 +15,12 @@ export class WalkingControls {
   private readonly hereButton = document.createElement('button');
   private readonly hint = document.createElement('span');
   private readonly keys = new Set<string>();
-  private readonly movementPad=document.createElement('nav');
-  private readonly movementButtons=new Map<string,HTMLButtonElement>();
-  private readonly pointerKeys=new Map<number,string>();
   private walking = false;
   private paused = false;
+  private readingPanelOpen=false;
+  private readingLook=false;
+  private readingOrbit=false;
+  private readingView='';
   private lastTime = 0;
   private accumulator = 0;
   private orbitPosition = new Vector3();
@@ -50,20 +51,6 @@ export class WalkingControls {
     this.hereButton.addEventListener('click', this.walkFromView);
     this.panel.append(this.modeButton, this.hereButton, this.startButton, this.hint);
     document.querySelector('#app')!.append(this.panel);
-    this.movementPad.className='movement-pad';this.movementPad.setAttribute('aria-label','Movement controls');
-    for(const [key,label] of [['W','Move forward'],['A','Move left'],['S','Move backward'],['D','Move right']]){
-      const button=document.createElement('button'),code='Key'+key;
-      button.type='button';button.textContent=key;button.dataset.key=key;button.setAttribute('aria-label',`${label} (${key})`);button.title=label;
-      button.addEventListener('pointerdown',event=>{
-        if(event.button!==0||this.container.dataset.exhibitPanel==='open')return;
-        event.preventDefault();if(!this.walking)this.walkFromView();if(!this.walking)return;
-        this.paused=false;this.syncWalkingLook();this.pointerKeys.set(event.pointerId,code);button.setPointerCapture(event.pointerId);this.syncMovementButtons();
-      });
-      const release=(event:PointerEvent)=>{this.pointerKeys.delete(event.pointerId);if(button.hasPointerCapture(event.pointerId))button.releasePointerCapture(event.pointerId);this.syncMovementButtons();};
-      button.addEventListener('pointerup',release);button.addEventListener('pointercancel',release);button.addEventListener('lostpointercapture',release);
-      this.movementButtons.set(code,button);this.movementPad.append(button);
-    }
-    document.querySelector('#app')!.append(this.movementPad);
     window.addEventListener('keydown', this.onKeyDown);
     window.addEventListener('keyup', this.onKeyUp);
     window.addEventListener('blur', this.clearInput);
@@ -77,26 +64,23 @@ export class WalkingControls {
     if(new URLSearchParams(location.search).get('mode')!=='orbit'&&!matchMedia('(pointer: coarse)').matches&&viewSelector.value!=='overview')this.walkFromView();
   }
 
-  private readonly clearInput = () => { this.keys.clear();this.pointerKeys.clear();this.syncMovementButtons();this.lastTime = 0; this.accumulator = 0; };
-  private syncMovementButtons(){
-    const arrows:Record<string,string>={KeyW:'ArrowUp',KeyA:'ArrowLeft',KeyS:'ArrowDown',KeyD:'ArrowRight'};
-    for(const [code,button] of this.movementButtons){const active=this.keys.has(code)||this.keys.has(arrows[code])||[...this.pointerKeys.values()].includes(code);button.classList.toggle('is-active',active);}
-  }
+  private readonly clearInput = () => { this.keys.clear();this.lastTime = 0; this.accumulator = 0; };
   private readonly onKeyDown = (event: KeyboardEvent) => {
     if(document.querySelector<HTMLElement>('#app')?.inert)return;
+    if(this.readingPanelOpen)return;
     if (event.code==='Escape'&&this.walking&&this.container.dataset.exhibitPanel!=='open') {event.preventDefault();this.paused=!this.paused;this.clearInput();this.syncWalkingLook();return;}
     const target=event.target as HTMLElement|null;
     if (this.container.dataset.exhibitPanel==='open' || event.ctrlKey || event.metaKey || event.altKey || target?.isContentEditable || target?.closest('input,textarea,select')) return;
     if (['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(event.code)) {
       if(!this.walking)this.walkFromView();if(!this.walking||this.paused)return;
-      event.preventDefault();this.keys.add(event.code);this.syncMovementButtons();
+      event.preventDefault();this.keys.add(event.code);
     }
   };
-  private readonly onKeyUp = (event: KeyboardEvent) => { this.keys.delete(event.code);this.syncMovementButtons(); };
-  private readonly onCanvasClick = () => {if(this.walking&&this.container.dataset.exhibitPanel!=='open')this.onResumeWalking();};
-  private readonly onResumeWalking = () => {this.clearInput();this.paused=false;this.syncWalkingLook();this.canvas.focus({preventScroll:true});};
+  private readonly onKeyUp = (event: KeyboardEvent) => { this.keys.delete(event.code); };
+  private readonly onCanvasClick = () => {if(!this.readingPanelOpen&&this.walking&&this.container.dataset.exhibitPanel!=='open')this.onResumeWalking();};
+  private readonly onResumeWalking = () => {if(this.readingPanelOpen)return;this.clearInput();this.paused=false;this.syncWalkingLook();this.canvas.focus({preventScroll:true});};
   private syncWalkingLook():void {
-    const active=this.walking&&!this.paused&&this.container.dataset.exhibitPanel!=='open'&&!document.hidden;
+    const active=this.walking&&!this.paused&&!this.readingPanelOpen&&this.container.dataset.exhibitPanel!=='open'&&!document.hidden;
     if(this.walking&&this.look.enabled!==active)this.look.enabled=active;
     this.container.dataset.pointerLocked='false';this.container.dataset.walkingPaused=String(this.paused);
     if(this.walking)this.hint.textContent=this.paused?'Paused - click the scene to continue':'WASD to walk | Drag to look | Hold a plant to play video | Esc to pause';
@@ -165,16 +149,28 @@ export class WalkingControls {
     this.hint.textContent = overview ? 'Drag to orbit · Scroll to zoom · Right-drag to pan' : 'Drag to look around · Scroll to zoom · Camera stays in place';
     document.querySelector('.control-hint')!.textContent = overview ? 'Orbit inspection · No collision' : 'Interior inspection · Drag to look around';
     this.container.dataset.lookMode = overview ? 'orbit' : 'interior';
+    if(this.readingPanelOpen){this.orbit.enabled=false;this.look.enabled=false;}
+  }
+
+  /** Suspend input without touching the camera, motor or visitor's pause state. */
+  setReadingPanelOpen(open:boolean):void {
+    if(open===this.readingPanelOpen)return;
+    if(open){this.readingLook=this.look.enabled;this.readingOrbit=this.orbit.enabled;this.readingView=this.viewSelector.value;}
+    this.readingPanelOpen=open;this.clearInput();
+    if(open){this.look.enabled=false;this.orbit.enabled=false;}
+    else if(this.walking)this.syncWalkingLook();
+    else if(this.viewSelector.value!==this.readingView)this.configureInspection();
+    else{this.look.enabled=this.readingLook;this.orbit.enabled=this.readingOrbit;}
   }
 
   update(time: number): void {
     if(this.walking)this.syncWalkingLook();
-    if (!this.walking || this.paused || document.hidden || this.container.dataset.exhibitPanel==='open') { this.clearInput();this.lastTime = time; this.publish(); return; }
+    if (!this.walking || this.paused || this.readingPanelOpen || document.hidden || this.container.dataset.exhibitPanel==='open') { this.clearInput();this.lastTime = time; this.publish(); return; }
     const delta = this.lastTime ? Math.min(0.1, Math.max(0, (time - this.lastTime) / 1000)) : 0;
     this.lastTime = time; this.accumulator += delta;
     const forward = this.camera.getWorldDirection(new Vector3()).setY(0).normalize();
     const right = forward.clone().cross(new Vector3(0, 1, 0));
-    const down = (...codes: string[]) => codes.some(code => this.keys.has(code)||[...this.pointerKeys.values()].includes(code)) ? 1 : 0;
+    const down = (...codes: string[]) => codes.some(code => this.keys.has(code)) ? 1 : 0;
     const direction = forward.multiplyScalar(down('KeyW', 'ArrowUp') - down('KeyS', 'ArrowDown'))
       .addScaledVector(right, down('KeyD', 'ArrowRight') - down('KeyA', 'ArrowLeft')).clampLength(0, 1);
     while (this.accumulator >= 1 / 120) { this.motor.step(direction, 1 / 120); this.accumulator -= 1 / 120; }
@@ -199,6 +195,6 @@ export class WalkingControls {
     this.viewSelector.removeEventListener('change', this.onViewChange);
     this.modeButton.removeEventListener('click', this.toggleMode); this.startButton.removeEventListener('click', this.reset);
     this.hereButton.removeEventListener('click', this.walkFromView);
-    this.movementPad.remove();this.panel.remove();this.motor.dispose();this.motor.world.dispose();
+    this.panel.remove();this.motor.dispose();this.motor.world.dispose();
   }
 }

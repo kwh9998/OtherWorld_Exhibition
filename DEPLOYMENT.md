@@ -68,7 +68,7 @@ Evidence is stored locally in ignored `artifacts/`:
 | Existing Play audio button | Original MP3 playback | Opens https://traubeck.bandcamp.com/album/years in a new tab |
 | Progress/timestamps | Original functional controls | Hidden with layout space preserved |
 
-The private/local version is one version, not two separate applications. Its dev URL is **http://127.0.0.1:5173/**. Servers bind to loopback. Never publish dist-local or expose the private server publicly. On this Windows shell use `npm.cmd` if PowerShell blocks npm.ps1; no execution-policy change is necessary.
+The private/local version is one version, not two separate applications. Its preferred dev URL is **http://otherworld.localhost:5173/** in Chrome/Edge. This .localhost name resolves to this computer without a hosts-file change; the original http://127.0.0.1:5173/ URL remains available. Servers bind to loopback. Never publish dist-local or expose the private server publicly. On this Windows shell use `npm.cmd` if PowerShell blocks npm.ps1; no execution-policy change is necessary.
 
 Vite reserves the exact name local, so the private mode is local-demo. Unsupported modes fail; query parameters cannot enable private audio in a public build. The production base is /OtherWorld_Exhibition/. Actions derives it from the repository name, including capitalization. VITE_BASE_PATH can override it when deliberately deploying elsewhere.
 
@@ -126,3 +126,31 @@ For a strict under-10-MB public startup budget or larger audience, investigate a
 
 Rollback uses a known-good public-mode commit through the same guarded workflow. Disabling PAGES_PUBLICATION_APPROVED prevents future deployments but does not unpublish an existing site. Unpublishing requires Settings > Pages. A clone from GitHub deliberately contains no private MP3s; restore them separately only for authorized local demonstrations.
 
+
+
+## Unreal nature update - 14 December 2026 (awaiting publication)
+
+The shared local/public code now loads `public/models/nature/manifest.json`:
+
+- Four original floor actors receive the live Grass and Leaves dust layer, scanned normal/height relief, damp edges and irregular puddles. Surface masks exclude downward-facing undersides. Original floor geometry, tile UVs, materials outside the layer, baked irradiance and 109 collision meshes are retained.
+- The three active Unreal gathered-leaf meshes contribute 13,200 leaves and 272,916 rendered triangles. Repeated scanned leaves use `EXT_mesh_gpu_instancing` transport and three Three.js render batches. Exported GLBs shrink from 15,794,788 bytes to 3,974,396 bytes; HTTP Brotli payload totals 1,133,778 bytes. Original exports and full-resolution source textures remain under ignored `artifacts/nature-source/` locally; Unreal assets were not modified.
+- Seven banners reproduce the live Unreal material wind settings (20 cm side-banner and 30 cm poster amplitudes), top attachment and phase variation. Visible geometry, sun shadows and persistent fabric spotlight shadows share the deformation. This is material-driven wind, not Chaos cloth. The original printed images and print scaling remain.
+- New maps use progressive KTX2 previews and compressed detail. Normal, roughness/occlusion and height maps stay linear; base colours use sRGB. Bump does not alter collision or floor geometry. Texture detail streaming, including shader-uniform samplers, was exercised during navigation.
+
+Validation: `npm run build:local`, `npm run build:public`, public deployment/audio guards and all three GLB validations pass. GLB validation reports zero errors/warnings; its informational messages note that it cannot validate the instancing extension itself. Browser instancing was verified. Position fitting error stays below 4.13 micrometres; maximum normal component deviation from packed source normals is 0.00946.
+
+Playwright checked the local entrance, plant and projection views, local MP3 playback, tree popup, and plant hold-to-play/release behavior. The public production build was tested beneath `/OtherWorld_Exhibition/`: actual tree-ring click opens its popup; the unchanged Play audio button opens Bandcamp in a new tab; no audio elements or MP3 requests occur; plant video plays while held and pauses on release; WASD movement remains grounded. Final tested browser routes report no console errors, shader failures or missing assets. Evidence is in ignored `artifacts/nature-*.png` and `artifacts/nature-web-validation.json`.
+
+Cold loading on the deliberately uncompressed local static server measured 26,447,349 transferred bytes, 250 requests and 19.81 seconds to scene-ready at the test desktop resolution. This is a local static-host measurement, not live GitHub Pages performance; it does not establish the earlier under-10-MB target. Server HTTP compression and caches affect real transfer. The new leaf GLBs also retain a losslessly compressed HTTP sidecar for compatible local hosting. A live public measurement remains pending deployment.
+
+No push or publication has been performed for this update. Publish only after owner approval, using the existing public-only GitHub Actions workflow and audio guards. The local private recordings remain intact and excluded from tracked files, history and public artifacts.
+
+## Shared UI and lighting update - 14 December 2026 (public build ready)
+
+The Public Version was rebuilt from the shared codebase with today's nature effects, banner wind, Liquid Glass navigation guide, transparent chapter cards, Intro chapter, revised Design Insights for Chapters 00–04, earlier Individuality/Relationship detection, the blinking plant hold prompt, entrance lighting adjustments and stronger local projection bounce. The latest Relationship “Why this space?” copy is included. Global exposure, source architecture and artwork placement are preserved.
+
+`npm run build:public`, `npm run check:audio` and Git whitespace validation passed. The public artifact contains 850 files / 255,584,288 bytes, with 595 validated asset references and no deployment failures. The seven private MP3s remain locally preserved; restricted audio checks found none in tracked files, reachable Git history or public output. The existing public-only GitHub Actions workflow is unchanged.
+
+Playwright tested the production build at `http://127.0.0.1:4174/OtherWorld_Exhibition/`. All five viewpoint options selected the expected chapter; each Design Insights panel included Lighting & Atmosphere, and Relationship displayed the latest revised copy. No audio elements, MP3 requests, recorded browser errors or shader failures occurred. Screenshot: ignored `artifacts/public-today-update.png`. Local development testing also confirmed the brighter projection and continuing video playback.
+
+This is a validated local production build, not a live-site deployment. No commit, push or publication has been performed for this update. Publication awaits the owner's approval; after deployment, repeat validation at the GitHub Pages URL.

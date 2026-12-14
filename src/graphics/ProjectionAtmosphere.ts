@@ -119,7 +119,9 @@ export class ProjectionAtmosphere extends ShaderPass {
           float stride=(farT-nearT)/float(marchSteps);
           for(int i=0;i<32;i++){if(i>=marchSteps)break;scattering+=lightAt(eye+ray*(nearT+(float(i)+.5)*stride))*stride;}
         }
-        // Restrained local bounce near the foot of the illuminated walls.
+        vec3 viewNormal=normalize(texture2D(tNormal,vUv).xyz*2.-1.);
+        vec3 worldNormal=normalize(mat3(cameraWorld)*viewNormal);
+        // Soft, local diffuse spill from the illuminated walls, including figures.
         // This is an irradiance approximation, not another projected floor image.
         vec3 bounce=vec3(0.);
         for(int j=0;j<3;j++){
@@ -128,21 +130,24 @@ export class ProjectionAtmosphere extends ShaderPass {
           float u=dot(delta,axes[j].xyz)/axes[j].w+.5;
           float bottom=targets[j].y-targets[j].w*.5;
           float floorHeightDistance=min(abs(surface.y-bottom),abs(surface.y-figureFloor));
-          float floorMask=(1.-smoothstep(.025,.12,floorHeightDistance))*(1.-smoothstep(1.,1.8,wallDistance))*smoothstep(0.,.1,u)*(1.-smoothstep(.9,1.,u));
+          float roomMask=step(volumeMin.x,surface.x)*step(surface.x,volumeMax.x)*step(volumeMin.z,surface.z)*step(surface.z,volumeMax.z);
+          float floorReceiver=1.-smoothstep(.025,.12,floorHeightDistance);
+          float bodyReceiver=(1.-floorReceiver)*smoothstep(figureFloor,figureFloor+.15,surface.y)*(1.-smoothstep(figureFloor+1.9,figureFloor+2.4,surface.y));
+          vec3 towardWall=normalize(targets[j].xyz-surface+vec3(0.,.0001,0.));
+          float diffuseResponse=.3+.7*max(0.,dot(worldNormal,towardWall));
+          float floorMask=(floorReceiver+bodyReceiver*.55)*roomMask*(1.-smoothstep(2.,3.5,wallDistance))*smoothstep(0.,.1,u)*(1.-smoothstep(.9,1.,u));
           if(floorMask>0.){
-            vec3 c=textureLod(wallImage,vec2((clamp(u,0.,1.)+float(j))/3.,.8),0.).rgb;
+            vec3 c=textureLod(wallImage,vec2((clamp(u,0.,1.)+float(j))/3.,.65),3.).rgb;
             if(isVideo>.5)c=sRGBTransferEOTF(vec4(c,1.)).rgb;
-            bounce+=c*floorMask*exp(-wallDistance*1.6)*.045;
+            bounce+=c*floorMask*diffuseResponse*exp(-wallDistance*.65)*.085;
           }
         }
-        vec3 viewNormal=normalize(texture2D(tNormal,vUv).xyz*2.-1.);
-        vec3 worldNormal=normalize(mat3(cameraWorld)*viewNormal);
         vec3 reflection=floorReflection(surface,ray,worldNormal);
         // Retain floor grain and grout in the reflected light instead of covering
         // them with another opaque image or a second coplanar floor mesh.
         vec3 floorResponse=clamp(vec3(.55)+color.rgb*.8,vec3(.55),vec3(.9));
         float visibility=figureVisibility(surface,worldNormal);
-        gl_FragColor=vec4((color.rgb+(bounce+reflection*floorResponse)*enabled)*visibility+scattering*enabled,color.a);
+        gl_FragColor=vec4((color.rgb+(bounce*floorResponse+reflection*floorResponse)*enabled)*visibility+scattering*enabled,color.a);
       }`,});
     this.uniforms.tDepth.value=depth;
     this.uniforms.tNormal.value=normals;

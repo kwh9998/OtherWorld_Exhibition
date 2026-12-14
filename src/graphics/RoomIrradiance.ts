@@ -9,6 +9,7 @@ export class RoomIrradiance {
   private readonly eye=new Vector3(Infinity,Infinity,Infinity);
   private readonly strength=.96;
   private readonly atriumStrength=1.28;
+  private readonly entranceStrength=1.12;
   private capturing=false;
   private readonly warmth=new Vector3(1.08,1,.85);
   private readonly exportDiagnostics=import.meta.env.DEV&&new URLSearchParams(location.search).has('bakeIrradiance');
@@ -61,10 +62,11 @@ export class RoomIrradiance {
     const weights=this.samples.map(s=>1/Math.pow(Math.max(.75,Math.hypot(position.x-s.position.x,(position.y-s.position.y)*4,position.z-s.position.z)),4));
     const sum=weights.reduce((a,b)=>a+b,0);
     const atriumWeight=this.samples.reduce((total,s,i)=>total+(s.name==='Atrium'?weights[i]/sum:0),0);
-    this.light.intensity=this.strength+(this.atriumStrength-this.strength)*atriumWeight;
+    const entranceWeight=this.samples.reduce((total,s,i)=>total+(s.name==='Entrance'?weights[i]/sum:0),0);
+    this.light.intensity=this.strength+(this.atriumStrength-this.strength)*atriumWeight+(this.entranceStrength-this.strength)*entranceWeight;
     this.samples.forEach((s,i)=>this.light.sh.addScaledSH(s.sh,weights[i]/sum));
     this.light.sh.coefficients.forEach(c=>c.multiply(this.warmth));
   }
-  get statistics(){return{method:'one-bounce room-surface diffuse probes',count:this.samples.length,strength:this.light.intensity,baseStrength:this.strength,atriumStrength:this.atriumStrength,warmth:this.warmth.toArray(),...(this.exportDiagnostics?{coefficients:this.samples.map(s=>({name:s.name,position:s.position.toArray(),sh:s.sh.toArray()}))}:{})};}
+  get statistics(){return{method:'one-bounce room-surface diffuse probes',count:this.samples.length,strength:this.light.intensity,baseStrength:this.strength,atriumStrength:this.atriumStrength,entranceStrength:this.entranceStrength,warmth:this.warmth.toArray(),...(this.exportDiagnostics?{coefficients:this.samples.map(s=>({name:s.name,position:s.position.toArray(),sh:s.sh.toArray()}))}:{})};}
   dispose():void{this.light.removeFromParent();}
 }

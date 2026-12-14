@@ -85,6 +85,26 @@ export class ExhibitionLighting {
       if(/^SpotLight1[4-9]$/.test(l.name)) {
         const mountOffset=new Vector3().fromArray(l.direction).multiplyScalar(.28);
         light.position.add(mountOffset);light.target.position.add(mountOffset);
+        // Lift slightly while keeping the fixtures safely below the floor slab.
+        // Aim at each banner's upper text area, not along one shared source ray.
+        light.position.y+=.035;
+        const bannerNames:Record<string,string>={
+          SpotLight14:'Hanging cloth - Row 4 - Panel 2',
+          SpotLight15:'Hanging cloth - Row 3 - Panel 2',
+          SpotLight16:'Hanging cloth - Row 2 - Panel 2',
+          SpotLight17:'Hanging cloth - Row 4 - Panel 1',
+          SpotLight18:'Hanging cloth - Row 3 - Panel 1',
+          SpotLight19:'Hanging cloth - Row 2 - Panel 1',
+        };
+        const banner=scene.getObjectByName(bannerNames[l.name]);
+        if(banner){
+          // Precise source vertices exclude the expanded wind-culling bounds.
+          const box=new Box3().setFromObject(banner,true);
+          box.getCenter(light.target.position);
+          light.target.position.y=box.max.y-(box.max.y-box.min.y)*.29;
+        }
+        light.angle+=4*Math.PI/180;light.penumbra=Math.max(light.penumbra,.45);
+        light.intensity*=1.08;
       }
       light.userData={sourceActor:l.sourceActor,sourceKind:l.kind,sourceSize:l.sourceSize,sourceIntensity:intensity,castsShadow:l.castsShadow};
       light.castShadow=false;light.visible=true;

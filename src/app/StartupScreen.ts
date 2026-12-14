@@ -54,6 +54,7 @@ export class StartupScreen {
     if (!this.ready) return;
     this.app.inert = false;
     this.root.hidden = true;
+    window.dispatchEvent(new Event('exhibition-entered'));
     document.querySelector<HTMLCanvasElement>('#viewport > canvas')?.focus({ preventScroll: true });
   };
 

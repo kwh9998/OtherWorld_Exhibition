@@ -53,7 +53,7 @@ export async function refineVisibleTextures(scene:Object3D,camera:Camera,initial
   scene.traverse(node=>{
     if(!(node instanceof Mesh))return;
     const materials=[...(Array.isArray(node.material)?node.material:[node.material]),node.customDepthMaterial,node.customDistanceMaterial];
-    const textures=new Set<Texture>();for(const material of materials)if(material)for(const value of Object.values(material))if(value instanceof Texture){remember(value);textures.add(value);}
+    const textures=new Set<Texture>();for(const material of materials)if(material)for(const value of [...Object.values(material),...(material.userData.streamTextures??[])])if(value instanceof Texture){remember(value);textures.add(value);}
     // Source meshes, retained for collision, give more precise bounds than a render batch.
     if(node.userData.renderBatch===true)return;
     const box=new Box3().setFromObject(node),distance=box.distanceToPoint(camera.position);
@@ -74,7 +74,7 @@ export async function refineVisibleTextures(scene:Object3D,camera:Camera,initial
       let promise=fullTextures.get(url);if(!promise){promise=loadTexture(startupTextures[url].full);fullTextures.set(url,promise);}
       const full=await promise;if(disposed){full.dispose();return;}
       for(const texture of references.get(url)??[])promote(texture,full);
-      scene.traverse(node=>{if(node instanceof Mesh){const mats=Array.isArray(node.material)?node.material:[node.material];if(mats.some(m=>Object.values(m).some(t=>t instanceof Texture&&t.userData.streamSource===url)))affected.add(node);}});
+      scene.traverse(node=>{if(node instanceof Mesh){const mats=Array.isArray(node.material)?node.material:[node.material];if(mats.some(m=>[...Object.values(m),...(m.userData.streamTextures??[])].some(t=>t instanceof Texture&&t.userData.streamSource===url)))affected.add(node);}});
     }catch(error){fullTextures.delete(url);console.warn('Texture detail unavailable; keeping preview.',url,error);}}
   }));
   return [...affected];

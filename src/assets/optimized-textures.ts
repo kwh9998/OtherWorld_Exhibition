@@ -1,4 +1,4 @@
-// Generated full-resolution KTX2 with transport and block-alignment guards.
+// Generated KTX2 texture mappings.
 export const optimizedTextures:Record<string,string>={
   "/assets/textures/architecture/04e99e333a89.webp": "/optimized/balanced/assets/textures/architecture/04e99e333a89.webp.ktx2",
   "/assets/textures/architecture/077d2e7b580b.png": "/optimized/balanced/assets/textures/architecture/077d2e7b580b.png.ktx2",
@@ -85,5 +85,15 @@ export const optimizedTextures:Record<string,string>={
   "/assets/textures/content/f07d7004330a9fa3.png": "/optimized/balanced/assets/textures/content/f07d7004330a9fa3.png.ktx2",
   "/assets/textures/content/f0d4b69a5ffe8c5e.webp": "/optimized/balanced/assets/textures/content/f0d4b69a5ffe8c5e.webp.ktx2",
   "/assets/textures/content/f669c2b4531ff1de.png": "/optimized/balanced/assets/textures/content/f669c2b4531ff1de.png.ktx2",
-  "/assets/textures/content/fa183045566b219e.webp": "/optimized/balanced/assets/textures/content/fa183045566b219e.webp.ktx2"
+  "/assets/textures/content/fa183045566b219e.webp": "/optimized/balanced/assets/textures/content/fa183045566b219e.webp.ktx2",
+  "/assets/textures/nature/grass_B.webp": "/optimized/balanced/assets/textures/nature/grass_B.webp.ktx2",
+  "/assets/textures/nature/grass_H.png": "/optimized/balanced/assets/textures/nature/grass_H.png.ktx2",
+  "/assets/textures/nature/grass_N.png": "/optimized/balanced/assets/textures/nature/grass_N.png.ktx2",
+  "/assets/textures/nature/grass_ORM.png": "/optimized/balanced/assets/textures/nature/grass_ORM.png.ktx2",
+  "/assets/textures/nature/leaves_B.webp": "/optimized/balanced/assets/textures/nature/leaves_B.webp.ktx2",
+  "/assets/textures/nature/leaves_N.png": "/optimized/balanced/assets/textures/nature/leaves_N.png.ktx2",
+  "/assets/textures/nature/leaves_ORT.png": "/optimized/balanced/assets/textures/nature/leaves_ORT.png.ktx2",
+  "/assets/textures/nature/water_B.webp": "/optimized/balanced/assets/textures/nature/water_B.webp.ktx2",
+  "/assets/textures/nature/water_N.png": "/optimized/balanced/assets/textures/nature/water_N.png.ktx2",
+  "/assets/textures/nature/water_ORM.png": "/optimized/balanced/assets/textures/nature/water_ORM.png.ktx2"
 };

@@ -84,8 +84,8 @@ export class PersistentSpotShadows {
     let material=this.fabricMaterials.get(source);if(material)return material;
     const opacity=Math.min(.65,(source.opacity??.4)*.6);
     material=new MeshDepthMaterial({depthPacking:RGBADepthPacking,side:DoubleSide,blending:NoBlending});
-    material.onBeforeCompile=shader=>{shader.fragmentShader=shader.fragmentShader.replace('gl_FragColor = packDepthToRGBA( fragCoordZ );',`gl_FragColor = vec4(packDepthToRGB(fragCoordZ),${opacity.toFixed(4)});`);};
-    material.customProgramCacheKey=()=>`continuous-fabric-shadow-${opacity}`;
+    material.onBeforeCompile=shader=>{source.userData.natureWindVertex?.(shader);shader.fragmentShader=shader.fragmentShader.replace('gl_FragColor = packDepthToRGBA( fragCoordZ );',`gl_FragColor = vec4(packDepthToRGB(fragCoordZ),${opacity.toFixed(4)});`);};
+    material.customProgramCacheKey=()=>`continuous-fabric-shadow-${opacity}-${source.userData.natureWindVertex?source.uuid:0}`;
     this.fabricMaterials.set(source,material);return material;
   }
 

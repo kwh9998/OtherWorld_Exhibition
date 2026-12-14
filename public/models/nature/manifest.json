@@ -1,0 +1,405 @@
+{
+  "version": 1,
+  "floors": [
+    {
+      "name": "Lower atrium floor",
+      "parameters": {
+        "Normal Intensity": 1.0,
+        "Specular": 0.5,
+        "Tiling": 6.803664207458496,
+        "Offset X": 0.0,
+        "Offset Y": 0.0,
+        "Saturation": 0.5,
+        "Brightness": 1.0,
+        "Contrast": 1.0,
+        "Min Roughness": -0.12266699969768524,
+        "Max Roughness": 1.0,
+        "AO Strength": 1.0,
+        "PuddleCoverage": 0.8799999952316284,
+        "PuddleSpacing": 280.0,
+        "PuddleSize": 1.0,
+        "EdgeSoftness": 0.11999999731779099,
+        "PuddleSeed": 17.0,
+        "PuddleStrength": 1.0,
+        "HeightBreakup": 0.18000000715255737,
+        "WaterTintStrength": 0.20000000298023224,
+        "RippleStrength": 0.10000000149011612,
+        "WaterTextureScale": 200.0,
+        "DustCoverage": 0.47999998927116394,
+        "DustAmount": 0.7200000286102295,
+        "DustPatchScale": 310.0,
+        "DustTextureScale": 200.0,
+        "DustNormalStrength": 2.5999999046325684,
+        "DampAmount": 0.6499999761581421,
+        "ShoreBreakup": 0.3199999928474426,
+        "DustHeightDepth": 0.8999999761581421,
+        "DustHeightSampleStep": 0.00048828125,
+        "DustCavityStrength": 0.5
+      },
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Upper gallery floor",
+      "parameters": {
+        "Normal Intensity": 1.0,
+        "Specular": 0.5,
+        "Tiling": 1.5939979553222656,
+        "Offset X": 0.0,
+        "Offset Y": 0.0,
+        "Saturation": 0.5,
+        "Brightness": 1.0,
+        "Contrast": 1.0,
+        "Min Roughness": 0.0,
+        "Max Roughness": 1.0,
+        "AO Strength": 1.0,
+        "PuddleCoverage": 0.8799999952316284,
+        "PuddleSpacing": 280.0,
+        "PuddleSize": 1.0,
+        "EdgeSoftness": 0.11999999731779099,
+        "PuddleSeed": 17.0,
+        "PuddleStrength": 1.0,
+        "HeightBreakup": 0.18000000715255737,
+        "WaterTintStrength": 0.20000000298023224,
+        "RippleStrength": 0.10000000149011612,
+        "WaterTextureScale": 200.0,
+        "DustCoverage": 0.47999998927116394,
+        "DustAmount": 2.0,
+        "DustPatchScale": 310.0,
+        "DustTextureScale": 200.0,
+        "DustNormalStrength": 2.5999999046325684,
+        "DampAmount": 0.7615259885787964,
+        "ShoreBreakup": 0.3199999928474426,
+        "DustHeightDepth": 0.8999999761581421,
+        "DustHeightSampleStep": 0.00048828125,
+        "DustCavityStrength": 0.5
+      },
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Right blue room raised floor",
+      "parameters": {
+        "Normal Intensity": 1.0,
+        "Specular": 0.5,
+        "Tiling": 1.5939979553222656,
+        "Offset X": 0.0,
+        "Offset Y": 0.0,
+        "Saturation": 0.5,
+        "Brightness": 1.0,
+        "Contrast": 1.0,
+        "Min Roughness": 0.0,
+        "Max Roughness": 1.0,
+        "AO Strength": 1.0,
+        "PuddleCoverage": 0.8799999952316284,
+        "PuddleSpacing": 280.0,
+        "PuddleSize": 1.0,
+        "EdgeSoftness": 0.11999999731779099,
+        "PuddleSeed": 17.0,
+        "PuddleStrength": 1.0,
+        "HeightBreakup": 0.18000000715255737,
+        "WaterTintStrength": 0.20000000298023224,
+        "RippleStrength": 0.10000000149011612,
+        "WaterTextureScale": 200.0,
+        "DustCoverage": 0.47999998927116394,
+        "DustAmount": 2.0,
+        "DustPatchScale": 310.0,
+        "DustTextureScale": 200.0,
+        "DustNormalStrength": 2.5999999046325684,
+        "DampAmount": 0.7615259885787964,
+        "ShoreBreakup": 0.3199999928474426,
+        "DustHeightDepth": 0.8999999761581421,
+        "DustHeightSampleStep": 0.00048828125,
+        "DustCavityStrength": 0.5
+      },
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Right raised gallery floor2",
+      "parameters": {
+        "Normal Intensity": 1.0,
+        "Specular": 0.5,
+        "Tiling": 1.5939979553222656,
+        "Offset X": 0.0,
+        "Offset Y": 0.0,
+        "Saturation": 0.5,
+        "Brightness": 1.0,
+        "Contrast": 1.0,
+        "Min Roughness": 0.0,
+        "Max Roughness": 1.0,
+        "AO Strength": 1.0,
+        "PuddleCoverage": 0.8799999952316284,
+        "PuddleSpacing": 280.0,
+        "PuddleSize": 1.0,
+        "EdgeSoftness": 0.11999999731779099,
+        "PuddleSeed": 17.0,
+        "PuddleStrength": 1.0,
+        "HeightBreakup": 0.18000000715255737,
+        "WaterTintStrength": 0.20000000298023224,
+        "RippleStrength": 0.10000000149011612,
+        "WaterTextureScale": 200.0,
+        "DustCoverage": 0.47999998927116394,
+        "DustAmount": 2.0,
+        "DustPatchScale": 310.0,
+        "DustTextureScale": 200.0,
+        "DustNormalStrength": 2.5999999046325684,
+        "DampAmount": 0.7615259885787964,
+        "ShoreBreakup": 0.3199999928474426,
+        "DustHeightDepth": 0.8999999761581421,
+        "DustHeightSampleStep": 0.00048828125,
+        "DustCavityStrength": 0.5
+      },
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "banners": [
+    {
+      "name": "Hanging cloth - Row 2 - Panel 1",
+      "parameters": {
+        "OpacityStrength": 0.4000000059604645,
+        "PrintHeight": 1.0026799440383911,
+        "FabricRoughness": 0.9599999785423279,
+        "FabricSpecular": 0.07500000298023224,
+        "PrintVisibilityLift": 0.15000000596046448,
+        "PrintWidth": 1.147676944732666,
+        "ShadowDensity": 0.6000000238418579,
+        "WindAmplitudeCm": 20.0,
+        "WindSpeed": 0.800000011920929,
+        "WindRippleCm": 0.699999988079071,
+        "WindPhase": 0.0,
+        "BannerTopZ": -20.499496459960938,
+        "BannerHeightCm": 319.6527404785156,
+        "DrapeDepthCm": 1.7999999523162842,
+        "WeaveNormalStrength": 0.11999999731779099,
+        "WeaveContrast": 0.04500000178813934,
+        "FabricFoldNormalStrength": 0.07000000029802322,
+        "WindTimeOverride": -1.0
+      },
+      "direction": [
+        0.5144324898719788,
+        0.8575308918952942,
+        0.0
+      ]
+    },
+    {
+      "name": "Hanging cloth - Row 2 - Panel 2",
+      "parameters": {
+        "OpacityStrength": 0.4000000059604645,
+        "PrintHeight": 1.0026799440383911,
+        "FabricRoughness": 0.9599999785423279,
+        "FabricSpecular": 0.07500000298023224,
+        "PrintVisibilityLift": 0.15000000596046448,
+        "PrintWidth": 1.147676944732666,
+        "ShadowDensity": 0.6000000238418579,
+        "WindAmplitudeCm": 20.0,
+        "WindSpeed": 0.800000011920929,
+        "WindRippleCm": 0.699999988079071,
+        "WindPhase": 2.3999600410461426,
+        "BannerTopZ": -20.49945640563965,
+        "BannerHeightCm": 325.23089599609375,
+        "DrapeDepthCm": 1.7999999523162842,
+        "WeaveNormalStrength": 0.11999999731779099,
+        "WeaveContrast": 0.04500000178813934,
+        "FabricFoldNormalStrength": 0.07000000029802322,
+        "WindTimeOverride": -1.0
+      },
+      "direction": [
+        -0.5317037105560303,
+        0.8469304442405701,
+        0.0
+      ]
+    },
+    {
+      "name": "Hanging cloth - Row 3 - Panel 1",
+      "parameters": {
+        "OpacityStrength": 0.4000000059604645,
+        "PrintHeight": 1.0026799440383911,
+        "FabricRoughness": 0.9599999785423279,
+        "FabricSpecular": 0.07500000298023224,
+        "PrintVisibilityLift": 0.15000000596046448,
+        "PrintWidth": 1.147676944732666,
+        "ShadowDensity": 0.6000000238418579,
+        "WindAmplitudeCm": 20.0,
+        "WindSpeed": 0.800000011920929,
+        "WindRippleCm": 0.699999988079071,
+        "WindPhase": 1651.2816162109375,
+        "BannerTopZ": -32.71806335449219,
+        "BannerHeightCm": 314.0235900878906,
+        "DrapeDepthCm": 1.7999999523162842,
+        "WeaveNormalStrength": 0.11999999731779099,
+        "WeaveContrast": 0.04500000178813934,
+        "FabricFoldNormalStrength": 0.07000000029802322,
+        "WindTimeOverride": -1.0
+      },
+      "direction": [
+        0.6760448217391968,
+        0.7368605136871338,
+        0.0
+      ]
+    },
+    {
+      "name": "Hanging cloth - Row 3 - Panel 2",
+      "parameters": {
+        "OpacityStrength": 0.4000000059604645,
+        "PrintHeight": 1.0026799440383911,
+        "FabricRoughness": 0.9599999785423279,
+        "FabricSpecular": 0.07500000298023224,
+        "PrintVisibilityLift": 0.15000000596046448,
+        "PrintWidth": 1.147676944732666,
+        "ShadowDensity": 0.6000000238418579,
+        "WindAmplitudeCm": 20.0,
+        "WindSpeed": 0.800000011920929,
+        "WindRippleCm": 0.699999988079071,
+        "WindPhase": 7.199880123138428,
+        "BannerTopZ": -20.49947166442871,
+        "BannerHeightCm": 318.2659912109375,
+        "DrapeDepthCm": 1.7999999523162842,
+        "WeaveNormalStrength": 0.11999999731779099,
+        "WeaveContrast": 0.04500000178813934,
+        "FabricFoldNormalStrength": 0.07000000029802322,
+        "WindTimeOverride": -1.0
+      },
+      "direction": [
+        -0.3526727557182312,
+        0.9357467293739319,
+        0.0
+      ]
+    },
+    {
+      "name": "Hanging cloth - Row 4 - Panel 1",
+      "parameters": {
+        "OpacityStrength": 0.4000000059604645,
+        "PrintHeight": 1.0026799440383911,
+        "FabricRoughness": 0.9599999785423279,
+        "FabricSpecular": 0.07500000298023224,
+        "PrintVisibilityLift": 0.15000000596046448,
+        "PrintWidth": 1.147676944732666,
+        "ShadowDensity": 0.6000000238418579,
+        "WindAmplitudeCm": 20.0,
+        "WindSpeed": 0.800000011920929,
+        "WindRippleCm": 0.699999988079071,
+        "WindPhase": 9.59984016418457,
+        "BannerTopZ": -20.499500274658203,
+        "BannerHeightCm": 315.5002136230469,
+        "DrapeDepthCm": 1.7999999523162842,
+        "WeaveNormalStrength": 0.11999999731779099,
+        "WeaveContrast": 0.04500000178813934,
+        "FabricFoldNormalStrength": 0.07000000029802322,
+        "WindTimeOverride": -1.0
+      },
+      "direction": [
+        0.6464807391166687,
+        0.7629303336143494,
+        0.0
+      ]
+    },
+    {
+      "name": "Hanging cloth - Row 4 - Panel 2",
+      "parameters": {
+        "OpacityStrength": 0.4000000059604645,
+        "PrintHeight": 1.0026799440383911,
+        "FabricRoughness": 0.9599999785423279,
+        "FabricSpecular": 0.07500000298023224,
+        "PrintVisibilityLift": 0.15000000596046448,
+        "PrintWidth": 1.147676944732666,
+        "ShadowDensity": 0.6000000238418579,
+        "WindAmplitudeCm": 20.0,
+        "WindSpeed": 0.800000011920929,
+        "WindRippleCm": 0.699999988079071,
+        "WindPhase": 11.999799728393555,
+        "BannerTopZ": -20.499523162841797,
+        "BannerHeightCm": 320.75335693359375,
+        "DrapeDepthCm": 1.7999999523162842,
+        "WeaveNormalStrength": 0.11999999731779099,
+        "WeaveContrast": 0.04500000178813934,
+        "FabricFoldNormalStrength": 0.07000000029802322,
+        "WindTimeOverride": -1.0
+      },
+      "direction": [
+        -0.42373692989349365,
+        0.905785322189331,
+        0.0
+      ]
+    },
+    {
+      "name": "Hanging cloth - Row 3 - Panel 3",
+      "parameters": {
+        "OpacityStrength": 1.1200000047683716,
+        "PrintHeight": 1.0026799440383911,
+        "FabricRoughness": 0.9599999785423279,
+        "FabricSpecular": 0.07500000298023224,
+        "PrintVisibilityLift": 0.15000000596046448,
+        "PrintWidth": 1.147676944732666,
+        "ShadowDensity": 0.6000000238418579,
+        "WindAmplitudeCm": 30.0,
+        "WindSpeed": 0.800000011920929,
+        "WindRippleCm": 0.699999988079071,
+        "WindPhase": 25.00870704650879,
+        "BannerTopZ": -20.4996395111084,
+        "BannerHeightCm": 318.2658386230469,
+        "DrapeDepthCm": 1.7999999523162842,
+        "WeaveNormalStrength": 0.11999999731779099,
+        "WeaveContrast": 0.04500000178813934,
+        "FabricFoldNormalStrength": 0.07000000029802322,
+        "WindTimeOverride": -1.0
+      },
+      "direction": [
+        -0.0,
+        1.0,
+        0.0
+      ]
+    }
+  ],
+  "leaves": [
+    {
+      "url": "/models/nature/leaves_0_instances.glb",
+      "bytes": 1350696,
+      "floor": "Lower atrium floor",
+      "triangles": 99032,
+      "warnings": [],
+      "instances": 4800
+    },
+    {
+      "url": "/models/nature/leaves_1_instances.glb",
+      "bytes": 1431344,
+      "floor": "Upper gallery floor",
+      "triangles": 140714,
+      "warnings": [],
+      "instances": 6800
+    },
+    {
+      "url": "/models/nature/leaves_2_instances.glb",
+      "bytes": 1192356,
+      "floor": "Right blue room raised floor",
+      "triangles": 33170,
+      "warnings": [],
+      "instances": 1600
+    }
+  ],
+  "textures": {
+    "grass_B": "/assets/textures/nature/grass_B.webp",
+    "grass_N": "/assets/textures/nature/grass_N.png",
+    "grass_ORM": "/assets/textures/nature/grass_ORM.png",
+    "grass_H": "/assets/textures/nature/grass_H.png",
+    "water_B": "/assets/textures/nature/water_B.webp",
+    "water_N": "/assets/textures/nature/water_N.png",
+    "water_ORM": "/assets/textures/nature/water_ORM.png",
+    "leaves_B": "/assets/textures/nature/leaves_B.webp",
+    "leaves_N": "/assets/textures/nature/leaves_N.png",
+    "leaves_ORT": "/assets/textures/nature/leaves_ORT.png"
+  }
+}

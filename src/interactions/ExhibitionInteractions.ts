@@ -116,6 +116,7 @@ export class ExhibitionInteractions {
   const exhibit=this.exhibitAt(uv);if(exhibit?.type!=='plant')return;
   event.preventDefault();event.stopImmediatePropagation();this.down=undefined;this.suppressPlantClick=true;
   this.heldPlant={pointer:event.pointerId,exhibit};this.dragging=false;
+  this.viewport.dispatchEvent(new CustomEvent('plant-interacted',{detail:{id:exhibit.id}}));
   this.canvas.setPointerCapture(event.pointerId);this.plantScreen.start();
  };
  private readonly onPlantUp=(event:PointerEvent)=>{if(this.heldPlant?.pointer===event.pointerId)this.stopPlantVideo();};

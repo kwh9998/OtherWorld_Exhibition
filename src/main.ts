@@ -1,4 +1,7 @@
 import './styles.css';
+import './storytelling/storytelling.css';
+import './ui/glass.css';
+import { NavigationGuide } from './navigation/NavigationGuide';
 import { ExhibitionApp } from './app/ExhibitionApp';
 import { StartupScreen } from './app/StartupScreen';
 
@@ -7,8 +10,10 @@ const status = document.querySelector<HTMLParagraphElement>('#status')!;
 
 let app: ExhibitionApp | undefined;
 const startup = new StartupScreen(viewport);
+let navigationGuide: NavigationGuide | undefined;
 try {
   app = new ExhibitionApp(viewport, status, startup.update);
+  navigationGuide = new NavigationGuide(viewport.querySelector('canvas'));
   app.start();
 } catch (error) {
   console.error('The 3D scene could not start.', error);
@@ -17,4 +22,4 @@ try {
   startup.fail();
 }
 
-if (import.meta.hot) import.meta.hot.dispose(() => { app?.dispose(); startup.dispose(); });
+if (import.meta.hot) import.meta.hot.dispose(() => { navigationGuide?.dispose(); app?.dispose(); startup.dispose(); });

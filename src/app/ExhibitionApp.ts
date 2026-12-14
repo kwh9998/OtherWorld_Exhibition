@@ -1,5 +1,6 @@
 import { consolidateVegetation } from '../scene/consolidateVegetation';
 import { batchArchitecture } from '../scene/batchArchitecture';
+import { NatureLayer } from '../scene/NatureLayer';
 import { disposeTextureLoading, refineVisibleTextures } from '../assets/textures';
 import { graphicsQuality, mountQualityControl } from '../graphics/GraphicsQuality';
 import { DirectionalLight, Group, Mesh, Material, Quaternion, Vector3 } from 'three';
@@ -19,6 +20,7 @@ import { addUpperGalleryRings } from '../scene/addUpperGalleryRings';
 import { loadExhibitionContent } from '../scene/loadExhibitionContent';
 import { WallProjection } from '../media/WallProjection';
 import { ExhibitionInteractions } from '../interactions/ExhibitionInteractions';
+import { ChapterStorytelling } from '../storytelling/ChapterStorytelling';
 
 const ENTRANCE_RIGHT_SHIFT = 0.38; // Metres; centres the entrance poster without changing the view direction.
 
@@ -46,6 +48,9 @@ export class ExhibitionApp {
   private content?: Awaited<ReturnType<typeof loadExhibitionContent>>;
   private projection?: WallProjection;
   private interactions?: ExhibitionInteractions;
+  private nature?: NatureLayer;
+  private lastNatureShadow=0;
+  private storytelling?:ChapterStorytelling;
 
   constructor(private readonly container: HTMLElement, private readonly status: HTMLElement,
     private readonly startupProgress:(value:number,label:string)=>void = () => {}) {
@@ -71,10 +76,10 @@ export class ExhibitionApp {
       // The final scene is warmed once below before advertising readiness.
       if(!this.modelLoaded)return;
       this.diagnostics.begin();
-      graphicsQuality.sample(time,this.modelLoaded&&this.container.dataset.exhibitPanel!=='open');
+      graphicsQuality.sample(time,this.modelLoaded&&this.container.dataset.exhibitPanel!=='open'&&this.container.dataset.designInsightsOpen!=='true');
       if (this.inspection.controls.enabled) this.inspection.controls.update();
       const entered = !document.querySelector<HTMLElement>('#app')!.inert;
-      if (entered) { this.walking?.update(time); this.interactions?.update(time); }
+      if (entered) { this.walking?.update(time); this.interactions?.update(time); this.storytelling?.update(time); }
       if(time-this.lastDetailCheck>750&&!this.detailBusy){
         this.lastDetailCheck=time;
         const camera=this.inspection.camera,panel=`${this.container.dataset.exhibitPanel??''}|${this.container.dataset.selectedExhibit??''}`;
@@ -90,6 +95,8 @@ export class ExhibitionApp {
       const shadowChanges=this.interactions?.takeShadowChanges(time/1000);
       if(shadowChanges?.length)this.lighting?.refreshShadows(shadowChanges);
       this.content?.update(this.interactions?.elapsed??time/1000);
+      this.nature?.update(time/1000);
+      if(this.nature&&time-this.lastNatureShadow>1000){this.lighting?.refreshShadows(this.nature.banners);this.lastNatureShadow=time;}
       if (entered) this.projection?.updateVisibility(this.inspection.camera.position);
       this.lighting?.update(this.inspection.camera);
       if(this.lighting&&time-this.lastStatistics>250){this.container.dataset.lightingStatistics=JSON.stringify(this.lighting.statistics);this.lastStatistics=time;}
@@ -158,6 +165,10 @@ export class ExhibitionApp {
           (done,total)=>this.startupProgress(65+15*done/total, 'Loading plants and exhibition details...'));
         if(this.disposed){content.dispose();return;}
         this.content=content;this.scene.add(content.wrapper);this.container.dataset.contentStatistics=JSON.stringify(content.statistics);
+        this.startupProgress(81, 'Preparing natural floor details and fabric...');
+        this.nature=await NatureLayer.create(model.wrapper,content.wrapper,Math.min(8,this.renderer.capabilities.getMaxAnisotropy()));
+        if(this.disposed){this.nature.dispose();return;}
+        this.scene.add(this.nature.wrapper);this.container.dataset.natureStatistics=JSON.stringify(this.nature.statistics);
         this.projection=await WallProjection.create(model.wrapper,content.manifest);
         if(this.disposed){this.projection.dispose();return;}
       }
@@ -263,7 +274,10 @@ export class ExhibitionApp {
           if(this.disposed)return;
           this.content.captureWaterReflection(this.scene,this.renderer);
         }
-        if (import.meta.env.DEV) Object.assign(window, { __exhibitionNavigation: { world, motor: this.walking.motor, camera, orbit: controls, architecture: model.wrapper, artworks: this.artworks?.wrapper, content:this.content?.wrapper, interactions:this.interactions, projection:this.projection, lighting:this.lighting, quality:graphicsQuality } });
+        this.storytelling=new ChapterStorytelling(model.wrapper,camera,this.container,()=>this.walking!.motor.eyeHeight+CAMERA_HEIGHT_OFFSET,open=>{
+          this.walking?.setReadingPanelOpen(open);this.container.dataset.designInsightsOpen=String(open);
+        },this.interactions?.exhibits.filter(exhibit=>exhibit.type==='plant').map(exhibit=>exhibit.object));
+        if (import.meta.env.DEV) Object.assign(window, { __exhibitionNavigation: { world, motor: this.walking.motor, camera, orbit: controls, architecture: model.wrapper, artworks: this.artworks?.wrapper, content:this.content?.wrapper, interactions:this.interactions, projection:this.projection, lighting:this.lighting, quality:graphicsQuality, storytelling:this.storytelling } });
       }
       this.status.textContent='Preparing exhibition detail...';
       this.startupProgress(96, 'Finishing exhibition details...');
@@ -308,6 +322,7 @@ export class ExhibitionApp {
     this.disposed = true;
     this.disposeQualityControl();
     this.viewSelector?.remove();
+    this.storytelling?.dispose();
     this.walking?.dispose();
     this.interactions?.dispose();
     this.projection?.dispose();
@@ -332,6 +347,7 @@ export class ExhibitionApp {
     this.disposeModelTextures?.();
     this.artworks?.disposeTextures();
     this.content?.dispose();
+    this.nature?.dispose();
     this.renderer.domElement.removeEventListener('webglcontextlost', this.onContextLost);
     this.renderer.dispose();
     disposeTextureLoading();
