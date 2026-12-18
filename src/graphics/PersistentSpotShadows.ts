@@ -90,6 +90,8 @@ export class PersistentSpotShadows {
   }
 
   refresh(objects:Object3D[]):void {
+    // Streamed decorations must receive the same persistent shadows as startup meshes.
+    for(const root of objects)root.traverse(o=>{if(o instanceof Mesh)for(const m of Array.isArray(o.material)?o.material:[o.material])if(m instanceof MeshStandardMaterial)this.hook(m);});
     const centers=objects.map(o=>o.getWorldPosition(new Vector3()));
     this.lights.forEach((l,i)=>{if(l.userData.castsShadow&&centers.some(p=>p.distanceTo(l.position)<(l.distance||25)))this.dirty.add(i);});
   }

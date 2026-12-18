@@ -1,4 +1,5 @@
-import { ClampToEdgeWrapping, Group, InstancedMesh, Mesh, type Material, type MeshPhysicalMaterial, type Object3D } from 'three';
+import { Box3, Vector3, ClampToEdgeWrapping, Group, InstancedMesh, Mesh, type Material, type MeshPhysicalMaterial, type Object3D } from 'three';
+import { consolidateVegetation } from './consolidateVegetation';
 import { createAssetGLTFLoader, preloadGLTFs } from '../assets/loaders';
 import { fetchAsset } from '../assets/urls';
 import { ContentMaterials, type ContentMaterialDefinition } from '../materials/ContentMaterials';
@@ -19,12 +20,15 @@ interface RevisionManifest {
 export class LocalUnrealUpdates {
   private readonly customized=new Set<Material>();
   private readonly textureCopies:NonNullable<MeshPhysicalMaterial['map']>[]=[];
+  private deferred?:()=>Promise<Object3D[]>;
+  private readonly deferredBounds=new Box3();
+  private disposed=false;
   private constructor(private readonly materials:ContentMaterials){}
   static async create(content:Object3D,solids:Group,originalMaterials:ContentMaterials,anisotropy:number){
     const response=await fetchAsset('/models/local-updates/manifest.json');if(!response.ok)throw Error('Local Unreal revisions are unavailable.');
     const manifest=await response.json() as RevisionManifest;if(manifest.version!==1)throw Error('Unknown local Unreal revision format.');
     const layer=new LocalUnrealUpdates(await ContentMaterials.create(manifest.materials,anisotropy));
-    const assets=await preloadGLTFs(createAssetGLTFLoader(),manifest.objects.map(o=>o.url));
+    const loader=createAssetGLTFLoader();
     const getMaterial=async(path:string|null)=>{
       const definition=path?manifest.materials[path]:undefined;
       const material=await (definition?layer.materials:originalMaterials).get(path);
@@ -37,8 +41,12 @@ export class LocalUnrealUpdates {
       return material;
     };
     for(const removed of manifest.removed){content.getObjectByName(removed.name)?.removeFromParent();solids.getObjectByName(removed.name)?.removeFromParent();}
+    const loadRows=async(rows:RevisionObject[])=>{
+    const assets=await preloadGLTFs(loader,rows.map(o=>o.url));
     const initializedActors=new Set<string>();
-    for(const row of manifest.objects){
+    const added:Object3D[]=[];
+    for(const row of rows){
+      if(layer.disposed)return [];
       const asset=assets.get(row.url)!;asset.scene.updateWorldMatrix(true,true);
       // A retained group preserves interactive artwork links and stable actor identities.
       let actor=content.getObjectByName(row.name) as Group|undefined;
@@ -66,10 +74,33 @@ export class LocalUnrealUpdates {
       }
       solids.getObjectByName(row.name)?.removeFromParent();
       if(row.collision)solids.add(actor.clone(true));
+      added.push(actor);
     }
+    return added;
+    };
+    const deferred=manifest.objects.filter(o=>o.scope==='relationship'&&!o.collision);
+    await loadRows(manifest.objects.filter(o=>!deferred.includes(o)));
+    for(const row of deferred)layer.deferredBounds.expandByPoint(new Vector3().fromArray(row.world_transform.translation));
+    const details=new Group();details.name='Relationship streamed decorations';content.add(details);
+    if(deferred.length)layer.deferred=async()=>{
+      const added=await loadRows(deferred);
+      if(layer.disposed)return [];
+      // Keep late render batches separate from the already batched original scene.
+      for(const actor of added)details.attach(actor);
+      consolidateVegetation(details);
+      content.updateWorldMatrix(true,true);
+      content.userData.relationshipDetails='loaded';
+      return [details];
+    };
+    content.userData.relationshipDetails=deferred.length?'deferred':'loaded';
     // Current Unreal lights are loaded by ExhibitionLighting before shadow baking.
     content.updateWorldMatrix(true,true);solids.updateWorldMatrix(true,true);content.userData.localUnrealUpdates=manifest.statistics;
     return layer;
   }
-  dispose(){this.materials.dispose();this.textureCopies.forEach(t=>t.dispose());}
+  async update(position:Vector3):Promise<Object3D[]> {
+    if(this.disposed||!this.deferred||this.deferredBounds.distanceToPoint(position)>12)return [];
+    const load=this.deferred;this.deferred=undefined;
+    try{return await load();}catch(error){if(!this.disposed)this.deferred=load;throw error;}
+  }
+  dispose(){this.disposed=true;this.deferred=undefined;this.materials.dispose();this.textureCopies.forEach(t=>t.dispose());}
 }

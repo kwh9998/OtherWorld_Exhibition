@@ -3,6 +3,7 @@ import { Box3, Frustum, Matrix4, Mesh, Texture, TextureLoader, type Camera, type
 import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { optimizedTextures } from './optimized-textures';
 import { startupTextures } from './startup-textures';
+import { clearAssetPreloads } from './loaders';
 
 let compressed:KTX2Loader|undefined;
 const originals=new Set<Texture>();
@@ -12,7 +13,7 @@ export function configureTextureLoading(renderer:WebGLRenderer):void {
   disposed=false;
   compressed??=new KTX2Loader().setTranscoderPath(assetUrl('/decoders/basis/')).setWorkerLimit(2).detectSupport(renderer);
 }
-export function disposeTextureLoading():void {disposed=true;for(const promise of fullTextures.values())void promise.then(t=>t.dispose());fullTextures.clear();originals.clear();compressed?.dispose();compressed=undefined;}
+export function disposeTextureLoading():void {disposed=true;clearAssetPreloads();for(const promise of fullTextures.values())void promise.then(t=>t.dispose());fullTextures.clear();originals.clear();compressed?.dispose();compressed=undefined;}
 export async function loadAssetTexture(url:string):Promise<Texture> {
   const startup=startupTextures[url];
   if(startup&&!new URLSearchParams(location.search).has('originalAssets')&&!new URLSearchParams(location.search).has('fullTextures')){

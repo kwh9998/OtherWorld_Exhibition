@@ -683,5 +683,252 @@ export const startupTextures:Record<string,{preview:string;full:string;bytes:num
     "bytes": 211592,
     "initialFull": false,
     "previewBytes": 63811
+  },
+  "/models/local-intro/entrance-preview.jpg": {
+    "preview": "/optimized/startup/models/local-intro/entrance-preview.jpg.webp",
+    "full": "/models/local-intro/entrance-preview.jpg",
+    "bytes": 257944,
+    "previewBytes": 5726
+  },
+  "/models/local-intro/forest.png": {
+    "preview": "/optimized/startup/models/local-intro/forest.png.webp",
+    "full": "/optimized/startup/models/local-intro/forest.png.webp",
+    "bytes": 527260,
+    "previewBytes": 527260,
+    "initialFull": true
+  },
+  "/models/local-updates/0ad30a29e97a83bb.webp": {
+    "preview": "/optimized/startup/models/local-updates/0ad30a29e97a83bb.webp.webp",
+    "full": "/models/local-updates/0ad30a29e97a83bb.webp",
+    "bytes": 477798,
+    "previewBytes": 9418
+  },
+  "/models/local-updates/11ded35bd9bc7c03.png": {
+    "preview": "/optimized/startup/models/local-updates/11ded35bd9bc7c03.png.webp",
+    "full": "/models/local-updates/11ded35bd9bc7c03.png",
+    "bytes": 769432,
+    "previewBytes": 17542
+  },
+  "/models/local-updates/1598f1c47273014d.png": {
+    "preview": "/optimized/startup/models/local-updates/1598f1c47273014d.png.webp",
+    "full": "/models/local-updates/1598f1c47273014d.png",
+    "bytes": 1999670,
+    "previewBytes": 43768
+  },
+  "/models/local-updates/1e78d415e8ad6658.png": {
+    "preview": "/optimized/startup/models/local-updates/1e78d415e8ad6658.png.webp",
+    "full": "/models/local-updates/1e78d415e8ad6658.png",
+    "bytes": 1676898,
+    "previewBytes": 28290
+  },
+  "/models/local-updates/21821379eaa3eec0.png": {
+    "preview": "/optimized/startup/models/local-updates/21821379eaa3eec0.png.webp",
+    "full": "/models/local-updates/21821379eaa3eec0.png",
+    "bytes": 959573,
+    "previewBytes": 22944
+  },
+  "/models/local-updates/300b60beedefc1e8.webp": {
+    "preview": "/optimized/startup/models/local-updates/300b60beedefc1e8.webp.webp",
+    "full": "/models/local-updates/300b60beedefc1e8.webp",
+    "bytes": 674102,
+    "previewBytes": 43658
+  },
+  "/models/local-updates/31cdb638ef0235bb.webp": {
+    "preview": "/optimized/startup/models/local-updates/31cdb638ef0235bb.webp.webp",
+    "full": "/models/local-updates/31cdb638ef0235bb.webp",
+    "bytes": 2031656,
+    "previewBytes": 12486
+  },
+  "/models/local-updates/362f8c933bc92fc6.png": {
+    "preview": "/optimized/startup/models/local-updates/362f8c933bc92fc6.png.webp",
+    "full": "/models/local-updates/362f8c933bc92fc6.png",
+    "bytes": 1366215,
+    "previewBytes": 18518
+  },
+  "/models/local-updates/414f05fd1eee4be8.webp": {
+    "preview": "/optimized/startup/models/local-updates/414f05fd1eee4be8.webp.webp",
+    "full": "/models/local-updates/414f05fd1eee4be8.webp",
+    "bytes": 304626,
+    "previewBytes": 6742
+  },
+  "/models/local-updates/433ed008b9c52a26.png": {
+    "preview": "/optimized/startup/models/local-updates/433ed008b9c52a26.png.webp",
+    "full": "/models/local-updates/433ed008b9c52a26.png",
+    "bytes": 62343,
+    "previewBytes": 27758
+  },
+  "/models/local-updates/472632c1b6172d1c.png": {
+    "preview": "/optimized/startup/models/local-updates/472632c1b6172d1c.png.webp",
+    "full": "/models/local-updates/472632c1b6172d1c.png",
+    "bytes": 169218,
+    "previewBytes": 66112
+  },
+  "/models/local-updates/4ad8b8b172c1c233.png": {
+    "preview": "/optimized/startup/models/local-updates/4ad8b8b172c1c233.png.webp",
+    "full": "/models/local-updates/4ad8b8b172c1c233.png",
+    "bytes": 99122,
+    "previewBytes": 36754
+  },
+  "/models/local-updates/54890ec2ab93e9ae.png": {
+    "preview": "/optimized/startup/models/local-updates/54890ec2ab93e9ae.png.webp",
+    "full": "/models/local-updates/54890ec2ab93e9ae.png",
+    "bytes": 1146206,
+    "previewBytes": 23176
+  },
+  "/models/local-updates/599aad33867b0828.webp": {
+    "preview": "/optimized/startup/models/local-updates/599aad33867b0828.webp.webp",
+    "full": "/models/local-updates/599aad33867b0828.webp",
+    "bytes": 733102,
+    "previewBytes": 6948
+  },
+  "/models/local-updates/611335c23fa9e502.png": {
+    "preview": "/optimized/startup/models/local-updates/611335c23fa9e502.png.webp",
+    "full": "/models/local-updates/611335c23fa9e502.png",
+    "bytes": 1441545,
+    "previewBytes": 33906
+  },
+  "/models/local-updates/62f89fabf25a10ca.png": {
+    "preview": "/optimized/startup/models/local-updates/62f89fabf25a10ca.png.webp",
+    "full": "/models/local-updates/62f89fabf25a10ca.png",
+    "bytes": 2310026,
+    "previewBytes": 48244
+  },
+  "/models/local-updates/6481e1f5627a72ab.png": {
+    "preview": "/optimized/startup/models/local-updates/6481e1f5627a72ab.png.webp",
+    "full": "/models/local-updates/6481e1f5627a72ab.png",
+    "bytes": 2441342,
+    "previewBytes": 28362
+  },
+  "/models/local-updates/6af492bda2eb52a3.webp": {
+    "preview": "/optimized/startup/models/local-updates/6af492bda2eb52a3.webp.webp",
+    "full": "/models/local-updates/6af492bda2eb52a3.webp",
+    "bytes": 81642,
+    "previewBytes": 5244
+  },
+  "/models/local-updates/785a0b5a22cd92b7.png": {
+    "preview": "/optimized/startup/models/local-updates/785a0b5a22cd92b7.png.webp",
+    "full": "/models/local-updates/785a0b5a22cd92b7.png",
+    "bytes": 590033,
+    "previewBytes": 15086
+  },
+  "/models/local-updates/845b2a8a1c0c5ae0.webp": {
+    "preview": "/optimized/startup/models/local-updates/845b2a8a1c0c5ae0.webp.webp",
+    "full": "/models/local-updates/845b2a8a1c0c5ae0.webp",
+    "bytes": 224614,
+    "previewBytes": 5828
+  },
+  "/models/local-updates/853bff59293288ba.png": {
+    "preview": "/optimized/startup/models/local-updates/853bff59293288ba.png.webp",
+    "full": "/models/local-updates/853bff59293288ba.png",
+    "bytes": 1603146,
+    "previewBytes": 14754
+  },
+  "/models/local-updates/88236774a6beb8a4.png": {
+    "preview": "/optimized/startup/models/local-updates/88236774a6beb8a4.png.webp",
+    "full": "/models/local-updates/88236774a6beb8a4.png",
+    "bytes": 498716,
+    "previewBytes": 11698
+  },
+  "/models/local-updates/93de0cc7e6b1db29.png": {
+    "preview": "/optimized/startup/models/local-updates/93de0cc7e6b1db29.png.webp",
+    "full": "/models/local-updates/93de0cc7e6b1db29.png",
+    "bytes": 1822688,
+    "previewBytes": 22094
+  },
+  "/models/local-updates/a6c38a278da28f77.png": {
+    "preview": "/optimized/startup/models/local-updates/a6c38a278da28f77.png.webp",
+    "full": "/models/local-updates/a6c38a278da28f77.png",
+    "bytes": 136134,
+    "previewBytes": 3904
+  },
+  "/models/local-updates/a77be60e3b115d92.webp": {
+    "preview": "/optimized/startup/models/local-updates/a77be60e3b115d92.webp.webp",
+    "full": "/models/local-updates/a77be60e3b115d92.webp",
+    "bytes": 2056414,
+    "previewBytes": 10002
+  },
+  "/models/local-updates/ac7da6f7df1a1a71.png": {
+    "preview": "/optimized/startup/models/local-updates/ac7da6f7df1a1a71.png.webp",
+    "full": "/models/local-updates/ac7da6f7df1a1a71.png",
+    "bytes": 82060,
+    "previewBytes": 32734
+  },
+  "/models/local-updates/b12b7e8650d8be7b.png": {
+    "preview": "/optimized/startup/models/local-updates/b12b7e8650d8be7b.png.webp",
+    "full": "/models/local-updates/b12b7e8650d8be7b.png",
+    "bytes": 866844,
+    "previewBytes": 22600
+  },
+  "/models/local-updates/b2cebf081044d814.webp": {
+    "preview": "/optimized/startup/models/local-updates/b2cebf081044d814.webp.webp",
+    "full": "/models/local-updates/b2cebf081044d814.webp",
+    "bytes": 1330012,
+    "previewBytes": 6686
+  },
+  "/models/local-updates/b58664f980c78a9f.png": {
+    "preview": "/optimized/startup/models/local-updates/b58664f980c78a9f.png.webp",
+    "full": "/models/local-updates/b58664f980c78a9f.png",
+    "bytes": 759489,
+    "previewBytes": 22038
+  },
+  "/models/local-updates/bark.webp": {
+    "preview": "/optimized/startup/models/local-updates/bark.webp.webp",
+    "full": "/models/local-updates/bark.webp",
+    "bytes": 85006,
+    "previewBytes": 4646
+  },
+  "/models/local-updates/bd46f6c95ea2442f.png": {
+    "preview": "/optimized/startup/models/local-updates/bd46f6c95ea2442f.png.webp",
+    "full": "/models/local-updates/bd46f6c95ea2442f.png",
+    "bytes": 2511034,
+    "previewBytes": 30374
+  },
+  "/models/local-updates/be3266233e869122.png": {
+    "preview": "/optimized/startup/models/local-updates/be3266233e869122.png.webp",
+    "full": "/models/local-updates/be3266233e869122.png",
+    "bytes": 1149736,
+    "previewBytes": 38254
+  },
+  "/models/local-updates/c96866b890d9e5af.webp": {
+    "preview": "/optimized/startup/models/local-updates/c96866b890d9e5af.webp.webp",
+    "full": "/models/local-updates/c96866b890d9e5af.webp",
+    "bytes": 1289216,
+    "previewBytes": 11900
+  },
+  "/models/local-updates/d4e44fa11e77b4d8.png": {
+    "preview": "/optimized/startup/models/local-updates/d4e44fa11e77b4d8.png.webp",
+    "full": "/models/local-updates/d4e44fa11e77b4d8.png",
+    "bytes": 1342154,
+    "previewBytes": 32944
+  },
+  "/models/local-updates/ed4d75e28c9220fb.png": {
+    "preview": "/optimized/startup/models/local-updates/ed4d75e28c9220fb.png.webp",
+    "full": "/models/local-updates/ed4d75e28c9220fb.png",
+    "bytes": 225449,
+    "previewBytes": 96128
+  },
+  "/models/local-updates/edb4ecb9e2c94725.webp": {
+    "preview": "/optimized/startup/models/local-updates/edb4ecb9e2c94725.webp.webp",
+    "full": "/models/local-updates/edb4ecb9e2c94725.webp",
+    "bytes": 1125390,
+    "previewBytes": 60156
+  },
+  "/models/local-updates/f7ce6016d2911d32.webp": {
+    "preview": "/optimized/startup/models/local-updates/f7ce6016d2911d32.webp.webp",
+    "full": "/models/local-updates/f7ce6016d2911d32.webp",
+    "bytes": 900432,
+    "previewBytes": 36180
+  },
+  "/models/local-updates/ff50943f844a4702.webp": {
+    "preview": "/optimized/startup/models/local-updates/ff50943f844a4702.webp.webp",
+    "full": "/models/local-updates/ff50943f844a4702.webp",
+    "bytes": 1036884,
+    "previewBytes": 50944
+  },
+  "/models/local-updates/relationship-projection.webp": {
+    "preview": "/optimized/startup/models/local-updates/relationship-projection.webp.webp",
+    "full": "/models/local-updates/relationship-projection.webp",
+    "bytes": 378434,
+    "previewBytes": 16672
   }
 };

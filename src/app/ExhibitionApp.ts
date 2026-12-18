@@ -51,7 +51,7 @@ export class ExhibitionApp {
   private interactions?: ExhibitionInteractions;
   private nature?: NatureLayer;
   private localIntro?:{dispose():void;updateReflections(scene:Scene,renderer:WebGLRenderer,camera:import('three').PerspectiveCamera,time:number):void};
-  private localUnrealUpdates?:{dispose():void};
+  private localUnrealUpdates?:{dispose():void;update(position:Vector3):Promise<import('three').Object3D[]>};
   private lastNatureShadow=0;
   private storytelling?:ChapterStorytelling;
 
@@ -84,6 +84,9 @@ export class ExhibitionApp {
       graphicsQuality.sample(time,entered&&this.container.dataset.exhibitPanel!=='open'&&this.container.dataset.designInsightsOpen!=='true');
       if (entered && this.inspection.controls.enabled) this.inspection.controls.update();
       if (entered) { this.walking?.update(time); this.interactions?.update(time); this.storytelling?.update(time); }
+      if(entered&&this.localUnrealUpdates)void this.localUnrealUpdates.update(this.inspection.camera.position).then(added=>{
+        if(!this.disposed&&added.length){this.lighting?.refreshShadows(added);this.container.dataset.relationshipDetails='loaded';}
+      }).catch(error=>console.warn('Relationship details postponed.',error));
       if(time-this.lastDetailCheck>750&&!this.detailBusy){
         this.lastDetailCheck=time;
         const camera=this.inspection.camera,panel=`${this.container.dataset.exhibitPanel??''}|${this.container.dataset.selectedExhibit??''}`;

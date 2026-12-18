@@ -1,7 +1,8 @@
 import { IntroReflections } from './IntroReflections';
-import { type Scene, type WebGLRenderer, DoubleSide, Mesh, MeshPhysicalMaterial, Object3D, SRGBColorSpace, TextureLoader, type Material, type Texture } from 'three';
+import { type Scene, type WebGLRenderer, DoubleSide, Mesh, MeshPhysicalMaterial, Object3D, SRGBColorSpace, type Material, type Texture } from 'three';
+import { loadAssetTexture } from '../assets/textures';
 import { createAssetGLTFLoader } from '../assets/loaders';
-import { assetUrl, fetchAsset } from '../assets/urls';
+import { fetchAsset } from '../assets/urls';
 
 interface IntroManifest {
   alignment:{AlignmentOrigin:number[];AlignmentForward:number[];AlignmentRight:number[]};
@@ -21,7 +22,7 @@ export class LocalIntro {
   static async create(architecture:Object3D,content:Object3D,anisotropy:number){
     const response=await fetchAsset('/models/local-intro/manifest.json');if(!response.ok)throw Error('Local Intro assets are unavailable.');
     const manifest=await response.json() as IntroManifest;
-    const texture=await new TextureLoader().loadAsync(assetUrl('/models/local-intro/forest.png'));
+    const texture=await loadAssetTexture('/models/local-intro/forest.png');
     // The fixed-view print projection measures V from the image's top, as in Unreal.
     // TextureLoader's default vertical flip would invert every projected forest.
     texture.flipY=false;texture.colorSpace=SRGBColorSpace;texture.anisotropy=anisotropy;
