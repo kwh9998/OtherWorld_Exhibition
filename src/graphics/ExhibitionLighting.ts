@@ -44,14 +44,33 @@ export class ExhibitionLighting {
           material=source.clone();material.onBeforeCompile=source.onBeforeCompile;
           material.customProgramCacheKey=source.customProgramCacheKey.bind(source);
           material.shadowSide=FrontSide;
+          if(name==='Main gallery ceiling'){
+            // Low-order room probes cannot resolve the ceiling's local occlusion.
+            // Restrict indirect visibility to the high gallery's downward face;
+            // retain the actual material and direct illumination.
+            const before=material.onBeforeCompile.bind(material),key=material.customProgramCacheKey();
+            material.onBeforeCompile=(shader,renderer)=>{
+              before(shader,renderer);
+              shader.vertexShader='varying vec3 roomCeilingWorld;\n'+shader.vertexShader;
+              shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nroomCeilingWorld=(modelMatrix*vec4(transformed,1.)).xyz;');
+              shader.fragmentShader='varying vec3 roomCeilingWorld;\n'+shader.fragmentShader;
+              shader.fragmentShader=shader.fragmentShader.replace('#include <lights_fragment_maps>',`#include <lights_fragment_maps>
+#if defined( RE_IndirectDiffuse )
+float roomCeilingMask=smoothstep(3.,3.4,roomCeilingWorld.y)*smoothstep(.5,.9,-inverseTransformDirection(normal,viewMatrix).y);
+irradiance*=mix(1.,.12,roomCeilingMask);
+#endif
+`);
+            };
+            material.customProgramCacheKey=()=>key+'-local-ceiling-indirect-visibility';
+          }
           ceilingCopies.set(source,material);this.ceilingMaterials.add(material);return material;
         };
         o.material=Array.isArray(o.material)?o.material.map(copy):copy(o.material);
       });
     }
-    const sky = new HemisphereLight('#e0e5e8','#ad9680',manifest.skyFill * .65);
+    const sky = new HemisphereLight('#d8e6df','#53634e',manifest.skyFill * .65);
     sky.name = 'SkyLight - indirect approximation'; this.root.add(sky);
-    const bounce = new HemisphereLight('#c9bda5','#403528',manifest.groundFill * .8);
+    const bounce = new HemisphereLight('#b2c7af','#28352b',manifest.groundFill * .8);
     bounce.name = 'Interior bounce approximation';this.root.add(bounce);
     const sourceSun=manifest.lights.find(l=>l.kind==='sun');
     if(!sourceSun)throw new Error('Source sun light is missing.');
@@ -82,29 +101,9 @@ export class ExhibitionLighting {
       // The exported cloth-room fixtures sit 14.6 cm inside the upper floor slab.
       // Mount the browser lamps below its underside so persistent shadows do not
       // occlude the whole beam. Move the target equally to retain the source aim.
-      if(/^SpotLight1[4-9]$/.test(l.name)) {
+      if(/^SpotLight1[4-9]$/.test(l.name)){
         const mountOffset=new Vector3().fromArray(l.direction).multiplyScalar(.28);
         light.position.add(mountOffset);light.target.position.add(mountOffset);
-        // Lift slightly while keeping the fixtures safely below the floor slab.
-        // Aim at each banner's upper text area, not along one shared source ray.
-        light.position.y+=.035;
-        const bannerNames:Record<string,string>={
-          SpotLight14:'Hanging cloth - Row 4 - Panel 2',
-          SpotLight15:'Hanging cloth - Row 3 - Panel 2',
-          SpotLight16:'Hanging cloth - Row 2 - Panel 2',
-          SpotLight17:'Hanging cloth - Row 4 - Panel 1',
-          SpotLight18:'Hanging cloth - Row 3 - Panel 1',
-          SpotLight19:'Hanging cloth - Row 2 - Panel 1',
-        };
-        const banner=scene.getObjectByName(bannerNames[l.name]);
-        if(banner){
-          // Precise source vertices exclude the expanded wind-culling bounds.
-          const box=new Box3().setFromObject(banner,true);
-          box.getCenter(light.target.position);
-          light.target.position.y=box.max.y-(box.max.y-box.min.y)*.29;
-        }
-        light.angle+=4*Math.PI/180;light.penumbra=Math.max(light.penumbra,.45);
-        light.intensity*=1.08;
       }
       light.userData={sourceActor:l.sourceActor,sourceKind:l.kind,sourceSize:l.sourceSize,sourceIntensity:intensity,castsShadow:l.castsShadow};
       light.castShadow=false;light.visible=true;
@@ -121,7 +120,7 @@ export class ExhibitionLighting {
   }
 
   static async load(scene: Scene, renderer: WebGLRenderer, architecture: Object3D, samplerReserve=5) {
-    const response=await fetchAsset('/models/architecture/lighting.json');
+    const response=await fetchAsset('/models/local-updates/lighting.json');
     if(!response.ok)throw new Error(`Lighting manifest returned ${response.status}`);
     const manifest=await response.json() as LightingManifest;
     if(manifest.version!==1)throw new Error('Unsupported lighting manifest.');

@@ -75,7 +75,7 @@ export class ExhibitionInteractions {
   ];
   for(const link of artworkLinks){
    const plaque=content.getObjectByName(link.name);
-   if(!plaque?.userData.sourceMesh?.includes(link.mesh))continue;
+   if(!plaque||(!plaque.userData.artworkLink&&!plaque.userData.sourceMesh?.includes(link.mesh)))continue;
    add(plaque,'link',link.title,'Open the artwork page in a new tab.',link.view);
    this.exhibits[this.exhibits.length-1].href=link.href;
   }

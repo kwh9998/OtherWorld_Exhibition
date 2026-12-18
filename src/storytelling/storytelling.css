@@ -46,3 +46,12 @@
 }
 @media(max-height:520px) and (min-width:701px){.design-insights-panel{top:18px;bottom:76px;}.view-selector,.quality-selector{right:calc(34vw + 24px);}}
 @media(prefers-reduced-motion:reduce){.chapter-introduction.is-showing {animation:none;opacity:1;transform:none;}.chapter-indicator,.design-insights-panel,.design-insights-button {transition:none;}}
+
+/* Room arrivals are temporary centered type, with no background or input capture. */
+.chapter-indicator.chapter-arrival {left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(680px,calc(100vw - 48px));max-width:none;padding:0;margin:0;border:0;background:none;text-align:center;pointer-events:none;}
+.chapter-indicator.chapter-arrival .chapter-card-number {margin:0 0 16px;font-size:11px;letter-spacing:.2em;}
+.chapter-indicator.chapter-arrival h2 {margin:0 0 16px;font-size:clamp(38px,5.5vw,76px);font-weight:400;line-height:1.12;letter-spacing:-.035em;}
+.chapter-indicator.chapter-arrival .chapter-card-line {margin:0;font-size:clamp(14px,1.5vw,20px);line-height:1.6;color:#eee9df;}
+.chapter-arrival-copy {opacity:0;text-shadow:0 2px 16px #000c;}
+.chapter-mist-filter {position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;}
+#app:has(#viewport[data-design-insights-open=true]) .chapter-arrival {visibility:hidden;}

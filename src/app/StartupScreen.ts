@@ -1,8 +1,9 @@
+import { WelcomeScreen } from './WelcomeScreen';
+
 /** The HTML preview paints before the application bundle arrives. Progress is
  * weighted completed work, never a timer or a claim about downloaded bytes. */
 export class StartupScreen {
   private readonly root = document.querySelector<HTMLElement>('#startup-screen')!;
-  private readonly app = document.querySelector<HTMLElement>('#app')!;
   private readonly progress = this.root.querySelector<HTMLElement>('[role=progressbar]')!;
   private readonly percent = this.root.querySelector<HTMLElement>('.startup-percent')!;
   private readonly message = this.root.querySelector<HTMLElement>('.startup-message')!;
@@ -11,8 +12,10 @@ export class StartupScreen {
   private value = 0;
   private ready = false;
   private failed = false;
+  private readonly welcome:WelcomeScreen;
 
   constructor(viewport: HTMLElement) {
+    this.welcome=new WelcomeScreen(viewport);
     this.button.addEventListener('click', this.enter);
     this.observer = new MutationObserver(() => {
       if (viewport.dataset.modelState === 'error') this.fail();
@@ -23,8 +26,10 @@ export class StartupScreen {
           this.ready = true;
           this.update(100, 'Your exhibition is ready.');
           this.root.dataset.state = 'ready';
-          this.button.hidden = false;
+          this.root.hidden = true;
           this.progress.setAttribute('aria-busy', 'false');
+          this.observer.disconnect();
+          this.welcome.show();
         }));
       }
     });
@@ -52,14 +57,11 @@ export class StartupScreen {
   private readonly enter = (): void => {
     if (this.failed) { location.reload(); return; }
     if (!this.ready) return;
-    this.app.inert = false;
-    this.root.hidden = true;
-    window.dispatchEvent(new Event('exhibition-entered'));
-    document.querySelector<HTMLCanvasElement>('#viewport > canvas')?.focus({ preventScroll: true });
   };
 
   dispose(): void {
     this.observer.disconnect();
     this.button.removeEventListener('click', this.enter);
+    this.welcome.dispose();
   }
 }

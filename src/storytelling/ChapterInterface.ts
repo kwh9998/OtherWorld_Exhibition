@@ -1,9 +1,10 @@
 import type { Chapter } from './chapters';
+import { RoomTitle } from './RoomTitle';
 
 /** Non-modal editorial UI. It owns DOM/transitions, never the scene or camera. */
 export class ChapterInterface {
   readonly element=document.createElement('div');
-  private readonly indicator=document.createElement('section');
+  private readonly roomTitle=new RoomTitle();
   private readonly prompt=document.createElement('p');
   private readonly button=document.createElement('button');
   private readonly panel=document.createElement('aside');
@@ -17,8 +18,6 @@ export class ChapterInterface {
   private closeTimer?:ReturnType<typeof setTimeout>;
   constructor(parent:HTMLElement,private readonly onReadingChange:(open:boolean)=>void){
     this.element.className='chapter-interface';
-    this.indicator.className='chapter-indicator';this.indicator.hidden=true;
-    this.indicator.setAttribute('aria-live','polite');this.indicator.setAttribute('aria-atomic','true');
     this.prompt.className='chapter-action-prompt';this.prompt.hidden=true;this.prompt.setAttribute('role','status');
     this.button.className='design-insights-button';this.button.type='button';this.button.hidden=true;
     // A small architectural layers icon; no external image/font/dependency.
@@ -31,24 +30,16 @@ export class ChapterInterface {
     this.closeButton.className='insights-close';this.closeButton.type='button';this.closeButton.setAttribute('aria-label','Close Design Insights');this.closeButton.textContent='×';this.closeButton.addEventListener('click',this.onClose);
     const header=document.createElement('header');header.className='insights-header';header.append(this.kicker,this.title,this.closeButton);
     this.body.className='insights-copy';this.panel.append(header,this.body);
-    this.element.append(this.indicator,this.prompt,this.button,this.panel);parent.append(this.element);
+    this.element.append(this.roomTitle.element,this.prompt,this.button,this.panel);parent.append(this.element);
     for(const event of ['pointerdown','pointerup','pointermove','click','wheel'])this.element.addEventListener(event,this.stopPropagation);
     window.addEventListener('keydown',this.onKey,true);
     window.addEventListener('exhibition-navigation-help',this.onNavigationHelp);
   }
   get isOpen(){return this.opened;}
   setChapter(chapter:Chapter|undefined,_introduce:boolean){
-    this.chapter=chapter;this.button.hidden=!chapter;this.indicator.hidden=!chapter;
+    this.chapter=chapter;this.button.hidden=!chapter;this.roomTitle.show(chapter);
     this.prompt.hidden=true;this.prompt.textContent=chapter?.prompt??'';
     if(!chapter){this.close();return;}
-    const label=document.createElement('p'),name=document.createElement('h2'),line=document.createElement('p'),progress=document.createElement('div');
-    label.className='chapter-card-number';label.textContent=`Chapter ${chapter.number} / 04`;
-    name.textContent=chapter.name;line.className='chapter-card-line';line.textContent=chapter.introduction;
-    progress.className='chapter-progress';progress.setAttribute('aria-hidden','true');
-    for(let number=1;number<=4;number++){
-      const mark=document.createElement('span');mark.classList.toggle('is-current',number===Number(chapter.number));progress.append(mark);
-    }
-    this.indicator.replaceChildren(label,name,line,progress);
     this.kicker.textContent=`Chapter ${chapter.number} / 04 · Design Insights`;
     this.title.textContent=chapter.name;
     this.body.replaceChildren();
@@ -95,7 +86,7 @@ export class ChapterInterface {
   };
   private readonly stopPropagation=(event:Event)=>event.stopPropagation();
   dispose(){
-    this.close(false);clearTimeout(this.closeTimer);
+    this.close(false);clearTimeout(this.closeTimer);this.roomTitle.dispose();
     window.removeEventListener('keydown',this.onKey,true);this.element.remove();
     window.removeEventListener('exhibition-navigation-help',this.onNavigationHelp);
   }

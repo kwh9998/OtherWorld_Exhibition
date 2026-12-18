@@ -1,3 +1,4 @@
+import type { Scene, WebGLRenderer } from 'three';
 import { consolidateVegetation } from '../scene/consolidateVegetation';
 import { batchArchitecture } from '../scene/batchArchitecture';
 import { NatureLayer } from '../scene/NatureLayer';
@@ -49,6 +50,8 @@ export class ExhibitionApp {
   private projection?: WallProjection;
   private interactions?: ExhibitionInteractions;
   private nature?: NatureLayer;
+  private localIntro?:{dispose():void;updateReflections(scene:Scene,renderer:WebGLRenderer,camera:import('three').PerspectiveCamera,time:number):void};
+  private localUnrealUpdates?:{dispose():void};
   private lastNatureShadow=0;
   private storytelling?:ChapterStorytelling;
 
@@ -76,9 +79,10 @@ export class ExhibitionApp {
       // The final scene is warmed once below before advertising readiness.
       if(!this.modelLoaded)return;
       this.diagnostics.begin();
-      graphicsQuality.sample(time,this.modelLoaded&&this.container.dataset.exhibitPanel!=='open'&&this.container.dataset.designInsightsOpen!=='true');
-      if (this.inspection.controls.enabled) this.inspection.controls.update();
       const entered = !document.querySelector<HTMLElement>('#app')!.inert;
+      // Temporary welcome blur must not lower the visitor's automatic scene quality.
+      graphicsQuality.sample(time,entered&&this.container.dataset.exhibitPanel!=='open'&&this.container.dataset.designInsightsOpen!=='true');
+      if (entered && this.inspection.controls.enabled) this.inspection.controls.update();
       if (entered) { this.walking?.update(time); this.interactions?.update(time); this.storytelling?.update(time); }
       if(time-this.lastDetailCheck>750&&!this.detailBusy){
         this.lastDetailCheck=time;
@@ -100,6 +104,7 @@ export class ExhibitionApp {
       if (entered) this.projection?.updateVisibility(this.inspection.camera.position);
       this.lighting?.update(this.inspection.camera);
       if(this.lighting&&time-this.lastStatistics>250){this.container.dataset.lightingStatistics=JSON.stringify(this.lighting.statistics);this.lastStatistics=time;}
+      this.localIntro?.updateReflections(this.scene,this.renderer,this.inspection.camera,time);
       this.renderer.info.reset();
       if(this.contactShadows)this.contactShadows.render();
       else this.renderer.render(this.scene, this.inspection.camera);
@@ -169,6 +174,14 @@ export class ExhibitionApp {
         this.nature=await NatureLayer.create(model.wrapper,content.wrapper,Math.min(8,this.renderer.capabilities.getMaxAnisotropy()));
         if(this.disposed){this.nature.dispose();return;}
         this.scene.add(this.nature.wrapper);this.container.dataset.natureStatistics=JSON.stringify(this.nature.statistics);
+        { // Shared saved Unreal revisions in local and public builds.
+          const {LocalIntro}=await import('../scene/LocalIntro');
+          this.localIntro=await LocalIntro.create(model.wrapper,content.wrapper,Math.min(8,this.renderer.capabilities.getMaxAnisotropy()));
+          this.container.dataset.localIntro=JSON.stringify(model.wrapper.userData.localIntro);
+          const {LocalUnrealUpdates}=await import('../scene/LocalUnrealUpdates');
+          this.localUnrealUpdates=await LocalUnrealUpdates.create(content.wrapper,content.solids,content.materials,Math.min(8,this.renderer.capabilities.getMaxAnisotropy()));
+          this.container.dataset.localUnrealUpdates=JSON.stringify(content.wrapper.userData.localUnrealUpdates);
+        }
         this.projection=await WallProjection.create(model.wrapper,content.manifest);
         if(this.disposed){this.projection.dispose();return;}
       }
@@ -348,6 +361,8 @@ export class ExhibitionApp {
     this.artworks?.disposeTextures();
     this.content?.dispose();
     this.nature?.dispose();
+    this.localIntro?.dispose();
+    this.localUnrealUpdates?.dispose();
     this.renderer.domElement.removeEventListener('webglcontextlost', this.onContextLost);
     this.renderer.dispose();
     disposeTextureLoading();

@@ -7,26 +7,27 @@ export class RoomIrradiance {
   readonly light=new LightProbe(undefined,0);
   private readonly samples: {name:string;position:Vector3;sh:SphericalHarmonics3}[]=[];
   private readonly eye=new Vector3(Infinity,Infinity,Infinity);
-  private readonly strength=.96;
-  private readonly atriumStrength=1.28;
-  private readonly entranceStrength=1.12;
+  private readonly strength=.8;
+  private readonly atriumStrength=1;
+  private readonly entranceStrength=.85;
+  private readonly warmth=new Vector3(1,1,1);
   private capturing=false;
-  private readonly warmth=new Vector3(1.08,1,.85);
   private readonly exportDiagnostics=import.meta.env.DEV&&new URLSearchParams(location.search).has('bakeIrradiance');
   private readonly definitions=[
     {name:'Turntable',position:[-3.4,-2.15,-2.8]},
     {name:'Atrium',position:[-7,1.5,-4]},
     {name:'Entrance',position:[-2.3,-2.15,7]},
     {name:'Water gallery',position:[-23,1.5,-3.6]},
+    {name:'Individuality',position:[4.2,1.5,1.8]},{name:'Relationship',position:[3,1.5,-6.5]},
   ];
 
   constructor(scene:Scene){this.light.name='Room surface irradiance - one bounce';scene.add(this.light);}
 
   async load():Promise<void>{
-    const response=await fetchAsset('/models/architecture/irradiance.json');
+    const response=await fetchAsset('/models/local-updates/irradiance.json');
     if(!response.ok)throw new Error(`Room irradiance returned ${response.status}`);
     const data=await response.json() as {version:number;samples:{name:string;position:number[];sh:number[]}[]};
-    if(data.version!==1||data.samples.length!==4)throw new Error('Invalid room irradiance manifest.');
+    if(data.version!==1||data.samples.length!==this.definitions.length)throw new Error('Invalid room irradiance manifest.');
     for(const s of data.samples){
       if(s.sh.length!==27||!s.sh.every(Number.isFinite))throw new Error('Invalid irradiance coefficients.');
       this.samples.push({name:s.name,position:new Vector3().fromArray(s.position),sh:new SphericalHarmonics3().fromArray(s.sh)});

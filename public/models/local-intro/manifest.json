@@ -1,0 +1,159 @@
+{
+  "alignment": {
+    "AlignmentOrigin": [
+      -203.15965239287132,
+      918.457089476752,
+      -225.0990383787826
+    ],
+    "AlignmentForward": [
+      -0.027802011098041795,
+      -0.9996134493787608,
+      0
+    ],
+    "AlignmentRight": [
+      0.9996134493787608,
+      -0.027802011098041795,
+      0
+    ]
+  },
+  "banners": [
+    {
+      "name": "Hanging cloth - Row 2 - Panel 1",
+      "OpacityStrength": 1.15,
+      "PrintVisibilityLift": 0.12,
+      "FabricRoughness": 0.92,
+      "FabricSpecular": 0.08,
+      "WeaveNormalStrength": 0.14,
+      "WeaveContrast": 0.035,
+      "FabricFoldNormalStrength": 0.11
+    },
+    {
+      "name": "Hanging cloth - Row 2 - Panel 2",
+      "OpacityStrength": 1.15,
+      "PrintVisibilityLift": 0.12,
+      "FabricRoughness": 0.92,
+      "FabricSpecular": 0.08,
+      "WeaveNormalStrength": 0.14,
+      "WeaveContrast": 0.035,
+      "FabricFoldNormalStrength": 0.11
+    },
+    {
+      "name": "Hanging cloth - Row 3 - Panel 1",
+      "OpacityStrength": 0.94,
+      "PrintVisibilityLift": 0.12,
+      "FabricRoughness": 0.92,
+      "FabricSpecular": 0.08,
+      "WeaveNormalStrength": 0.14,
+      "WeaveContrast": 0.035,
+      "FabricFoldNormalStrength": 0.11
+    },
+    {
+      "name": "Hanging cloth - Row 3 - Panel 2",
+      "OpacityStrength": 0.94,
+      "PrintVisibilityLift": 0.12,
+      "FabricRoughness": 0.92,
+      "FabricSpecular": 0.08,
+      "WeaveNormalStrength": 0.14,
+      "WeaveContrast": 0.035,
+      "FabricFoldNormalStrength": 0.11
+    },
+    {
+      "name": "Hanging cloth - Row 4 - Panel 1",
+      "OpacityStrength": 0.72,
+      "PrintVisibilityLift": 0.12,
+      "FabricRoughness": 0.92,
+      "FabricSpecular": 0.08,
+      "WeaveNormalStrength": 0.14,
+      "WeaveContrast": 0.035,
+      "FabricFoldNormalStrength": 0.11
+    },
+    {
+      "name": "Hanging cloth - Row 4 - Panel 2",
+      "OpacityStrength": 0.72,
+      "PrintVisibilityLift": 0.12,
+      "FabricRoughness": 0.92,
+      "FabricSpecular": 0.08,
+      "WeaveNormalStrength": 0.14,
+      "WeaveContrast": 0.035,
+      "FabricFoldNormalStrength": 0.11
+    }
+  ],
+  "arch": {
+    "transform": {
+      "location": {
+        "x": -251.1834716796875,
+        "y": -287.01922607421875,
+        "z": -137.50000381469724
+      },
+      "rotation": {
+        "pitch": 0,
+        "yaw": 0,
+        "roll": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      }
+    },
+    "normal": [
+      0.11209660023450851,
+      0.9936972856521606,
+      0
+    ],
+    "PanoramaStrength": 1.0,
+    "PanoramaVisibilityLift": 0.25,
+    "AlignmentTanHalfFov": 1.4281480067421144,
+    "EntranceFrontPlane": 47.46288930780338,
+    "EntranceCentreU": -253.69351007540672,
+    "EntranceHalfWidthCm": 700,
+    "EntranceEdgeFadeCm": 22.0,
+    "EntranceBottomZ": -382,
+    "EntranceTopZ": 107
+  },
+  "curtains": [
+    {
+      "name": "Turntable entrance curtain - Left panel",
+      "transform": {
+        "location": {
+          "x": -355.4280700683594,
+          "y": 78.02042484283447,
+          "z": -358.5
+        },
+        "rotation": {
+          "pitch": 0,
+          "yaw": 0,
+          "roll": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "url": "/models/local-intro/left.glb"
+    },
+    {
+      "name": "Turntable entrance curtain - Right panel",
+      "transform": {
+        "location": {
+          "x": -136.5515594482422,
+          "y": 53.32942295074463,
+          "z": -358.5
+        },
+        "rotation": {
+          "pitch": 0,
+          "yaw": 0,
+          "roll": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "url": "/models/local-intro/right.glb"
+    }
+  ],
+  "lights": []
+}

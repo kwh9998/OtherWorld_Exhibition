@@ -1,8 +1,45 @@
 import { defineConfig, type Plugin, type Connect } from 'vite';
-import { readFile, writeFile, mkdir, readdir, stat, copyFile } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, readdir, stat, copyFile, cp } from 'node:fs/promises';
 import { createReadStream } from 'node:fs';
 import { resolve, dirname, extname } from 'node:path';
 import { brotliCompressSync, constants } from 'node:zlib';
+
+/** Unpublished Intro revision: loopback local mode and local build only. */
+function localIntro(local:boolean):Plugin{
+  let output='dist-local';
+  return {name:'local-intro-assets',configResolved(c){output=c.build.outDir;},
+    transformIndexHtml(html){return html.replaceAll('/assets/textures/entrance-preview.jpg','/models/local-intro/entrance-preview.jpg');},
+    configureServer(server){server.middlewares.use((req,res,next)=>{
+      const pathname=new URL(req.url??'/', 'http://localhost').pathname;
+      if(!pathname.startsWith('/models/local-intro/'))return next();
+      if(!local)return next();
+      const name=pathname.slice('/models/local-intro/'.length);
+      if(!/^(arch\.glb|left\.glb|right\.glb|forest\.png|manifest\.json|entrance-preview\.jpg)$/.test(name)){res.statusCode=404;res.end();return;}
+      const type=name.endsWith('.glb')?'model/gltf-binary':name.endsWith('.png')?'image/png':name.endsWith('.jpg')?'image/jpeg':'application/json';
+      res.setHeader('Content-Type',type);res.setHeader('Cache-Control','no-store');
+      createReadStream(resolve('private/local-intro',name)).on('error',next).pipe(res);
+    });},
+    async writeBundle(){if(local)await cp(resolve('private/local-intro'),resolve(output,'models/local-intro'),{recursive:true});}
+  };
+}
+
+/** Saved Unreal scene revisions are served and built only for the private local mode. */
+function localUnrealUpdates(local:boolean):Plugin{
+  let output='dist-local';
+  return {name:'local-unreal-revision-assets',configResolved(c){output=c.build.outDir;},
+    configureServer(server){server.middlewares.use((req,res,next)=>{
+      const pathname=new URL(req.url??'/', 'http://localhost').pathname;
+      if(!pathname.startsWith('/models/local-updates/'))return next();
+      const name=pathname.slice('/models/local-updates/'.length);
+      if(!local)return next();
+      if(!/^[-A-Za-z0-9_]+\.(glb|json|png|webp)$/.test(name)){res.statusCode=404;res.end();return;}
+      const type=name.endsWith('.glb')?'model/gltf-binary':name.endsWith('.json')?'application/json':name.endsWith('.webp')?'image/webp':'image/png';
+      res.setHeader('Content-Type',type);res.setHeader('Cache-Control','no-store');
+      createReadStream(resolve('private/local-updates/runtime',name)).on('error',next).pipe(res);
+    });},
+    async writeBundle(){if(local)await cp(resolve('private/local-updates/runtime'),resolve(output,'models/local-updates'),{recursive:true});}
+  };
+}
 
 function audioModes(local:boolean):Plugin{
   let output='dist';
@@ -98,7 +135,7 @@ export default defineConfig(({command,isPreview,mode})=>{
   return {
   // Actions supplies the actual repository path; local development stays at /.
   base: process.env.VITE_BASE_PATH ?? (command==='build'||isPreview?local?'/':'/OtherWorld_Exhibition/':'/'),
-  plugins: [audioModes(local),transferCompression()],
+  plugins: [audioModes(local),localIntro(local),localUnrealUpdates(local),transferCompression()],
   build: {outDir:local?'dist-local':'dist',emptyOutDir:true},
   server: { host: '127.0.0.1', port: 5173, strictPort: true, fs:{deny:['.env','.env.*','*.{crt,pem}','**/private/**','**/backups/**','**/dist-local/**']} },
   preview: { host: '127.0.0.1', port: 4173, strictPort: true },
