@@ -2,6 +2,7 @@ import { Box3, Mesh, Object3D, Ray, Triangle, Vector3 } from 'three';
 import { Octree } from 'three/addons/math/Octree.js';
 import { Capsule } from 'three/addons/math/Capsule.js';
 import RAPIER from '@dimforge/rapier3d-compat';
+import { buildOctreeResponsive } from './buildOctreeResponsive';
 
 let physicsReady: Promise<void> | undefined;
 
@@ -9,7 +10,12 @@ let physicsReady: Promise<void> | undefined;
 export class CollisionWorld {
   static async create(root: Object3D): Promise<CollisionWorld> {
     await (physicsReady ??= RAPIER.init());
-    return new CollisionWorld(root);
+    const world=new CollisionWorld(root),started=performance.now();
+    try{
+      await buildOctreeResponsive(world.tree);world.timings.indexMs=performance.now()-started;
+      world.physics.step();world.timings.totalMs=world.timings.surfacesMs+world.timings.indexMs;
+      return world;
+    }catch(error){world.dispose();throw error;}
   }
   readonly physics = new RAPIER.World({ x: 0, y: 0, z: 0 });
   readonly architectureHandles = new Set<number>();
@@ -64,9 +70,6 @@ export class CollisionWorld {
       this.proxies.push('North stair 00-09: collision-only slope fitted to tread bounds; rendered meshes unchanged');
     } else if (northStairs.length) throw new Error('North stair collision requires the complete ten-tread flight.');
     this.timings.surfacesMs=performance.now()-started;
-    const indexStarted=performance.now();this.tree.build();this.timings.indexMs=performance.now()-indexStarted;
-    this.physics.step();
-    this.timings.totalMs=performance.now()-started;
   }
 
   private addSurface(vertices: Float32Array, indices: Uint32Array, name: string): void {

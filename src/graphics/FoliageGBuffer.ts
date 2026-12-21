@@ -1,4 +1,5 @@
 import { Color, DepthTexture, HalfFloatType, Material, Mesh, MeshNormalMaterial, MeshStandardMaterial, NearestFilter, PerspectiveCamera, Scene, UnsignedIntType, WebGLRenderer, WebGLRenderTarget } from 'three';
+import { prepareScene } from './prepareGraphics';
 
 /** Leaf-shaped normals/depth for contact AO and fog, rather than solid foliage cards. */
 export class FoliageGBuffer {
@@ -6,6 +7,15 @@ export class FoliageGBuffer {
   private readonly variants = new Map<Material,MeshNormalMaterial>();
   private readonly opaqueVariants = new Map<string,MeshNormalMaterial>();
   constructor(private readonly scene:Scene,private readonly camera:PerspectiveCamera){}
+  async prepare(renderer:WebGLRenderer,width:number,height:number):Promise<void>{
+    this.target.setSize(width,height);
+    const saved:{mesh:Mesh;material:Material|Material[]}[]=[],target=renderer.getRenderTarget(),shadow=renderer.shadowMap.enabled;
+    try{
+      this.scene.traverse(o=>{if(o instanceof Mesh){saved.push({mesh:o,material:o.material});o.material=Array.isArray(o.material)?o.material.map(m=>this.normal(m)):this.normal(o.material);}});
+      renderer.shadowMap.enabled=false;renderer.setRenderTarget(this.target);renderer.initRenderTarget(this.target);
+      await prepareScene(renderer,this.scene,this.camera,this.scene);
+    }finally{saved.forEach(s=>{s.mesh.material=s.material;});renderer.shadowMap.enabled=shadow;renderer.setRenderTarget(target);}
+  }
   private normal(source:Material):MeshNormalMaterial {
     const leaf=source as MeshStandardMaterial;
     const cutout=leaf.alphaTest>0&&(leaf.map||leaf.alphaMap);

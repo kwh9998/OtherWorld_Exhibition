@@ -20,11 +20,13 @@ async(page)=>{
    return {bytes:resources.reduce((s,r)=>s+r.transferSize,0)+performance.getEntriesByType('navigation')[0].transferSize,
     requests:resources.length,readyMs:window.__budgetReady,
     collision:JSON.parse(document.querySelector('#viewport').dataset.collisionTimings??'{}'),
+    graphics:JSON.parse(document.querySelector('#viewport').dataset.graphicsPreparation??'{}'),
     waterReflection:document.querySelector('#viewport').dataset.waterReflection,
     media:resources.filter(r=>/\.(mp4|mp3)(?:[?#]|$)/.test(r.name)).map(r=>r.name)};
   });
   const startup=await measure();await p.waitForTimeout(2500);const idle=await measure();
   if(startup.bytes>15000000)throw Error(`Startup exceeds 15 MB: ${JSON.stringify(startup)}`);
+  if(startup.graphics.coldPrograms?.length)throw Error(`Final view compiled unprepared shaders: ${JSON.stringify(startup.graphics)}`);
   if(idle.bytes!==startup.bytes||startup.media.length)throw Error(`Unexpected startup downloads: ${JSON.stringify({startup,idle})}`);
   await p.getByRole('button',{name:'Enter the exhibition',exact:true}).click();
   await p.waitForFunction(()=>document.querySelector('#viewport')?.dataset.openingState==='exploring');
