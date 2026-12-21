@@ -19,12 +19,14 @@ export class ChapterStorytelling {
   private disposed=false;
   private readonly plantCentre?:Vector3;
   private plantPromptCompleted=false;
+  private ringPromptCompleted=false;
   private readonly introductionCounts:Partial<Record<ChapterId,number>>={};
   constructor(architecture:Object3D,private readonly camera:PerspectiveCamera,private readonly viewport:HTMLElement,private readonly eyeHeight:()=>number,onReadingChange:(open:boolean)=>void,plants:readonly Object3D[]=[]){
     this.detector=new ChapterDetector(architecture);
     try{const saved=JSON.parse(sessionStorage.getItem(visitedKey)??'[]');if(Array.isArray(saved))for(const c of chapters)if(saved.includes(c.id))this.visited.add(c.id);}catch{/* Memory-only visits still work when storage is unavailable. */}
     this.view=new ChapterInterface(document.querySelector<HTMLElement>('#app')!,onReadingChange);
     this.viewport.addEventListener('plant-interacted',this.onPlantInteracted);
+    this.viewport.addEventListener('tree-ring-interacted',this.onRingInteracted);
     if(plants.length){
       this.plantCentre=new Vector3();const position=new Vector3();
       for(const plant of plants)this.plantCentre.add(plant.getWorldPosition(position));
@@ -62,11 +64,16 @@ export class ChapterStorytelling {
   private updatePrompt(){
     // Prompt near the five pedestal plants, rather than at the ramp approach.
     const centre=this.plantCentre,p=this.camera.position;
-    this.view.setPromptVisible(!this.plantPromptCompleted&&this.active?.id==='individuality'&&!!centre&&Math.hypot(p.x-centre.x,p.z-centre.z)<=4.5);
+    const ringPrompt=this.active?.id==='self'&&!this.ringPromptCompleted&&this.viewport.dataset.exhibitPanel!=='open';
+    const plantPrompt=!this.plantPromptCompleted&&this.active?.id==='individuality'&&!!centre&&Math.hypot(p.x-centre.x,p.z-centre.z)<=4.5;
+    this.view.setPromptVisible(ringPrompt||plantPrompt);
   }
+  private readonly onRingInteracted=()=>{
+    this.ringPromptCompleted=true;if(this.active?.id==='self')this.view.setPromptVisible(false);
+  };
   private readonly onPlantInteracted=()=>{
     if(this.plantPromptCompleted)return;
     this.plantPromptCompleted=true;this.view.setPromptVisible(false);
   };
-  dispose(){this.disposed=true;this.viewport.removeEventListener('plant-interacted',this.onPlantInteracted);this.debug?.dispose();this.view.dispose();}
+  dispose(){this.disposed=true;this.viewport.removeEventListener('plant-interacted',this.onPlantInteracted);this.viewport.removeEventListener('tree-ring-interacted',this.onRingInteracted);this.debug?.dispose();this.view.dispose();}
 }

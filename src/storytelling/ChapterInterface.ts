@@ -38,7 +38,7 @@ export class ChapterInterface {
   get isOpen(){return this.opened;}
   setChapter(chapter:Chapter|undefined,_introduce:boolean){
     this.chapter=chapter;this.button.hidden=!chapter;this.roomTitle.show(chapter);
-    this.prompt.hidden=true;this.prompt.textContent=chapter?.prompt??'';
+    this.prompt.hidden=true;this.prompt.textContent=chapter?.prompt??'';this.prompt.dataset.chapter=chapter?.id??'';
     if(!chapter){this.close();return;}
     this.kicker.textContent=`Chapter ${chapter.number} / 04 · Design Insights`;
     this.title.textContent=chapter.name;
@@ -58,7 +58,7 @@ export class ChapterInterface {
   }
 
   setPromptVisible(visible:boolean){
-    const hidden=!visible||!this.chapter?.prompt;
+    const hidden=!visible||!this.chapter?.prompt||(this.chapter.id==='self'&&!this.roomTitle.element.hidden);
     if(this.prompt.hidden!==hidden)this.prompt.hidden=hidden;
   }
 

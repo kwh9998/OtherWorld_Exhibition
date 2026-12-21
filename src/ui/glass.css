@@ -105,6 +105,7 @@
 .chapter-progress span {display:block;width:27px;height:4px;border-radius:3px;background:#65695f;}
 .chapter-progress .is-current {background:#c9b38c;}
 .chapter-action-prompt {position:absolute;left:50%;top:66%;transform:translate(-50%,-50%);margin:0;width:max-content;max-width:calc(100vw - 40px);text-align:center;color:#f4f0e7a6;font-size:clamp(12px,.95vw,14px);line-height:1.5;font-weight:400;letter-spacing:.025em;text-shadow:0 1px 4px #0008;pointer-events:none;animation:chapter-prompt-blink 2.2s ease-in-out infinite;}
+.chapter-action-prompt[data-chapter=self] {top:50%;}
 @keyframes chapter-prompt-blink {0%,100%{opacity:.18}50%{opacity:1}}
 #app:has(#viewport[data-design-insights-open=true]) .chapter-action-prompt,
 #app:has(.navigation-guide-panel:not([hidden])) .chapter-action-prompt {visibility:hidden;}

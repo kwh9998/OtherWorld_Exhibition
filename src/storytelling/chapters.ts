@@ -32,6 +32,7 @@ export const chapters:readonly Chapter[] = [
   },
   {
     id:'self',number:'01',name:'Self',introduction:'Everything begins from a centre.',
+    prompt:'Click one of tree rings',
     artwork:'Years',artist:'Bartholomäus Traubeck',principle:'Centrality & Contemplation',
     location:'First Floor — Central Atrium',
     space:'Positioned at the architectural centre, the installation establishes the self as the starting point of the exhibition. The centrality of the atrium reflects the concentric growth of tree rings, creating a conceptual connection between architecture, time, and individual existence.',

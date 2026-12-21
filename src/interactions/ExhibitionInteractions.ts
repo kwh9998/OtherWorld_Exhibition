@@ -210,6 +210,7 @@ export class ExhibitionInteractions {
    this.panel.setAttribute('aria-labelledby','tree-popup-title');this.panel.setAttribute('aria-describedby','tree-popup-description');
   }
   this.viewport.dataset.selectedExhibit=id;this.viewport.dataset.selectedExhibitType=exhibit.type;
+  if(exhibit.type==='ring')this.viewport.dispatchEvent(new CustomEvent('tree-ring-interacted',{detail:{id}}));
  }
  private button(label:string,action:()=>void){const b=document.createElement('button');b.textContent=label;b.addEventListener('click',action);this.detailContent.append(b);return b;}
  private renderDetail(){
