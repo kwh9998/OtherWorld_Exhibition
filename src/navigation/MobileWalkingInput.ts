@@ -14,7 +14,6 @@ export class MobileWalkingInput {
   private suppressedPointer=-1;
   constructor(private readonly canvas:HTMLCanvasElement,private readonly allowed:()=>boolean,private readonly turn:(dx:number,dy:number)=>void){
     this.root.className='mobile-walk-controls';this.root.hidden=true;this.root.setAttribute('aria-hidden','true');
-    this.root.innerHTML='<span class="mobile-move-label">Slide & hold to walk</span><span class="mobile-look-label">Drag to look</span>';
     this.stick.className='mobile-thumb-stick';this.stick.hidden=true;this.nub.className='mobile-thumb-nub';this.stick.append(this.nub);this.root.append(this.stick);
     document.querySelector('#app')!.append(this.root);
     canvas.addEventListener('pointerdown',this.onDown,true);canvas.addEventListener('pointermove',this.onMove,true);

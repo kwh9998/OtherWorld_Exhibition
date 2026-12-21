@@ -1,3 +1,4 @@
+import { mobileImmersionHint, requestMobileFullscreen } from '../ui/MobileImmersion';
 import './welcome.css';
 
 export type OpeningState = 'loading' | 'welcome' | 'entering' | 'exploring';
@@ -35,7 +36,8 @@ export class WelcomeScreen {
     this.title.id='welcome-title';this.title.className='welcome-title';this.title.textContent='OtherWorlds';this.title.style.opacity='0';
     const description=document.createElement('p');description.id='welcome-description';description.className='welcome-description';description.textContent=exhibitionDescription;
     this.button.type='button';this.button.className='welcome-enter glass-control';this.button.textContent='Enter the exhibition';this.button.addEventListener('click',this.enter);
-    this.copy.append(subtitle,this.title,description,this.button);this.root.append(this.shade,this.copy);document.body.append(this.root);
+    this.copy.append(subtitle,this.title,description,this.button);
+    const hint=mobileImmersionHint();if(hint){const note=document.createElement('p');note.className='welcome-immersion-note';note.textContent=hint;this.copy.append(note);}this.root.append(this.shade,this.copy);document.body.append(this.root);
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches)this.createMist();
     this.reveal();
   }
@@ -91,6 +93,7 @@ export class WelcomeScreen {
 
   private readonly enter=()=>{
     if(this.disposed||this.state!=='welcome'||this.arriving)return;
+    requestMobileFullscreen();
     this.setState('entering');this.button.disabled=true;this.root.dataset.entering='true';
     const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
     const duration=reduced?240:3000,start=performance.now();

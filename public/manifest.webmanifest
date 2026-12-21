@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "OtherWorld - Virtual Exhibition",
+  "short_name": "OtherWorld",
+  "description": "An immersive exhibition exploring Self, Individuality, Relationship and Ecosystem.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "background_color": "#101b14",
+  "theme_color": "#101b14",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}

@@ -17,3 +17,4 @@
 @keyframes opening-interface-reveal{from{opacity:0}to{opacity:1}}
 @media(max-width:600px){.welcome-screen{padding:28px 24px}.welcome-title{margin-bottom:24px}.welcome-subtitle{margin-bottom:20px;font-size:10px}.welcome-description{font-size:14px;line-height:1.75;margin-bottom:28px}.welcome-enter.glass-control{min-height:50px;padding:14px 26px}}
 @media(prefers-reduced-motion:reduce){#app[data-opening-blocked] #viewport canvas{filter:none;transform:none;will-change:auto}.welcome-enter.glass-control{transition:none}.opening-ui-reveal > :not(#viewport),.opening-ui-reveal #viewport > :not(canvas){animation:none}}
+.welcome-immersion-note {font:400 11px/1.6 'Segoe UI',Arial,sans-serif;max-width:340px;margin:16px auto 0;color:#ffffffb8;opacity:calc(var(--welcome-button-arrival,1) * (1 - var(--opening-progress) * 5));}
