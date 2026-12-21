@@ -85,7 +85,7 @@ export class ExhibitionApp {
       if (entered && this.inspection.controls.enabled) this.inspection.controls.update();
       if (entered) { this.walking?.update(time); this.interactions?.update(time); this.storytelling?.update(time); }
       if(entered&&this.localUnrealUpdates)void this.localUnrealUpdates.update(this.inspection.camera.position).then(added=>{
-        if(!this.disposed&&added.length){this.lighting?.refreshShadows(added);this.container.dataset.relationshipDetails='loaded';}
+        if(!this.disposed&&added.length){this.lighting?.refreshShadows(added);this.container.dataset.relationshipDetails=this.content?.wrapper.userData.relationshipDetails;this.container.dataset.individualityDetails=this.content?.wrapper.userData.individualityDetails;}
       }).catch(error=>console.warn('Relationship details postponed.',error));
       if(time-this.lastDetailCheck>750&&!this.detailBusy){
         this.lastDetailCheck=time;
@@ -170,7 +170,7 @@ export class ExhibitionApp {
       if(complete&&new URLSearchParams(location.search).get('content')!=='off') {
         this.startupProgress(65, 'Preparing plants and exhibition details...');
         const content=await loadExhibitionContent(Math.min(8,this.renderer.capabilities.getMaxAnisotropy()),text=>{this.status.textContent=text;},
-          (done,total)=>this.startupProgress(65+15*done/total, 'Loading plants and exhibition details...'));
+          (done,total)=>this.startupProgress(65+15*done/total, 'Loading plants and exhibition details...'),true);
         if(this.disposed){content.dispose();return;}
         this.content=content;this.scene.add(content.wrapper);this.container.dataset.contentStatistics=JSON.stringify(content.statistics);
         this.startupProgress(81, 'Preparing natural floor details and fabric...');

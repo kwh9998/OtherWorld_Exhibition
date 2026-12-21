@@ -20,8 +20,7 @@ interface RevisionManifest {
 export class LocalUnrealUpdates {
   private readonly customized=new Set<Material>();
   private readonly textureCopies:NonNullable<MeshPhysicalMaterial['map']>[]=[];
-  private deferred?:()=>Promise<Object3D[]>;
-  private readonly deferredBounds=new Box3();
+  private readonly deferred:{bounds:Box3;load?:()=>Promise<Object3D[]>}[]=[];
   private disposed=false;
   private constructor(private readonly materials:ContentMaterials){}
   static async create(content:Object3D,solids:Group,originalMaterials:ContentMaterials,anisotropy:number){
@@ -78,29 +77,39 @@ export class LocalUnrealUpdates {
     }
     return added;
     };
-    const deferred=manifest.objects.filter(o=>o.scope==='relationship'&&!o.collision);
-    await loadRows(manifest.objects.filter(o=>!deferred.includes(o)));
-    for(const row of deferred)layer.deferredBounds.expandByPoint(new Vector3().fromArray(row.world_transform.translation));
-    const details=new Group();details.name='Relationship streamed decorations';content.add(details);
-    if(deferred.length)layer.deferred=async()=>{
-      const added=await loadRows(deferred);
+    const streamed=manifest.objects.filter(o=>!o.collision&&!/^Rectangle/.test(o.name));
+    await loadRows(manifest.objects.filter(o=>!streamed.includes(o)));
+    for(const scope of ['individuality','relationship']){
+    const rows=streamed.filter(o=>(o.scope??'individuality')===scope);
+    const bounds=new Box3();
+    for(const row of rows)bounds.expandByPoint(new Vector3().fromArray(row.world_transform.translation));
+    const details=new Group();details.name=scope+' streamed decorations';content.add(details);
+    if(rows.length)layer.deferred.push({bounds,load:async()=>{
+      const added=await loadRows(rows);
       if(layer.disposed)return [];
       // Keep late render batches separate from the already batched original scene.
       for(const actor of added)details.attach(actor);
       consolidateVegetation(details);
       content.updateWorldMatrix(true,true);
-      content.userData.relationshipDetails='loaded';
+      content.userData[scope+'Details']='loaded';
       return [details];
-    };
-    content.userData.relationshipDetails=deferred.length?'deferred':'loaded';
+    }});
+    content.userData[scope+'Details']=rows.length?'deferred':'loaded';
+    }
     // Current Unreal lights are loaded by ExhibitionLighting before shadow baking.
     content.updateWorldMatrix(true,true);solids.updateWorldMatrix(true,true);content.userData.localUnrealUpdates=manifest.statistics;
     return layer;
   }
   async update(position:Vector3):Promise<Object3D[]> {
-    if(this.disposed||!this.deferred||this.deferredBounds.distanceToPoint(position)>12)return [];
-    const load=this.deferred;this.deferred=undefined;
-    try{return await load();}catch(error){if(!this.disposed)this.deferred=load;throw error;}
+    // Both planted rooms are upstairs. Start approaching loads from the ramp,
+    // while leaving the downstairs entrance and welcome screen download-free.
+    if(this.disposed||position.y<-.8)return [];
+    const added=await Promise.all(this.deferred.map(async job=>{
+      if(!job.load||job.bounds.distanceToPoint(position)>12)return [];
+      const load=job.load;job.load=undefined;
+      try{return await load();}catch(error){if(!this.disposed)job.load=load;throw error;}
+    }));
+    return added.flat();
   }
-  dispose(){this.disposed=true;this.deferred=undefined;this.materials.dispose();this.textureCopies.forEach(t=>t.dispose());}
+  dispose(){this.disposed=true;this.deferred.length=0;this.materials.dispose();this.textureCopies.forEach(t=>t.dispose());}
 }

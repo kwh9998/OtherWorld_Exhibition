@@ -12,7 +12,7 @@ async(page)=>{
   const p=await context.newPage(),errors=[],bad=[];
   p.on('pageerror',e=>errors.push(String(e)));p.on('response',r=>{if(r.status()>=400)bad.push(r.url());});
   const cdp=await context.newCDPSession(p);await cdp.send('Network.enable');await cdp.send('Network.setCacheDisabled',{cacheDisabled:true});
-  await p.goto('https://kwh9998.github.io/OtherWorld_Exhibition/?quality=medium&optimized-budget=20261218');
+  await p.goto('https://kwh9998.github.io/OtherWorld_Exhibition/?quality=medium&optimized-budget=20261221');
   await p.waitForFunction(()=>document.querySelector('#viewport')?.dataset.ready==='true',null,{timeout:120000});
   const measure=()=>p.evaluate(()=>{
    const resources=performance.getEntriesByType('resource');
@@ -21,11 +21,13 @@ async(page)=>{
     media:resources.filter(r=>/\.(mp4|mp3)(?:[?#]|$)/.test(r.name)).map(r=>r.name)};
   });
   const startup=await measure();await p.waitForTimeout(2500);const idle=await measure();
-  if(startup.bytes>20000000)throw Error(`Startup exceeds 20 MB: ${JSON.stringify(startup)}`);
+  if(startup.bytes>15000000)throw Error(`Startup exceeds 15 MB: ${JSON.stringify(startup)}`);
   if(idle.bytes!==startup.bytes||startup.media.length)throw Error(`Unexpected startup downloads: ${JSON.stringify({startup,idle})}`);
   await p.getByRole('button',{name:'Enter the exhibition',exact:true}).click();
   await p.waitForFunction(()=>document.querySelector('#viewport')?.dataset.openingState==='exploring');
   await p.screenshot({path:'E:/Unreal Projects/Web_Exhibition/artifacts/optimized-public-intro.png'});
+  await p.selectOption('.view-selector','plants');
+  await p.waitForFunction(()=>document.querySelector('#viewport')?.dataset.individualityDetails==='loaded',null,{timeout:90000});
   await p.selectOption('.view-selector','projection');
   await p.waitForFunction(()=>document.querySelector('#viewport')?.dataset.relationshipDetails==='loaded',null,{timeout:90000});
   await p.waitForFunction(()=>window.__budgetVideos.some(v=>v.currentSrc.includes('kling_20261208')&&!v.paused&&v.readyState>=2),null,{timeout:60000});

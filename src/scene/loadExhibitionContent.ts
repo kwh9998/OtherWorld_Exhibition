@@ -9,13 +9,20 @@ interface ContentObject {id:string;actor_id:string;name:string;component_name?:s
 export interface ContentManifest {version:number;category:string;objects:ContentObject[];materials:Record<string,ContentMaterialDefinition>;textures:{bytes:number}[];mediaSources:unknown[];projectionReceivers:string[]}
 export function sourceMatrix(t:SourceTransform){return new Matrix4().compose(new Vector3().fromArray(t.translation),new Quaternion().fromArray(t.rotation),new Vector3().fromArray(t.scale));}
 
-export async function loadExhibitionContent(anisotropy:number,onProgress?:(text:string)=>void,onAssets?:(done:number,total:number)=>void){
+export async function loadExhibitionContent(anisotropy:number,onProgress?:(text:string)=>void,onAssets?:(done:number,total:number)=>void,forestIntro=false){
  const response=await fetchAsset('/models/content/manifest.json');if(!response.ok)throw new Error(`Content manifest returned ${response.status}`);
  const manifest=await response.json() as ContentManifest;
  if(manifest.version!==1||manifest.category!=='exhibition-content'||new Set(manifest.objects.map(o=>o.id)).size!==manifest.objects.length)throw new Error('Invalid exhibition content manifest');
  const wrapper=new Group();wrapper.name='Exhibition content - source world origin';
  const solids=new Group();solids.name='Furniture collision sources';
- const materials=await ContentMaterials.create(manifest.materials,anisotropy),loader=createAssetGLTFLoader();
+ // The shared forest treatment replaces these prints before the first render.
+ // Keep the source manifest intact, including the fallback without that treatment.
+ const definitions={...manifest.materials};
+ if(forestIntro)for(const o of manifest.objects)if(o.name.startsWith('Hanging cloth - '))for(const path of o.effective_materials){
+  if(!path)continue;
+  const d=definitions[path];if(d?.kind==='sheer')definitions[path]={...d,map:undefined};
+ }
+ const materials=await ContentMaterials.create(definitions,anisotropy),loader=createAssetGLTFLoader();
  const assets=new Map<string,Awaited<ReturnType<GLTFLoader['loadAsync']>>>(),actors=new Map<string,Group>();
  let meshes=0,triangles=0,instances=0;
  let reflection:ReturnType<PMREMGenerator['fromCubemap']>|undefined;
