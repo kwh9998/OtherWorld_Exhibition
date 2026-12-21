@@ -10,6 +10,7 @@ async(page)=>{
    new MutationObserver(()=>{if(!window.__budgetReady&&document.querySelector('#viewport')?.dataset.ready==='true')window.__budgetReady=performance.now();}).observe(document,{subtree:true,attributes:true});
   });
   const p=await context.newPage(),errors=[],bad=[];
+  await p.bringToFront();
   p.on('pageerror',e=>errors.push(String(e)));p.on('response',r=>{if(r.status()>=400)bad.push(r.url());});
   const cdp=await context.newCDPSession(p);await cdp.send('Network.enable');await cdp.send('Network.setCacheDisabled',{cacheDisabled:true});
   await p.goto('https://kwh9998.github.io/OtherWorld_Exhibition/?quality=medium&optimized-budget=20261221');
