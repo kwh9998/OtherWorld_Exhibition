@@ -70,12 +70,23 @@ export function repairRampPassage(root:Object3D,concrete?:Material):void {
   root.getObjectByName('Descending inner parapet')?.traverse(o=>{
     if(!(o instanceof Mesh))return;
     // Split face corners before mapping so caps and sides have independent UVs.
-    const geometry=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone(),p=geometry.attributes.position,uv:number[]=[];
+    const geometry=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone(),p=geometry.attributes.position,originalUV=geometry.attributes.uv,uv:number[]=[];
     const a=new Vector3(),b=new Vector3(),c=new Vector3(),normal=new Vector3();
+    let repairedTriangles=0;
+    geometry.clearGroups();
     for(let i=0;i<p.count;i+=3){
       a.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld);b.fromBufferAttribute(p,i+1).applyMatrix4(o.matrixWorld);c.fromBufferAttribute(p,i+2).applyMatrix4(o.matrixWorld);
+      const centre=a.clone().add(b).add(c).multiplyScalar(1/3);
+      // The distorted upper return is beside the plant passage. Preserve the
+      // original texture and UVs throughout the artwork-facing descending wall.
+      const repair=centre.x>.65&&centre.y>-.6&&centre.z> -2.6;
+      const materialIndex=repair&&concrete?1:0,last=geometry.groups.at(-1);
+      if(last&&last.materialIndex===materialIndex)last.count+=3;
+      else geometry.addGroup(i,3,materialIndex);
+      if(!repair){for(let j=0;j<3;j++)uv.push(originalUV.getX(i+j),originalUV.getY(i+j));continue;}
+      repairedTriangles++;
       normal.subVectors(b,a).cross(new Vector3().subVectors(c,a)).normalize();
-      // Two metres per concrete tile on every face, including the sloped cap.
+      // Two metres per concrete tile on the repaired return only.
       for(const v of [a,b,c]){
         if(Math.abs(normal.y)>.7)uv.push(v.x/2,v.z/2);
         else if(Math.abs(normal.x)>Math.abs(normal.z))uv.push(v.z/2,v.y/2);
@@ -84,7 +95,7 @@ export function repairRampPassage(root:Object3D,concrete?:Material):void {
     }
     geometry.setAttribute('uv',new Float32BufferAttribute(uv,2));geometry.deleteAttribute('tangent');
     geometry.setIndex(Array.from({length:p.count},(_,i)=>i));o.geometry=geometry;
-    if(concrete)o.material=concrete;
-    o.userData.parapetUVRepair={tileSizeMetres:2,positionsUnchanged:true};
+    if(concrete)o.material=[Array.isArray(o.material)?o.material[0]:o.material,concrete];
+    o.userData.parapetUVRepair={tileSizeMetres:2,repairedTriangles,originalTriangles:p.count/3-repairedTriangles,positionsUnchanged:true,scope:'upper plant-passage return only'};
   });
 }
