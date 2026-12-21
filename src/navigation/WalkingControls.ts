@@ -23,6 +23,10 @@ export class WalkingControls {
   private readingView='';
   private lastTime = 0;
   private accumulator = 0;
+  private gaitPhase=0;
+  private gaitWeight=0;
+  private gaitPace=0;
+  private readonly reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
   private orbitPosition = new Vector3();
   private orbitTarget = new Vector3();
   private orbitQuaternion = new Quaternion();
@@ -104,6 +108,7 @@ export class WalkingControls {
   private readonly reset = () => {
     if (!this.walking) this.setWalking(true);
     this.motor.spawn(this.startEye);
+    this.gaitPhase=this.gaitWeight=this.gaitPace=0;
     this.camera.position.copy(this.motor.eye);this.camera.position.y+=CAMERA_HEIGHT_OFFSET;
     this.camera.lookAt(this.startTarget.clone().add(new Vector3(0,CAMERA_HEIGHT_OFFSET,0)));
     this.clearInput(); this.publish();
@@ -111,6 +116,7 @@ export class WalkingControls {
 
   private setWalking(enabled: boolean,preserveView=false): void {
     this.clearInput();this.paused=false;
+    this.gaitPhase=this.gaitWeight=this.gaitPace=0;
     if (enabled) {
       this.orbitPosition.copy(this.camera.position); this.orbitTarget.copy(this.orbit.target);
       this.orbitQuaternion.copy(this.camera.quaternion);
@@ -173,9 +179,23 @@ export class WalkingControls {
     const down = (...codes: string[]) => codes.some(code => this.keys.has(code)) ? 1 : 0;
     const direction = forward.multiplyScalar(down('KeyW', 'ArrowUp') - down('KeyS', 'ArrowDown'))
       .addScaledVector(right, down('KeyD', 'ArrowRight') - down('KeyA', 'ArrowLeft')).clampLength(0, 1);
-    while (this.accumulator >= 1 / 120) { this.motor.step(direction, 1 / 120); this.accumulator -= 1 / 120; }
-    this.camera.position.copy(this.motor.eye);
+    const before=this.motor.eye;let simulated=0;
+    while (this.accumulator >= 1 / 120) { this.motor.step(direction, 1 / 120); this.accumulator -= 1 / 120;simulated+=1/120; }
+    const eye=this.motor.eye,distance=Math.hypot(eye.x-before.x,eye.z-before.z);
+    // Drive the gait from actual grounded travel, so pressing into a wall does
+    // not bob the view. One 1.46 m stride contains two alternating footsteps.
+    if(simulated>0)this.gaitPace=this.motor.grounded&&distance/simulated>.03?Math.min(1,distance/simulated/this.motor.speed):0;
+    const target=this.reducedMotion.matches?0:this.gaitPace;
+    this.gaitWeight+=(target-this.gaitWeight)*(1-Math.exp(-delta*12));
+    if(this.motor.grounded&&!this.reducedMotion.matches)this.gaitPhase=(this.gaitPhase+distance*2*Math.PI/1.46)%(2*Math.PI);
+    this.camera.position.copy(eye);
     this.camera.position.y+=CAMERA_HEIGHT_OFFSET;
+    if(!this.reducedMotion.matches){
+      // Camera-only offsets: collision, look direction and artwork picking keep
+      // their existing controls. Smoothly settle back when movement stops.
+      this.camera.position.y+=Math.cos(this.gaitPhase*2)*.018*this.gaitWeight;
+      this.camera.position.addScaledVector(right,Math.sin(this.gaitPhase)*.014*this.gaitWeight);
+    }
     this.publish();
   }
 
