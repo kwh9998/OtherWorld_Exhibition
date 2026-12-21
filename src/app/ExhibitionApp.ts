@@ -1,6 +1,7 @@
 import type { Scene, WebGLRenderer } from 'three';
 import { consolidateVegetation } from '../scene/consolidateVegetation';
 import { batchArchitecture } from '../scene/batchArchitecture';
+import { applyEcosystemDaylight } from '../scene/EcosystemDaylight';
 import { NatureLayer } from '../scene/NatureLayer';
 import { disposeTextureLoading, refineVisibleTextures } from '../assets/textures';
 import { graphicsQuality, mountQualityControl } from '../graphics/GraphicsQuality';
@@ -195,6 +196,7 @@ export class ExhibitionApp {
         this.projection=await WallProjection.create(model.wrapper,content.manifest);
         if(this.disposed){this.projection.dispose();return;}
       }
+      if(this.content)applyEcosystemDaylight(model.wrapper,this.content.wrapper);
       // Build render proxies before the first shadow/reflection upload. Source
       // meshes remain in the hierarchy and are still used for exact collision.
       if(this.content&&!new URLSearchParams(location.search).has('noBatch')){
