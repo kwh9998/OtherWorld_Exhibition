@@ -4,6 +4,7 @@ import { Box3, Group, Mesh, Vector3 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { ArchitectureMaterials } from '../materials/ArchitectureMaterials';
 import { repairCurvedSteps, repairRaisedGalleryFloor } from './repairCurvedSteps';
+import { repairRampPassage } from './repairRampPassage';
 
 interface ExportObject {
   id: string;
@@ -88,6 +89,7 @@ export async function loadArchitectureBatch(complete = true, anisotropy = 4, onP
   }
   repairCurvedSteps(assembly);
   repairRaisedGalleryFloor(assembly);
+  if(complete)repairRampPassage(assembly,await sourceMaterials?.get('/Game/Fab/Megascans/Surfaces/Concrete_Slab_segjee0a/Medium/segjee0a_tier_2/Materials/MI_segjee0a.MI_segjee0a'));
   triangles=0;assembly.traverse(o=>{if(o instanceof Mesh)triangles+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3;});
   const bounds = new Box3().setFromObject(assembly);
   if (bounds.isEmpty() || assembly.children.length === 0) throw new Error('Architecture is missing geometry.');
