@@ -36,17 +36,24 @@ export class ContentMaterials {
     const key=path??'__unassigned__';let result=this.materials.get(key);
     if(!result){result=this.build(key);this.materials.set(key,result);}return result;
   }
+  async preload(paths:(string|null)[]):Promise<void>{
+    const unique=[...new Set(paths)];let next=0;
+    await Promise.all(Array.from({length:Math.min(4,unique.length)},async()=>{while(next<unique.length)await this.get(unique[next++]);}));
+  }
   private async build(path:string){
     const d=this.definitions[path];
     if(d?.architectureReference)return this.architecture.get(path);
     if(!d)throw new Error(`Missing content material ${path}`);
     const m=new MeshPhysicalMaterial({roughness:d.roughness??.75,metalness:d.metalness??0,specularIntensity:d.specular??.4,side:d.twoSided?DoubleSide:FrontSide});
     m.name=d.name??path;m.userData={sourceMaterial:path,kind:d.kind};m.color.fromArray(d.baseColor??[1,1,1]);
-    if(d.map)m.map=await this.texture(d.map,true);
-    if(d.normalMap){m.normalMap=await this.texture(d.normalMap);m.normalScale.set(d.normalStrength??1,(d.normalStrength??1)*(d.normalY??-1));}
-    if(d.ormMap){const t=await this.texture(d.ormMap);m.roughnessMap=t;m.metalnessMap=t;}
-    if(d.roughnessMap)m.roughnessMap=await this.texture(d.roughnessMap);
-    if(d.alphaMap)m.alphaMap=await this.texture(d.alphaMap);
+    const [map,normal,orm,roughness,alpha]=await Promise.all([
+      d.map?this.texture(d.map,true):null,d.normalMap?this.texture(d.normalMap):null,
+      d.ormMap?this.texture(d.ormMap):null,d.roughnessMap?this.texture(d.roughnessMap):null,d.alphaMap?this.texture(d.alphaMap):null,
+    ]);
+    m.map=map;m.normalMap=normal;m.alphaMap=alpha;
+    if(normal)m.normalScale.set(d.normalStrength??1,(d.normalStrength??1)*(d.normalY??-1));
+    if(orm){m.roughnessMap=orm;m.metalnessMap=orm;}
+    if(roughness)m.roughnessMap=roughness;
     if(d.kind==='foliage'){m.side=DoubleSide;m.alphaTest=.45;m.shadowSide=DoubleSide;m.sheen=.16;m.sheenColor.setRGB(.15,.25,.08);}
     if(d.emissiveStrength&&m.map){m.emissiveMap=m.map;m.emissive.setRGB(1,1,1);m.emissiveIntensity=d.emissiveStrength;}
     if(d.kind==='sheer'){

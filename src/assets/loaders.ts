@@ -17,10 +17,10 @@ export function createAssetGLTFLoader():GLTFLoader {
   return new GLTFLoader(manager).setMeshoptDecoder(MeshoptDecoder);
 }
 
-/** Four requests at a time; preserve assembly order and source identities. */
+/** Eight requests at a time; preserve assembly order and source identities. */
 export async function preloadGLTFs(loader:GLTFLoader,urls:string[],onProgress?:(done:number,total:number)=>void):Promise<Map<string,GLTF>> {
   const unique=[...new Set(urls)],cache=new Map<string,GLTF>();let next=0;
-  await Promise.all(Array.from({length:Math.min(4,unique.length)},async()=>{
+  await Promise.all(Array.from({length:Math.min(8,unique.length)},async()=>{
     while(next<unique.length){
       const url=unique[next++];
       let pending=prefetchedAssets.get(url);

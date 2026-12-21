@@ -19,6 +19,8 @@ async(page)=>{
    const resources=performance.getEntriesByType('resource');
    return {bytes:resources.reduce((s,r)=>s+r.transferSize,0)+performance.getEntriesByType('navigation')[0].transferSize,
     requests:resources.length,readyMs:window.__budgetReady,
+    collision:JSON.parse(document.querySelector('#viewport').dataset.collisionTimings??'{}'),
+    waterReflection:document.querySelector('#viewport').dataset.waterReflection,
     media:resources.filter(r=>/\.(mp4|mp3)(?:[?#]|$)/.test(r.name)).map(r=>r.name)};
   });
   const startup=await measure();await p.waitForTimeout(2500);const idle=await measure();
@@ -33,7 +35,9 @@ async(page)=>{
   await p.waitForFunction(()=>document.querySelector('#viewport')?.dataset.relationshipDetails==='loaded',null,{timeout:90000});
   await p.waitForFunction(()=>window.__budgetVideos.some(v=>v.currentSrc.includes('kling_20261208')&&!v.paused&&v.readyState>=2),null,{timeout:60000});
   const video=await p.evaluate(()=>{const v=window.__budgetVideos.find(v=>v.currentSrc.includes('kling_20261208'));return {url:v.currentSrc,playing:!v.paused,time:v.currentTime};});
+  await p.selectOption('.view-selector','water');
+  await p.waitForFunction(()=>document.querySelector('#viewport')?.dataset.waterReflection==='ready',null,{timeout:60000});
   if(errors.length||bad.length)throw Error(JSON.stringify({errors,bad}));
-  return {startup,idle,relationshipDetails:'loaded',video,errors,bad};
+  return {startup,idle,within20Seconds:startup.readyMs<=20000,relationshipDetails:'loaded',waterReflection:'ready',video,errors,bad};
  }finally{await context.close();}
 }

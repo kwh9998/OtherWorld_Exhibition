@@ -26,7 +26,10 @@ export async function loadExhibitionContent(anisotropy:number,onProgress?:(text:
  const assets=new Map<string,Awaited<ReturnType<GLTFLoader['loadAsync']>>>(),actors=new Map<string,Group>();
  let meshes=0,triangles=0,instances=0;
  let reflection:ReturnType<PMREMGenerator['fromCubemap']>|undefined;
- const prefetched=await preloadGLTFs(loader,manifest.objects.map(o=>o.url),onAssets);
+ const [prefetched]=await Promise.all([
+  preloadGLTFs(loader,manifest.objects.map(o=>o.url),onAssets),
+  materials.preload(manifest.objects.flatMap(o=>o.effective_materials)),
+ ]);
  const dispose=()=>{materials.dispose();reflection?.dispose();};
  try{
   for(let i=0;i<manifest.objects.length;i++){

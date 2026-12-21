@@ -21,10 +21,13 @@ export class CollisionWorld {
   readonly proxies: string[] = [];
   triangleCount = 0;
   meshCount = 0;
+  readonly timings={surfacesMs:0,indexMs:0,totalMs:0};
 
   private constructor(root: Object3D) {
-    // Large overlapping floor triangles otherwise subdivide excessively at the addon's game defaults.
-    this.tree.maxLevel = 7;
+    const started=performance.now();
+    // Five levels avoid duplicating broad floor triangles across thousands of
+    // tiny cells. All source triangles and the Rapier colliders remain intact.
+    this.tree.maxLevel = 5;
     this.tree.trianglesPerLeaf = 48;
     root.updateWorldMatrix(true, true);
     const northStairs: Box3[] = [];
@@ -60,8 +63,10 @@ export class CollisionWorld {
       this.addSurface(vertices, new Uint32Array([0,1,2,0,2,3,4,7,6,4,6,5,0,4,5,0,5,1,3,2,6,3,6,7,0,3,7,0,7,4,1,5,6,1,6,2]), 'North stairs - smooth walking collision');
       this.proxies.push('North stair 00-09: collision-only slope fitted to tread bounds; rendered meshes unchanged');
     } else if (northStairs.length) throw new Error('North stair collision requires the complete ten-tread flight.');
-    this.tree.build();
+    this.timings.surfacesMs=performance.now()-started;
+    const indexStarted=performance.now();this.tree.build();this.timings.indexMs=performance.now()-indexStarted;
     this.physics.step();
+    this.timings.totalMs=performance.now()-started;
   }
 
   private addSurface(vertices: Float32Array, indices: Uint32Array, name: string): void {

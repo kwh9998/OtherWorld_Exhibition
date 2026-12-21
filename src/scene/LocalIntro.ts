@@ -1,7 +1,7 @@
 import { IntroReflections } from './IntroReflections';
 import { type Scene, type WebGLRenderer, DoubleSide, Mesh, MeshPhysicalMaterial, Object3D, SRGBColorSpace, type Material, type Texture } from 'three';
 import { loadAssetTexture } from '../assets/textures';
-import { createAssetGLTFLoader } from '../assets/loaders';
+import { createAssetGLTFLoader, preloadGLTFs } from '../assets/loaders';
 import { fetchAsset } from '../assets/urls';
 
 interface IntroManifest {
@@ -27,10 +27,11 @@ export class LocalIntro {
     // TextureLoader's default vertical flip would invert every projected forest.
     texture.flipY=false;texture.colorSpace=SRGBColorSpace;texture.anisotropy=anisotropy;
     const layer=new LocalIntro(texture,manifest),loader=createAssetGLTFLoader();
+    const assets=await preloadGLTFs(loader,['/models/local-intro/arch.glb',...manifest.curtains.map(c=>c.url)]);
     const replace=async(name:string,url:string)=>{
       const actor=architecture.getObjectByName(name);if(!actor)throw Error(`Missing Intro actor: ${name}`);
       const old=new Map<number,MeshPhysicalMaterial>();actor.traverse(n=>{if(n instanceof Mesh){const ms=Array.isArray(n.material)?n.material:[n.material];ms.forEach((m,i)=>old.set(n.userData.sourceMaterialSlot??i,m as MeshPhysicalMaterial));}});
-      const gltf=await loader.loadAsync(url);actor.clear();actor.add(gltf.scene);
+      const gltf=assets.get(url)!;actor.clear();actor.add(gltf.scene);
       gltf.scene.traverse(n=>{if(n instanceof Mesh){const base=Array.isArray(n.material)?n.material[0]:n.material;const slot=Number(base.name.match(/Slot_(\d+)/)?.[1]??0);n.material=old.get(slot)??old.get(0)!;n.userData.sourceMaterialSlot=slot;n.castShadow=n.receiveShadow=true;}});
       actor.updateWorldMatrix(true,true);return actor;
     };

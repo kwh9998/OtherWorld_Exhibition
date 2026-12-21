@@ -47,6 +47,7 @@ export class ExhibitionApp {
   private contactShadows?: ContactShadows;
   private artworks?: Awaited<ReturnType<typeof loadTreeRingArtworks>>;
   private content?: Awaited<ReturnType<typeof loadExhibitionContent>>;
+  private waterReflectionPending=false;
   private projection?: WallProjection;
   private interactions?: ExhibitionInteractions;
   private nature?: NatureLayer;
@@ -106,6 +107,11 @@ export class ExhibitionApp {
       if(this.nature&&time-this.lastNatureShadow>1000){this.lighting?.refreshShadows(this.nature.banners);this.lastNatureShadow=time;}
       if (entered) this.projection?.updateVisibility(this.inspection.camera.position);
       this.lighting?.update(this.inspection.camera);
+      if(entered&&this.waterReflectionPending&&this.inspection.camera.position.x< -8&&this.inspection.camera.position.y>-.8){
+        this.waterReflectionPending=false;
+        this.content?.captureWaterReflection(this.scene,this.renderer);
+        this.container.dataset.waterReflection='ready';
+      }
       if(this.lighting&&time-this.lastStatistics>250){this.container.dataset.lightingStatistics=JSON.stringify(this.lighting.statistics);this.lastStatistics=time;}
       this.localIntro?.updateReflections(this.scene,this.renderer,this.inspection.camera,time);
       this.renderer.info.reset();
@@ -275,6 +281,7 @@ export class ExhibitionApp {
         const collisionSources=new Group();collisionSources.add(model.wrapper.clone(true));
         if(this.content)collisionSources.add(this.content.solids);
         const world = await CollisionWorld.create(collisionSources);
+        this.container.dataset.collisionTimings=JSON.stringify(world.timings);
         if (this.disposed) { world.dispose(); return; }
         const startEye = new Vector3().fromArray(reference.playerStart.translation).add(entranceOffset);
         const startForward = entranceForward;
@@ -286,9 +293,13 @@ export class ExhibitionApp {
           this.lighting?.update(camera);
           this.status.textContent='Preparing water reflections...';
           this.startupProgress(94, 'Preparing reflections...');
-          await this.renderer.compileAsync(this.scene,camera);
-          if(this.disposed)return;
-          this.content.captureWaterReflection(this.scene,this.renderer);
+          this.waterReflectionPending=true;
+          if(camera.position.x< -8&&camera.position.y>-.8){
+            await this.renderer.compileAsync(this.scene,camera);
+            if(this.disposed)return;
+            this.content.captureWaterReflection(this.scene,this.renderer);this.waterReflectionPending=false;
+          }
+          this.container.dataset.waterReflection=this.waterReflectionPending?'deferred':'ready';
         }
         this.storytelling=new ChapterStorytelling(model.wrapper,camera,this.container,()=>this.walking!.motor.eyeHeight+CAMERA_HEIGHT_OFFSET,open=>{
           this.walking?.setReadingPanelOpen(open);this.container.dataset.designInsightsOpen=String(open);
