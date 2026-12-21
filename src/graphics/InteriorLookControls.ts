@@ -27,6 +27,7 @@ export class InteriorLookControls {
   }
 
   private readonly onDown = (event: PointerEvent) => {
+    if(event.pointerType==='touch'&&this.canvas.dataset.touchWalking==='true')return;
     if (!this.active || !event.isPrimary || event.button !== 0) return;
     event.preventDefault();
     this.pointerId = event.pointerId;
@@ -40,13 +41,17 @@ export class InteriorLookControls {
     if (event.buttons === 0) { this.cancelDrag(); return; }
     const dx = event.clientX - this.lastX, dy = event.clientY - this.lastY;
     this.lastX = event.clientX; this.lastY = event.clientY;
+    this.turnBy(dx,dy);
+  };
+
+  turnBy(dx:number,dy:number,sensitivity=.0015):void {
     this.angles.setFromQuaternion(this.camera.quaternion, 'YXZ');
-    this.angles.y = MathUtils.euclideanModulo(this.angles.y - dx * 0.0015 + Math.PI, Math.PI * 2) - Math.PI;
-    this.angles.x = MathUtils.clamp(this.angles.x - dy * 0.0015, -Math.PI * 4 / 9, Math.PI * 4 / 9);
+    this.angles.y = MathUtils.euclideanModulo(this.angles.y - dx * sensitivity + Math.PI, Math.PI * 2) - Math.PI;
+    this.angles.x = MathUtils.clamp(this.angles.x - dy * sensitivity, -Math.PI * 4 / 9, Math.PI * 4 / 9);
     this.angles.z = 0;
     this.camera.quaternion.setFromEuler(this.angles);
     this.onChange();
-  };
+  }
 
   private readonly onUp = (event: PointerEvent) => {
     if (event.pointerId === this.pointerId) this.cancelDrag();

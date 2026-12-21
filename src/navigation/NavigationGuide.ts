@@ -18,6 +18,12 @@ export class NavigationGuide {
         <section><h3>Move</h3><div class="guide-keyboard" role="img" aria-label="W: move forward. A: move left. S: move backward. D: move right."><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div><p>WASD or arrow keys</p></section>
         <section><h3>Look Around</h3><svg class="guide-mouse" viewBox="0 0 100 66" fill="none" aria-hidden="true"><path d="M43 22v-6a7 7 0 0 1 14 0v6M38 31a12 12 0 0 1 24 0v14a12 12 0 0 1-24 0V31Z"/><path d="M50 20v12M38 33h24M28 37H10m0 0 5-5m-5 5 5 5m57-5h18m0 0-5-5m5 5-5 5"/><path class="guide-mouse-pressed" d="M39 31a11 11 0 0 1 10-11v12H39Z"/></svg><p>Click and drag the scene</p></section>
       </div><p class="guide-secondary">Scroll to zoom · Click artworks to explore</p>`;
+    if (matchMedia('(pointer: coarse)').matches) {
+      const sections = this.panel.querySelectorAll('.navigation-guide-sections section');
+      sections[0].innerHTML = '<h3>Move</h3><div class="guide-touch" aria-hidden="true">&#8593;</div><p>Left thumb: slide and hold to walk</p>';
+      sections[1].innerHTML = '<h3>Look Around</h3><div class="guide-touch" aria-hidden="true">&#8596;</div><p>Right thumb: drag to look around</p>';
+      this.panel.querySelector('.guide-secondary')!.textContent = 'Lift your left thumb to stop \u00b7 Tap artworks to explore';
+    }
     this.close.type = 'button'; this.close.className = 'guide-close glass-control'; this.close.setAttribute('aria-label', 'Close navigation guide'); this.close.textContent = '\u00d7';
     this.panel.append(this.close); this.root.append(this.help, this.panel); document.querySelector('#app')!.append(this.root);
     this.help.addEventListener('click', this.toggle); this.close.addEventListener('click', this.dismiss);

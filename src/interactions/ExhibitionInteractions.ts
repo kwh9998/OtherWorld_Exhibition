@@ -103,11 +103,17 @@ export class ExhibitionInteractions {
   document.querySelector('#app')!.append(this.toolbar,this.backdrop,this.panel,this.hint);
   canvas.addEventListener('pointerdown',this.onDown);canvas.addEventListener('pointermove',this.onHoverMove);canvas.addEventListener('pointerleave',this.onHoverLeave);canvas.addEventListener('click',this.onClick,true);window.addEventListener('keydown',this.onKey);window.addEventListener('blur',this.onHoverLeave);
   canvas.addEventListener('pointerdown',this.onPlantDown,true);canvas.addEventListener('lostpointercapture',this.onPlantUp);
+  canvas.addEventListener('exhibition-touch-navigation',this.onTouchNavigation);
   window.addEventListener('pointerup',this.onPlantUp,true);window.addEventListener('pointercancel',this.onPlantUp,true);
   window.addEventListener('blur',this.stopPlantVideo);document.addEventListener('visibilitychange',this.onVisibility);
   this.syncMotion();this.viewport.dataset.interactiveExhibits=String(this.exhibits.length);
  }
  private readonly onDown=(e:PointerEvent)=>{this.down={x:e.clientX,y:e.clientY,locked:document.pointerLockElement===this.canvas};};
+ private readonly onTouchNavigation=()=>{
+  // The gesture now owns capture. Stop any plant hold without releasing the
+  // thumb's capture, and prevent its eventual click from opening an exhibit.
+  this.heldPlant=undefined;this.stopPlantVideo();this.down=undefined;this.clearHover();
+ };
  private readonly onPlantDown=(event:PointerEvent)=>{
   if(!event.isPrimary||event.button!==0)return;
   this.suppressPlantClick=false;
@@ -258,5 +264,5 @@ export class ExhibitionInteractions {
  }
  takeShadowChanges(time:number){if(time-this.shadowTime<.5)return [];this.shadowTime=time;const changed=[...this.shadowChanges];this.shadowChanges.clear();return changed;}
  reset(restoreProjection=true){this.stopPlantVideo();this.preview.hide();this.narration.stop();this.clearHover();this.ringInspection.reset();this.viewport.dataset.ringInspection='idle';for(const e of this.exhibits){e.growth=e.targetGrowth=1;e.object.scale.copy(e.originalScale);e.object.position.copy(e.originalPosition);}this.exhibits.filter(e=>e.type==='plant').forEach(e=>this.shadowChanges.add(e.object));this.shadowChanges.add(this.spinPivot);this.spinning=true;this.spinPivot.rotation.y=0;this.elapsed=0;if(restoreProjection)void this.projection.restoreGalleryVideo().catch(()=>{this.viewport.dataset.projectionMedia='video-error';});this.projection.enabled.value=1;this.viewport.dataset.plantGrowth='original';this.viewport.dataset.turntable=this.paused?'paused':'rotating';this.viewport.dataset.projection='on';this.viewport.dataset.projectionMedia='gallery-video';}
- dispose(){this.reset(false);this.plantScreen.dispose();this.canvas.removeEventListener('pointerdown',this.onPlantDown,true);this.canvas.removeEventListener('lostpointercapture',this.onPlantUp);window.removeEventListener('pointerup',this.onPlantUp,true);window.removeEventListener('pointercancel',this.onPlantUp,true);window.removeEventListener('blur',this.stopPlantVideo);document.removeEventListener('visibilitychange',this.onVisibility);this.preview.dispose();this.narration.dispose();this.canvas.removeEventListener('pointermove',this.onHoverMove);this.canvas.removeEventListener('pointerleave',this.onHoverLeave);window.removeEventListener('blur',this.onHoverLeave);this.canvas.removeEventListener('pointerdown',this.onDown);this.canvas.removeEventListener('click',this.onClick,true);window.removeEventListener('keydown',this.onKey);this.toolbar.remove();this.panel.remove();this.backdrop.remove();this.hint.remove();}
+ dispose(){this.canvas.removeEventListener('exhibition-touch-navigation',this.onTouchNavigation);this.reset(false);this.plantScreen.dispose();this.canvas.removeEventListener('pointerdown',this.onPlantDown,true);this.canvas.removeEventListener('lostpointercapture',this.onPlantUp);window.removeEventListener('pointerup',this.onPlantUp,true);window.removeEventListener('pointercancel',this.onPlantUp,true);window.removeEventListener('blur',this.stopPlantVideo);document.removeEventListener('visibilitychange',this.onVisibility);this.preview.dispose();this.narration.dispose();this.canvas.removeEventListener('pointermove',this.onHoverMove);this.canvas.removeEventListener('pointerleave',this.onHoverLeave);window.removeEventListener('blur',this.onHoverLeave);this.canvas.removeEventListener('pointerdown',this.onDown);this.canvas.removeEventListener('click',this.onClick,true);window.removeEventListener('keydown',this.onKey);this.toolbar.remove();this.panel.remove();this.backdrop.remove();this.hint.remove();}
 }

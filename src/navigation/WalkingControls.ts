@@ -2,6 +2,7 @@ import { PerspectiveCamera, Quaternion, Vector3 } from 'three';
 import type { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CollisionWorld } from './CollisionWorld';
 import { WalkMotor } from './WalkMotor';
+import { MobileWalkingInput } from './MobileWalkingInput';
 import type { InteriorLookControls } from '../graphics/InteriorLookControls';
 
 // Lift only the viewpoint; keep the existing character capsule and floor clearance.
@@ -33,6 +34,7 @@ export class WalkingControls {
   private orbitFov = 110;
   private readonly startEye: Vector3;
   private readonly startTarget: Vector3;
+  private readonly mobile?:MobileWalkingInput;
 
   constructor(private readonly camera: PerspectiveCamera, private readonly orbit: OrbitControls,
     private readonly look: InteriorLookControls,
@@ -43,6 +45,9 @@ export class WalkingControls {
     const eyeHeight = floor === undefined ? 1.6 : Math.max(1.2, Math.min(1.75, this.startEye.y - floor));
     this.motor = new WalkMotor(world, eyeHeight);
     this.motor.spawn(this.startEye);
+    if(matchMedia('(pointer: coarse)').matches)this.mobile=new MobileWalkingInput(canvas,
+      ()=>this.walking&&!this.paused&&!this.readingPanelOpen&&!document.hidden&&this.container.dataset.exhibitPanel!=='open'&&this.container.dataset.openingState==='exploring',
+      (dx,dy)=>this.look.turnBy(dx,dy,.003));
     canvas.tabIndex=0;
     this.panel.className = 'navigation-panel';
     this.panel.setAttribute('aria-label', 'Navigation controls');
@@ -65,10 +70,10 @@ export class WalkingControls {
     this.container.dataset.collisionMeshes = String(world.meshCount);
     this.container.dataset.collisionTriangles = String(world.triangleCount);
     this.setWalking(false);
-    if(new URLSearchParams(location.search).get('mode')!=='orbit'&&!matchMedia('(pointer: coarse)').matches&&viewSelector.value!=='overview')this.walkFromView();
+    if(new URLSearchParams(location.search).get('mode')!=='orbit'&&viewSelector.value!=='overview')this.walkFromView();
   }
 
-  private readonly clearInput = () => { this.keys.clear();this.lastTime = 0; this.accumulator = 0; };
+  private readonly clearInput = () => { this.keys.clear();this.mobile?.reset();this.lastTime = 0; this.accumulator = 0; };
   private readonly onKeyDown = (event: KeyboardEvent) => {
     if(document.querySelector<HTMLElement>('#app')?.inert)return;
     if(this.readingPanelOpen)return;
@@ -81,7 +86,7 @@ export class WalkingControls {
     }
   };
   private readonly onKeyUp = (event: KeyboardEvent) => { this.keys.delete(event.code); };
-  private readonly onCanvasClick = () => {if(!this.readingPanelOpen&&this.walking&&this.container.dataset.exhibitPanel!=='open')this.onResumeWalking();};
+  private readonly onCanvasClick = () => {if(this.mobile&&!this.paused)return;if(!this.readingPanelOpen&&this.walking&&this.container.dataset.exhibitPanel!=='open')this.onResumeWalking();};
   private readonly onResumeWalking = () => {if(this.readingPanelOpen)return;this.clearInput();this.paused=false;this.syncWalkingLook();this.canvas.focus({preventScroll:true});};
   private syncWalkingLook():void {
     const active=this.walking&&!this.paused&&!this.readingPanelOpen&&this.container.dataset.exhibitPanel!=='open'&&!document.hidden;
@@ -133,6 +138,7 @@ export class WalkingControls {
     this.camera.fov = 2 * Math.atan(Math.tan(this.camera.userData.horizontalFov * Math.PI / 360) / this.camera.aspect) * 180 / Math.PI;
     this.camera.updateProjectionMatrix();
     this.walking = enabled;
+    this.canvas.dataset.touchWalking=String(!!this.mobile&&enabled);
     this.orbit.enabled = false;
     this.look.enabled = false;
     if(document.pointerLockElement===this.canvas)document.exitPointerLock();
@@ -170,6 +176,7 @@ export class WalkingControls {
   }
 
   update(time: number): void {
+    this.mobile?.sync();
     if(this.walking)this.syncWalkingLook();
     if (!this.walking || this.paused || this.readingPanelOpen || document.hidden || this.container.dataset.exhibitPanel==='open') { this.clearInput();this.lastTime = time; this.publish(); return; }
     const delta = this.lastTime ? Math.min(0.1, Math.max(0, (time - this.lastTime) / 1000)) : 0;
@@ -177,8 +184,8 @@ export class WalkingControls {
     const forward = this.camera.getWorldDirection(new Vector3()).setY(0).normalize();
     const right = forward.clone().cross(new Vector3(0, 1, 0));
     const down = (...codes: string[]) => codes.some(code => this.keys.has(code)) ? 1 : 0;
-    const direction = forward.multiplyScalar(down('KeyW', 'ArrowUp') - down('KeyS', 'ArrowDown'))
-      .addScaledVector(right, down('KeyD', 'ArrowRight') - down('KeyA', 'ArrowLeft')).clampLength(0, 1);
+    const direction = forward.multiplyScalar(down('KeyW', 'ArrowUp') - down('KeyS', 'ArrowDown')+(this.mobile?.movement.y??0))
+      .addScaledVector(right, down('KeyD', 'ArrowRight') - down('KeyA', 'ArrowLeft')+(this.mobile?.movement.x??0)).clampLength(0, 1);
     const before=this.motor.eye;let simulated=0;
     while (this.accumulator >= 1 / 120) { this.motor.step(direction, 1 / 120); this.accumulator -= 1 / 120;simulated+=1/120; }
     const eye=this.motor.eye,distance=Math.hypot(eye.x-before.x,eye.z-before.z);
@@ -208,6 +215,7 @@ export class WalkingControls {
   }
 
   dispose(): void {
+    this.mobile?.dispose();delete this.canvas.dataset.touchWalking;
     window.removeEventListener('keydown', this.onKeyDown); window.removeEventListener('keyup', this.onKeyUp);
     window.removeEventListener('blur', this.clearInput); document.removeEventListener('visibilitychange', this.clearInput);
     this.canvas.removeEventListener('click', this.onCanvasClick);

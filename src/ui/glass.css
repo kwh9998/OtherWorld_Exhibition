@@ -140,3 +140,11 @@
   .navigation-guide-panel {animation:none;}
   .glass-control,.design-insights-button,.exhibit-panel button,.view-selector,.quality-selector,.startup-enter {transition:none;}
 }
+.mobile-walk-controls {position:absolute;inset:0;z-index:21;pointer-events:none;user-select:none;}
+.mobile-walk-controls[hidden],.mobile-thumb-stick[hidden] {display:none!important;}
+.mobile-move-label,.mobile-look-label {position:absolute;bottom:max(30px,calc(env(safe-area-inset-bottom) + 18px));color:rgba(245,248,237,.72);font-size:11px;letter-spacing:.03em;text-shadow:0 1px 5px #000;}
+.mobile-move-label {left:max(20px,env(safe-area-inset-left));}
+.mobile-look-label {right:max(20px,env(safe-area-inset-right));bottom:max(80px,calc(env(safe-area-inset-bottom) + 68px));}
+.mobile-thumb-stick {position:fixed;width:112px;height:112px;border:1px solid rgba(241,247,230,.4);border-radius:50%;background:rgba(20,31,24,.2);transform:translate(-50%,-50%);}
+.mobile-thumb-nub {position:absolute;left:38px;top:38px;width:36px;height:36px;border-radius:50%;background:rgba(237,244,227,.45);border:1px solid rgba(255,255,255,.55);}
+.guide-touch {height:66px;display:flex;align-items:center;justify-content:center;font-size:34px;color:rgba(240,245,230,.8);}
