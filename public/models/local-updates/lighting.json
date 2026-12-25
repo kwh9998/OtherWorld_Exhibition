@@ -927,7 +927,7 @@
         0.9411764705882353,
         0.8705882352941177
       ],
-      "intensity": 25.0,
+      "intensity": 10.0,
       "units": "<LightUnits.CANDELAS: 1>",
       "range": 10.0,
       "innerAngle": 8.0,
@@ -958,7 +958,7 @@
         0.9411764705882353,
         0.8705882352941177
       ],
-      "intensity": 25.0,
+      "intensity": 10.0,
       "units": "<LightUnits.CANDELAS: 1>",
       "range": 10.0,
       "innerAngle": 8.0,
@@ -989,7 +989,7 @@
         0.9411764705882353,
         0.8705882352941177
       ],
-      "intensity": 25.0,
+      "intensity": 5.0,
       "units": "<LightUnits.CANDELAS: 1>",
       "range": 10.0,
       "innerAngle": 8.0,
@@ -1020,7 +1020,7 @@
         0.9411764705882353,
         0.8705882352941177
       ],
-      "intensity": 25.0,
+      "intensity": 15.0,
       "units": "<LightUnits.CANDELAS: 1>",
       "range": 10.0,
       "innerAngle": 8.0,
@@ -1051,7 +1051,7 @@
         0.9411764705882353,
         0.8705882352941177
       ],
-      "intensity": 25.0,
+      "intensity": 15.0,
       "units": "<LightUnits.CANDELAS: 1>",
       "range": 10.0,
       "innerAngle": 8.0,
@@ -1082,7 +1082,7 @@
         0.9411764705882353,
         0.8705882352941177
       ],
-      "intensity": 25.0,
+      "intensity": 15.0,
       "units": "<LightUnits.CANDELAS: 1>",
       "range": 10.0,
       "innerAngle": 8.0,
@@ -1335,6 +1335,37 @@
       "range": 3.5,
       "innerAngle": 24.0,
       "outerAngle": 52.0,
+      "sourceSize": [
+        0.0,
+        0.0
+      ],
+      "castsShadow": true,
+      "inverseSquare": true
+    },
+    {
+      "name": "SpotLight21",
+      "sourceActor": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.SpotLight_14",
+      "kind": "spot",
+      "position": [
+        -2.2136921895288086,
+        -0.054416589999999876,
+        7.285436130000001
+      ],
+      "direction": [
+        -0.05960362666421104,
+        -0.8815420901334144,
+        -0.4683278242979845
+      ],
+      "colorSrgb": [
+        0.7803921568627451,
+        0.9411764705882353,
+        0.8705882352941177
+      ],
+      "intensity": 100.0,
+      "units": "<LightUnits.CANDELAS: 1>",
+      "range": 10.0,
+      "innerAngle": 8.0,
+      "outerAngle": 43.0,
       "sourceSize": [
         0.0,
         0.0

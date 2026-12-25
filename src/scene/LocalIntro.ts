@@ -10,7 +10,7 @@ interface IntroManifest {
   banners:({name:string;OpacityStrength:number})[];
   arch:{normal:number[];EntranceFrontPlane:number};
   curtains:{name:string;url:string;world_transform?:SourceTransform}[];
-  curtainBrightness?:number;curtainEmissive?:number;curtainSeamOverlapCm?:number;
+  curtainBrightness?:number;curtainEmissive?:number;curtainSeamOverlapCm?:number;wallEmissive?:number;entranceIndirectVisibility?:number;
   title?:{name:string;sourceActor:string;sourceMesh:string;sourceMaterial:string;geometrySource:string;world_transform:SourceTransform;texture:string;textureSize:[number,number];opacity:number;emissive:number;roughness:number;specular:number};
 }
 const worldVertex=`varying vec3 introWorld;`;
@@ -57,7 +57,7 @@ export class LocalIntro {
       layer.modify(actor,m=>{m.map=texture;m.emissiveMap=null;m.emissive.setRGB(1,1,1);m.emissiveIntensity=1;m.roughness=.92;m.specularIntensity=.08;m.opacity=1;layer.print(m,'fabric',row.OpacityStrength);});
     }
     for(const name of ['Lower atrium floor','Upper gallery floor']){const actor=architecture.getObjectByName(name);if(actor)layer.modify(actor,m=>layer.tint(m));}
-    architecture.userData.localIntro={version:3,forestFabrics:manifest.banners.length,titlePanel:manifest.title?.name,titleTextureSize:manifest.title?.textureSize,curtainSeamOverlapCm:manifest.curtainSeamOverlapCm,roundedEntrance:true,curtainBrightness:manifest.curtainBrightness??.68,removedCentre:true,mirroredEdges:true,forestImageTopOrigin:true,ceilingIndirectFill:true,introGloss:true};
+    architecture.userData.localIntro={version:4,forestFabrics:manifest.banners.length,titlePanel:manifest.title?.name,titleTextureSize:manifest.title?.textureSize,curtainSeamOverlapCm:manifest.curtainSeamOverlapCm,roundedEntrance:true,curtainBrightness:manifest.curtainBrightness??.68,entranceIndirectVisibility:manifest.entranceIndirectVisibility??1,removedCentre:true,mirroredEdges:true,forestImageTopOrigin:true,ceilingIndirectFill:true,introGloss:true};
     return layer;
   }
   private modify(actor:Object3D,change:(m:MeshPhysicalMaterial,node:Mesh)=>void){actor.traverse(n=>{if(n instanceof Mesh){const customize=(original:Material)=>{const m=original.clone() as MeshPhysicalMaterial;m.onBeforeCompile=original.onBeforeCompile;m.customProgramCacheKey=original.customProgramCacheKey.bind(original);change(m,n);this.materials.push(m);return m;};n.material=Array.isArray(n.material)?n.material.map(customize):customize(n.material);}});}
@@ -89,7 +89,10 @@ introMask*=step(-382.,introCm.z)*step(introCm.z,107.);`:
         source=source.replace('#include <emissivemap_fragment>','totalEmissiveRadiance=introInk*.12;');
       }else{
         source=source.replace('#include <map_fragment>',`#include <map_fragment>\n${block}\ndiffuseColor.rgb=mix(diffuseColor.rgb,introInk*.92,introMask);`);
-        source=source.replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>\ntotalEmissiveRadiance+=introInk*introMask*${kind==='curtain'?(this.manifest.curtainEmissive??.25).toFixed(4):'.025'};`);
+        source=source.replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>\ntotalEmissiveRadiance+=introInk*introMask*${kind==='curtain'?(this.manifest.curtainEmissive??.25).toFixed(4):(this.manifest.wallEmissive??.025).toFixed(4)};`);
+        // The low-order room probe cannot resolve the doorway recess. Preserve
+        // direct lamps while matching its occluded indirect light in Unreal.
+        source=source.replace('#include <aomap_fragment>',`#include <aomap_fragment>\nreflectedLight.indirectDiffuse*=mix(1.,${(this.manifest.entranceIndirectVisibility??1).toFixed(4)},introMask);`);
       }
       return source;
     });

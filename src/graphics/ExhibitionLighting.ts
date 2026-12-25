@@ -101,7 +101,7 @@ irradiance*=mix(1.,.12,roomCeilingMask);
       // The exported cloth-room fixtures sit 14.6 cm inside the upper floor slab.
       // Mount the browser lamps below its underside so persistent shadows do not
       // occlude the whole beam. Move the target equally to retain the source aim.
-      if(/^SpotLight1[4-9]$/.test(l.name)){
+      if(/^SpotLight(1[4-9]|21)$/.test(l.name)){
         const mountOffset=new Vector3().fromArray(l.direction).multiplyScalar(.28);
         light.position.add(mountOffset);light.target.position.add(mountOffset);
       }

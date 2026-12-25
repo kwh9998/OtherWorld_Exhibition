@@ -192,7 +192,7 @@
     }
   ],
   "lights": [],
-  "version": 3,
+  "version": 4,
   "title": {
     "name": "Hanging cloth - Row 4 - Panel 3",
     "sourceActor": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.StaticMeshActor_499",
@@ -227,7 +227,14 @@
     "roughness": 0.9200000166893005,
     "specular": 0.07999999821186066
   },
-  "curtainBrightness": 0.24,
-  "curtainEmissive": 0.05,
-  "curtainSeamOverlapCm": 2
+  "curtainBrightness": 0.48,
+  "curtainEmissive": 0.08,
+  "curtainSeamOverlapCm": 2,
+  "wallEmissive": 0.025,
+  "entranceIndirectVisibility": 0.32,
+  "toneSource": {
+    "curtainPrintBrightness": 0.24,
+    "panoramaVisibilityLift": 0.05,
+    "browserCalibration": "Recess indirect visibility and fabric response matched against the current Unreal viewport."
+  }
 }
