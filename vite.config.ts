@@ -14,8 +14,8 @@ function localIntro(local:boolean):Plugin{
       if(!pathname.startsWith('/models/local-intro/'))return next();
       if(!local)return next();
       const name=pathname.slice('/models/local-intro/'.length);
-      if(!/^(arch\.glb|left\.glb|right\.glb|forest\.png|manifest\.json|entrance-preview\.jpg)$/.test(name)){res.statusCode=404;res.end();return;}
-      const type=name.endsWith('.glb')?'model/gltf-binary':name.endsWith('.png')?'image/png':name.endsWith('.jpg')?'image/jpeg':'application/json';
+      if(!/^(arch\.glb|left\.glb|right\.glb|forest\.png|main-title\.webp|manifest\.json|entrance-preview\.jpg)$/.test(name)){res.statusCode=404;res.end();return;}
+      const type=name.endsWith('.glb')?'model/gltf-binary':name.endsWith('.png')?'image/png':name.endsWith('.jpg')?'image/jpeg':name.endsWith('.webp')?'image/webp':'application/json';
       res.setHeader('Content-Type',type);res.setHeader('Cache-Control','no-store');
       createReadStream(resolve('private/local-intro',name)).on('error',next).pipe(res);
     });},

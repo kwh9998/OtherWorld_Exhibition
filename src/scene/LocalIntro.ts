@@ -1,3 +1,4 @@
+import type { SourceTransform } from './loadExhibitionContent';
 import { IntroReflections } from './IntroReflections';
 import { type Scene, type WebGLRenderer, DoubleSide, Mesh, MeshPhysicalMaterial, Object3D, SRGBColorSpace, type Material, type Texture } from 'three';
 import { loadAssetTexture } from '../assets/textures';
@@ -8,7 +9,9 @@ interface IntroManifest {
   alignment:{AlignmentOrigin:number[];AlignmentForward:number[];AlignmentRight:number[]};
   banners:({name:string;OpacityStrength:number})[];
   arch:{normal:number[];EntranceFrontPlane:number};
-  curtains:{name:string;url:string}[];
+  curtains:{name:string;url:string;world_transform?:SourceTransform}[];
+  curtainBrightness?:number;curtainEmissive?:number;curtainSeamOverlapCm?:number;
+  title?:{name:string;sourceActor:string;sourceMesh:string;sourceMaterial:string;geometrySource:string;world_transform:SourceTransform;texture:string;textureSize:[number,number];opacity:number;emissive:number;roughness:number;specular:number};
 }
 const worldVertex=`varying vec3 introWorld;`;
 const cm='vec3(introWorld.x,introWorld.z,introWorld.y)*100.0';
@@ -17,6 +20,7 @@ const v=(a:number[])=>`vec3(${a.map(n=>n.toFixed(9)).join(',')})`;
 /** Shared translation of the saved Unreal Intro treatment. */
 export class LocalIntro {
   private materials:Material[]=[];
+  private titleTexture?:Texture;
   private readonly planar=new IntroReflections();
   private constructor(private texture:Texture,private manifest:IntroManifest){}
   static async create(architecture:Object3D,content:Object3D,anisotropy:number){
@@ -37,13 +41,23 @@ export class LocalIntro {
     };
     const arch=await replace('Boolean','/models/local-intro/arch.glb');
     layer.modify(arch,(m,n)=>{if(n.userData.sourceMaterialSlot===0)layer.print(m,'wall');});
-    for(const row of manifest.curtains){const actor=await replace(row.name,row.url);layer.modify(actor,m=>{m.side=DoubleSide;m.roughness=.94;layer.print(m,'curtain');});}
+    for(const row of manifest.curtains){const actor=await replace(row.name,row.url);if(row.world_transform){actor.position.fromArray(row.world_transform.translation);actor.quaternion.fromArray(row.world_transform.rotation);actor.scale.fromArray(row.world_transform.scale);actor.updateWorldMatrix(true,true);}layer.modify(actor,m=>{m.side=DoubleSide;m.roughness=.94;layer.print(m,'curtain');});}
     const centre=content.getObjectByName('Hanging cloth - Row 3 - Panel 3');if(centre)centre.removeFromParent();
+    // Clone the matching authored cloth before the forest shader is applied.
+    // Its existing wind, folds and UV0 already match the saved Unreal title mesh.
+    if(manifest.title){
+      const row=manifest.title,source=content.getObjectByName(row.geometrySource);if(!source)throw Error('Missing title cloth geometry');
+      const title=source.clone(true);title.name=row.name;title.position.fromArray(row.world_transform.translation);title.quaternion.fromArray(row.world_transform.rotation);title.scale.fromArray(row.world_transform.scale);
+      title.userData={...title.userData,sourceActor:row.sourceActor,sourceComponent:row.sourceActor+'.StaticMeshComponent0',sourceMesh:row.sourceMesh,worldTransform:row.world_transform,titleTextureSize:row.textureSize};
+      const print=await loadAssetTexture(row.texture);print.flipY=false;print.colorSpace=SRGBColorSpace;print.anisotropy=anisotropy;layer.titleTexture=print;
+      layer.modify(title,(m,n)=>{n.userData.sourceMaterial=row.sourceMaterial;m.name='MI_MainTitle';m.userData={...m.userData,sourceMaterial:row.sourceMaterial};m.map=print;m.alphaMap=null;m.color.setRGB(1,1,1);m.emissiveMap=print;m.emissive.setRGB(1,1,1);m.emissiveIntensity=row.emissive;m.opacity=row.opacity;m.roughness=row.roughness;m.specularIntensity=row.specular;m.side=DoubleSide;});
+      content.add(title);title.updateWorldMatrix(true,true);
+    }
     for(const row of manifest.banners){const actor=content.getObjectByName(row.name);if(!actor)throw Error(`Missing forest fabric: ${row.name}`);
       layer.modify(actor,m=>{m.map=texture;m.emissiveMap=null;m.emissive.setRGB(1,1,1);m.emissiveIntensity=1;m.roughness=.92;m.specularIntensity=.08;m.opacity=1;layer.print(m,'fabric',row.OpacityStrength);});
     }
     for(const name of ['Lower atrium floor','Upper gallery floor']){const actor=architecture.getObjectByName(name);if(actor)layer.modify(actor,m=>layer.tint(m));}
-    architecture.userData.localIntro={version:2,forestFabrics:manifest.banners.length,roundedEntrance:true,curtainBrightness:.68,removedCentre:true,mirroredEdges:true,forestImageTopOrigin:true,ceilingIndirectFill:true,introGloss:true};
+    architecture.userData.localIntro={version:3,forestFabrics:manifest.banners.length,titlePanel:manifest.title?.name,titleTextureSize:manifest.title?.textureSize,curtainSeamOverlapCm:manifest.curtainSeamOverlapCm,roundedEntrance:true,curtainBrightness:manifest.curtainBrightness??.68,removedCentre:true,mirroredEdges:true,forestImageTopOrigin:true,ceilingIndirectFill:true,introGloss:true};
     return layer;
   }
   private modify(actor:Object3D,change:(m:MeshPhysicalMaterial,node:Mesh)=>void){actor.traverse(n=>{if(n instanceof Mesh){const customize=(original:Material)=>{const m=original.clone() as MeshPhysicalMaterial;m.onBeforeCompile=original.onBeforeCompile;m.customProgramCacheKey=original.customProgramCacheKey.bind(original);change(m,n);this.materials.push(m);return m;};n.material=Array.isArray(n.material)?n.material.map(customize):customize(n.material);}});}
@@ -66,7 +80,7 @@ vec3 introInk=texture2D(introForest,introSample).rgb;`;
     const mask=kind==='wall'?`float introPlane=dot(introCm,${v(this.manifest.arch.normal)});
 float introMask=1.-smoothstep(.25,1.25,abs(introPlane-${this.manifest.arch.EntranceFrontPlane.toFixed(9)}));
 introMask*=step(-382.,introCm.z)*step(introCm.z,107.);`:
-      kind==='curtain'?`float introMask=smoothstep(0.,.12,dot(normalize(cameraPosition-introWorld),vec3(.1120966,0.,.9936973)));introInk*=.68;`:'float introMask=1.;';
+      kind==='curtain'?`float introMask=smoothstep(0.,.12,dot(normalize(cameraPosition-introWorld),vec3(.1120966,0.,.9936973)));introInk*=${(this.manifest.curtainBrightness??.68).toFixed(4)};`:'float introMask=1.;';
     this.patch(m,kind+'-'+opacity,source=>{
       const block=projection+'\n'+mask;
       if(kind==='fabric'){
@@ -75,7 +89,7 @@ introMask*=step(-382.,introCm.z)*step(introCm.z,107.);`:
         source=source.replace('#include <emissivemap_fragment>','totalEmissiveRadiance=introInk*.12;');
       }else{
         source=source.replace('#include <map_fragment>',`#include <map_fragment>\n${block}\ndiffuseColor.rgb=mix(diffuseColor.rgb,introInk*.92,introMask);`);
-        source=source.replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>\ntotalEmissiveRadiance+=introInk*introMask*${kind==='curtain'?'.25':'.025'};`);
+        source=source.replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>\ntotalEmissiveRadiance+=introInk*introMask*${kind==='curtain'?(this.manifest.curtainEmissive??.25).toFixed(4):'.025'};`);
       }
       return source;
     });
@@ -144,5 +158,5 @@ vec3 introSoftReflection(sampler2D source,vec2 uv,vec2 blur,float lod){
 }
 `);}
   updateReflections(scene:Scene,renderer:WebGLRenderer,camera:import('three').PerspectiveCamera,time:number){this.planar.update(scene,renderer,camera,time);}
-  dispose(){this.planar.dispose();this.texture.dispose();this.materials.forEach(m=>m.dispose());}
+  dispose(){this.planar.dispose();this.texture.dispose();this.titleTexture?.dispose();this.materials.forEach(m=>m.dispose());}
 }

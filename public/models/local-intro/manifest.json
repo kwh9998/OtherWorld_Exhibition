@@ -116,8 +116,8 @@
       "name": "Turntable entrance curtain - Left panel",
       "transform": {
         "location": {
-          "x": -355.4280700683594,
-          "y": 78.02042484283447,
+          "x": -347.9152528056296,
+          "y": 77.17292201518936,
           "z": -358.5
         },
         "rotation": {
@@ -126,19 +126,37 @@
           "roll": 0
         },
         "scale": {
-          "x": 1,
-          "y": 1,
-          "z": 1
+          "x": 1.0662404980876847,
+          "y": 1.0662404980876847,
+          "z": 1.0
         }
       },
-      "url": "/models/local-intro/left.glb"
+      "url": "/models/local-intro/left.glb",
+      "world_transform": {
+        "translation": [
+          -3.4791525280562965,
+          -3.585,
+          0.7717292201518936
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1.0662404980876847,
+          1.0,
+          1.0662404980876847
+        ]
+      }
     },
     {
       "name": "Turntable entrance curtain - Right panel",
       "transform": {
         "location": {
-          "x": -136.5515594482422,
-          "y": 53.32942295074463,
+          "x": -144.06469747425558,
+          "y": 54.1769619629235,
           "z": -358.5
         },
         "rotation": {
@@ -147,13 +165,69 @@
           "roll": 0
         },
         "scale": {
-          "x": 1,
-          "y": 1,
-          "z": 1
+          "x": 1.0662412330715758,
+          "y": 1.0662412330715758,
+          "z": 1.0
         }
       },
-      "url": "/models/local-intro/right.glb"
+      "url": "/models/local-intro/right.glb",
+      "world_transform": {
+        "translation": [
+          -1.4406469747425559,
+          -3.585,
+          0.541769619629235
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1.0662412330715758,
+          1.0,
+          1.0662412330715758
+        ]
+      }
     }
   ],
-  "lights": []
+  "lights": [],
+  "version": 3,
+  "title": {
+    "name": "Hanging cloth - Row 4 - Panel 3",
+    "sourceActor": "/Game/Calgary/ContemporaryArtCalgary_Editable.ContemporaryArtCalgary_Editable:PersistentLevel.StaticMeshActor_499",
+    "sourceMesh": "/Game/Calgary/HangingClothGallery/SoftWind/Meshes/SM_Gallery_Hanging_Cloth_11_WindBounds.SM_Gallery_Hanging_Cloth_11_WindBounds",
+    "sourceMaterial": "/Game/Calgary/HangingClothGallery/LayeredForest/Materials/MI_MainTitle.MI_MainTitle",
+    "geometrySource": "Hanging cloth - Row 4 - Panel 2",
+    "world_transform": {
+      "translation": [
+        -2.266555757716675,
+        -0.20500000000000002,
+        5.95173476302002
+      ],
+      "rotation": [
+        0.0,
+        0.026176948307873153,
+        -0.0,
+        0.9996573249755575
+      ],
+      "scale": [
+        0.9399088382754225,
+        1.0,
+        1.0
+      ]
+    },
+    "texture": "/models/local-intro/main-title.webp",
+    "textureSize": [
+      724,
+      1827
+    ],
+    "opacity": 0.7200000286102295,
+    "emissive": 0.11999999731779099,
+    "roughness": 0.9200000166893005,
+    "specular": 0.07999999821186066
+  },
+  "curtainBrightness": 0.24,
+  "curtainEmissive": 0.05,
+  "curtainSeamOverlapCm": 2
 }
